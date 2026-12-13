@@ -114,4 +114,6 @@ transcripts) and official text, and build a recap page.
   to tomorrow and is best for discovering which flights exist.
 - Weather questions use the hourly value for the UTC hour that contains the asking moment.
 - A seeker agent reached about 700k tokens of context over a four-day round; a single long game per agent set is fine.
+- Budget: game 1 (one round, five game days, about 3 h of real time) used about 5% of a Claude Ultra subscription's
+  weekly usage limit on Claude Opus 5.5 at xhigh effort.
 - Players write optimistic walking times; the referee times walks on real mapped routes, with climbing.

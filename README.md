@@ -20,6 +20,8 @@ no airport, **one minute** before the 24-hour hiding period ended. Team BLUE wor
 | Questions asked | 18 (radar 6, weather 4, photo 3, thermometer 2, measuring 2, matching 1) |
 | Real-world events that mattered | a ~50-minute flight delay in London, a ferry cancelled by a gale in the Karpathos Sea |
 | Endgame | 90 minutes and 5 questions in the stepped lanes of Chora |
+| Model and usage | Claude Opus 5.5 at xhigh effort; the whole game took about 5% of a Claude Ultra subscription's weekly usage limit |
+| Wall-clock time | five days of game time in about 3 h 15 min of real time (13 Dec 2026, 15:32–18:48 UTC); about 4 h including setup and the recap |
 
 - [Recap page](games/2026-12-game1/recap.html) with maps, the full timeline and both teams' reflections (in
   Chinese; download it and open it in a browser, or serve the repository with GitHub Pages).

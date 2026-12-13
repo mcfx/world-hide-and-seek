@@ -1,8 +1,8 @@
 # Game 1 — December 2026: 100 hours on Anafi
 
 One round: **Team RED hid, Team BLUE sought.** Start: London St Pancras International, Wednesday 2026-12-09
-09:00 UTC. Both teams held Singapore passports. The game was played in simulation between 8 and 13 December 2026
-(real time), so most transport events are real ones; the final day was ruled from timetables and forecasts.
+09:00 UTC. Both teams held Singapore passports. The simulation itself ran on 13 December 2026 (real time), so most
+transport events are real ones; the final game day was ruled from timetables and forecasts.
 
 **Result:** BLUE found RED at 2026-12-14 13:33 UTC on public steps below the Kastro in Chora, Anafi (Greece).
 RED's score: 6,033 min hidden + 550 min of time bonuses + 301.65 (5% bonus) + 301.65 (Duplicate copying the 5%) =
@@ -24,6 +24,16 @@ also in Chinese; everything the agents wrote is in English.
   took Monday's Maistros instead.
 - **Endgame (14 Dec):** five questions in 90 minutes (half-mile and quarter-mile radars, a stepped-lane photo,
   distance to the airport, distance to the museum), then the find.
+
+## Run statistics
+
+| | |
+|---|---|
+| Model | Claude Opus 5.5 at xhigh effort, in Claude Code |
+| Usage | about 5% of a Claude Ultra subscription's weekly usage limit for the whole game (setup, play and recap) |
+| Wall-clock time | session 14:54–19:01 UTC on 13 Dec 2026; the round itself (team agents launched → hider found) 15:32–18:48 UTC, about 3 h 15 min for five days of game time |
+| Agents | game master; Team RED, Team BLUE and the referee; one rules-research agent; four research sub-agents RED spawned while planning |
+| Context at the end | Team BLUE about 700k tokens, referee about 530k, Team RED about 390k |
 
 ## Files
 
