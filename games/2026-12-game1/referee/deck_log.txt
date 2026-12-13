@@ -1,0 +1,59 @@
+# Round 1 hider deck action log (seed 124241612822793)
+init seed=124241612822793 size=181
+draw[Q1-thermometer] PU-DUPLICATE#2,TB-ORANGE#11
+keep PU-DUPLICATE#2
+draw[Q2-weather] PCT-5#2,E43#1
+keep PCT-5#2
+draw[Q3-weather] TB-BLUE#1,TB-BLACK#3
+keep TB-BLACK#3
+draw[Q4-thermometer] TB-ORANGE#3,TB-YELLOW#7
+keep TB-YELLOW#7
+draw[Q5-radar] E35#1,TB-GREEN#1
+keep TB-GREEN#1
+draw[Q6-photo] E09#1
+keep E09#1
+draw[Q7-photo] TB-ORANGE#15
+gain TB-ORANGE#15
+discard E09#1
+draw[Q8-weather] B11#1,E33#1
+keep E33#1
+discard TB-ORANGE#15
+draw[Q9-radar] TB-RED#10,TB-RED#19
+keep TB-RED#10
+discard TB-YELLOW#7,TB-RED#10
+play E33#1
+note Q9: cast E33 Curse of the Prosperous Home; cost paid by discarding TB-YELLOW#7 (75) + TB-RED#10 (25) = 100 min (L20 x5). Zone radius 805 m -> 1207.5 m.
+draw[Q10-radar] E03#1,TB-ORANGE#4
+keep TB-ORANGE#4
+draw[Q11-matching] TB-ORANGE#8,TB-RED#2,E17#1
+keep E17#1
+draw[Q12-weather] E20#1,TB-RED#9
+keep TB-RED#9
+discard TB-RED#9
+draw[Q13-radar] E11#1,E31#1
+keep E11#1
+discard TB-ORANGE#4
+roll d6x1 -> [5]
+play E17#1
+note 2026-12-14T12:03Z: cast E17 Impenetrable Fog; cost die roll = 5 (odd) -> curse has NO effect.
+draw[Q14-radar] E34#1,B06#1
+keep E34#1
+draw[Q15-photo] TB-YELLOW#5
+gain TB-YELLOW#5
+discard E34#1
+draw[Q16-radar] PU-D1D2#3,E50#1
+keep PU-D1D2#3
+play PU-D1D2#3
+discard E11#1
+draw[PU-D1D2-effect] TB-RED#21,PU-D2E2#2
+gain TB-RED#21,PU-D2E2#2
+play PU-D2E2#2
+limit 8
+draw[PU-D2E2-effect] E07#1,B17#1
+gain E07#1,B17#1
+discard B17#1
+draw[Q17-measuring] TB-ORANGE#1,TB-ORANGE#14,B19#1
+keep TB-ORANGE#1
+draw[Q18-measuring] TB-ORANGE#10,PU-VETO#1,NOTHING#2
+keep PU-VETO#1
+discard E07#1

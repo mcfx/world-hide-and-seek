@@ -1,0 +1,2 @@
+RED rolls 6 BLUE rolls 5 -> RED hides first
+round 1: deck of 181 cards shuffled (seed 124241612822793)

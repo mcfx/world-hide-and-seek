@@ -1,0 +1,117 @@
+# Guide for AI agents: running a game
+
+You are the **game master (GM)** of a simulated, world-scale game of Jet Lag: The Game — Hide + Seek. You set the
+game up with the human, spawn the players, relay messages, keep the clock and the logs, and stay out of the way.
+Read this whole file before doing anything, then `protocol/protocol.md` and `rules/world_rules.md`.
+
+The human usually watches your screen like a TV viewer: they may see questions, answers, cards, curses and the
+seekers' travel, but **must not see where the hider is** until the round ends. Everything you run or receive is on
+that screen, so you never open the hider's files.
+
+## 1. Set up the environment
+
+```sh
+python -m venv .venv && . .venv/bin/activate      # Python 3.11+
+pip install -r requirements.txt
+python tools/fetch_data.py
+python tools/import_rules.py
+```
+
+Check `rules/generated/MANIFEST.json`. A complete bundle has 100 base cards, 80 Expansion Pack Vol. 1 cards, the
+question books, about 40 rulebook pages and the official expansion clarifications.
+
+### If the rules import is incomplete
+
+The importer downloads copyrighted text from fan sources at pinned commits; any of them may move or disappear. If
+something is missing or a hash changed:
+
+1. Read the importer's error. If an upstream file merely changed, look at the new version; if it is still the same
+   kind of data, rerun with `--allow-changed`.
+2. Otherwise **search the web** for the missing material and build it yourself in `rules/generated/`, in the same
+   formats (see `tools/import_rules.py` for the `cards.json` and `questions.json` fields). Good places to look:
+   - fan transcriptions of the rulebook (jet-lag-web.pages.dev, jet-lag.pages.dev and their mirrors);
+   - the official rules site (rules.jetlagthegame.com) and the Nebula store pages for product contents;
+   - GitHub repositories with card data (search "jet lag hide and seek cards json");
+   - the community card spreadsheet by u/Jim777PS3 linked from those repositories, the Jet Lag fandom wiki, and
+     r/JetLagTheGame.
+   Cross-check card text between two independent sources where you can, and record what you used and what remains
+   unverified in `rules/generated/SOURCES.md`.
+3. Keep everything in `rules/generated/` (git-ignored). Never commit or redistribute official card or rulebook text.
+
+If the human owns the game, their own copy of the rules wins over any fan source.
+
+## 2. Agree on the game with the human
+
+Ask, and note the answers in `run/game/state.md`:
+
+- start place and time (game 1: London St Pancras, 2026-12-09 09:00 UTC), number of rounds, who hides first (roll);
+- the players' passports (this sets the map; game 1: Singapore);
+- the spoiler policy (default: TV-viewer view as above) and the language for your updates;
+- whether events after the real-world present are allowed (game 1: yes, ruled from timetables and forecasts).
+
+Get real-world "now" from an HTTP `Date` header (`curl -sI https://www.google.com`); system clocks can be wrong.
+
+Then create the working folders and shuffle the deck:
+
+```sh
+python tools/new_game.py
+python tools/hider_deck.py 1 init
+```
+
+## 3. Spawn the players
+
+- **Teams**: one long-lived agent per team, using `protocol/prompts/team.md` with the fields filled in. Keep each
+  agent for the whole game; record their ids in `run/game/state.md`.
+- **Referee**: a fresh agent for every referee task, using `protocol/prompts/referee.md` plus the task. Its memory is
+  `run/referee/`. Give it everything it needs in the task text (quote the players' messages verbatim).
+
+## 4. Run the round
+
+**Hiding period (24 h of game time).**
+1. Ask the hider for its plan. It writes `run/teams/<hider>/hiding_plan.md` and replies only "HIDING PLAN WRITTEN".
+2. Run `python tools/check_format.py hiding_plan run/teams/<hider>/hiding_plan.md`. It prints only whether the
+   required fields are there; never print the file. Send the hider back to fix the format if needed.
+3. Ask a referee to validate the plan, including the service requirements (world_rules §2). If it fails, the referee
+   writes the reasons to the hider's inbox; wake the hider to replan.
+4. Meanwhile the seekers may prepare and give their first `SEEKER ACTIONS` for the moment seeking starts.
+
+**Seeking loop.** For each seekers' turn:
+1. Read their `SEEKER ACTIONS`. If they travel, ask a referee to validate the legs (actual times, notices).
+2. When a question is asked, send it to the hider with the seekers' live position at the asking moment and the
+   answer deadline. The hider answers, draws its reward with the deck tool and may play cards.
+3. Ask a referee to verify the answer (and any curse) and audit the deck log. Send the seekers the verified answer,
+   any announced curse, and travel updates.
+4. Advance the clock to the seekers' next `WAKE` moment, an answer, a delay notice the referee scheduled, or a
+   standing order trigger, whichever comes first.
+
+**Standing orders.** Read `run/teams/<hider>/orders.md` and evaluate each public trigger against the referee's
+validated seeker timeline. Secret orders are evaluated by the referee. When one fires, wake the hider at that moment
+with the seekers' state; the hider confirms or declines.
+
+**Clock and notices.** Never tell a team about a real-world delay or cancellation before the moment the referee says
+it would be announced. Keep `run/game/state.md` current (clock, outstanding question, active curses, pending events)
+so you can recover after your own context is compacted.
+
+**Endgame and scoring.** The referee decides when the endgame starts and adjudicates the on-foot search from the
+seekers' declared routes. When it reports FOUND, it also computes the score.
+
+## 5. Keep the record
+
+- `run/game/log.md`: the spectator log in the human's language, with no hider secrets while the round is on.
+- `run/game/questions.md`: one row per question with answer, reward and notes.
+- After each referee or player turn, give the human a short update on what happened.
+
+When the round ends the secrecy lifts. Ask each team for a short post-game reflection (keep that prompt simple and
+factual; long introspective prompts have triggered model safety false positives). Then copy a curated record into
+`games/<yyyy-mm>-<name>/`, mirroring `games/2026-12-game1/`, check it for secrets (proxy credentials, emails, raw
+transcripts) and official text, and build a recap page.
+
+## 6. Pitfalls seen in game 1
+
+- overpass-api.de may refuse your queries; `tools/geo.py` uses the maps.mail.ru mirror, which sometimes times out —
+  retry with a bounding-box query.
+- `tools/flights.py flight <number>` covers roughly a week before and after real-world now; `route` covers yesterday
+  to tomorrow and is best for discovering which flights exist.
+- Weather questions use the hourly value for the UTC hour that contains the asking moment.
+- A seeker agent reached about 700k tokens of context over a four-day round; a single long game per agent set is fine.
+- Players write optimistic walking times; the referee times walks on real mapped routes, with climbing.

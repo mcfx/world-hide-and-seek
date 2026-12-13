@@ -1,0 +1,373 @@
+<title>阿纳菲 100 小时</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column like a ship's log, wide figures for the maps, a UTC time rail down the timeline. */
+:root {
+  --paper: #f3f4f0;
+  --card: #fbfbf8;
+  --ink: #16202b;
+  --muted: #5b6570;
+  --rule: #d8dcd4;
+  --sea: #dce6eb;
+  --land: #ebe6da;
+  --coast: #9aa3a8;
+  --road: #ffffff;
+  --lane: #c6bfae;
+  --red: #c93c27;
+  --red-soft: rgba(201, 60, 39, 0.08);
+  --blue: #2356c2;
+  --blue-soft: rgba(35, 86, 194, 0.07);
+  --gold: #9a6b12;
+  --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f151b; --card: #151d25; --ink: #e3e7eb; --muted: #98a2ac; --rule: #27313b;
+    --sea: #12202b; --land: #232b32; --coast: #46525c; --road: #3a444d; --lane: #5c5546;
+    --red: #ee6a51; --red-soft: rgba(238, 106, 81, 0.12); --blue: #7aa0ff; --blue-soft: rgba(122, 160, 255, 0.10); --gold: #e0b45a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f151b; --card: #151d25; --ink: #e3e7eb; --muted: #98a2ac; --rule: #27313b;
+  --sea: #12202b; --land: #232b32; --coast: #46525c; --road: #3a444d; --lane: #5c5546;
+  --red: #ee6a51; --red-soft: rgba(238, 106, 81, 0.12); --blue: #7aa0ff; --blue-soft: rgba(122, 160, 255, 0.10); --gold: #e0b45a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font: 400 16px/1.75 var(--sans); }
+.wrap { max-width: 880px; margin: 0 auto; padding-inline: 20px; padding-block: 48px 80px; display: grid; gap: 64px; }
+h1, h2, h3 { font-family: var(--serif); text-wrap: balance; margin: 0; }
+h2 { font-size: 1.7rem; font-weight: 900; letter-spacing: .01em; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+p { margin: 0; max-width: 40em; }
+section { display: grid; gap: 20px; min-width: 0; }
+.eyebrow { font: 600 .74rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.mono, time { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.red { color: var(--red); } .blue { color: var(--blue); }
+.muted { color: var(--muted); }
+a { color: var(--blue); }
+
+/* hero */
+.hero { display: grid; gap: 22px; }
+.hero h1 { font-size: clamp(2.6rem, 8vw, 4.6rem); font-weight: 900; line-height: 1.05; }
+.hero h1 .num { font-family: var(--mono); font-weight: 600; letter-spacing: -.03em; color: var(--red); }
+.deck { font-size: 1.15rem; color: var(--ink); max-width: 34em; }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+.facts div { background: var(--card); padding: 14px 16px; display: grid; gap: 2px; min-width: 0; }
+.facts b { font: 600 1.35rem/1.2 var(--mono); font-variant-numeric: tabular-nums; }
+.facts span { font-size: .82rem; color: var(--muted); }
+@media (max-width: 640px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* tables */
+.tbl { overflow-x: auto; border: 1px solid var(--rule); background: var(--card); }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font: 600 .74rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td.n { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.total td { font-weight: 700; border-top: 2px solid var(--ink); }
+
+/* maps */
+figure { margin: 0; display: grid; gap: 10px; min-width: 0; }
+figure svg { width: 100%; height: auto; display: block; border: 1px solid var(--rule); }
+figcaption { font-size: .86rem; color: var(--muted); max-width: 46em; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .84rem; color: var(--muted); }
+.legend i { display: inline-block; width: 22px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 6px; }
+.sea { fill: var(--sea); } .land { fill: var(--land); stroke: var(--coast); stroke-width: .6; }
+.route { fill: none; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.route.red { stroke: var(--red); } .route.blue { stroke: var(--blue); stroke-dasharray: 6 4; } .route.thin { stroke-width: 1.6; }
+.city { fill: var(--ink); }
+.lbl { font: 500 12px var(--sans); fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
+.lbl.small { font-size: 10.5px; } .lbl.red { fill: var(--red); } .lbl.strong { font-weight: 700; font-size: 13px; }
+.inset { fill: none; stroke: var(--ink); stroke-dasharray: 2 2; }
+.ring { fill: none; stroke: var(--blue); stroke-width: 1; stroke-dasharray: 3 3; }
+.ringlbl { font: 600 10.5px var(--mono); fill: var(--blue); paint-order: stroke; stroke: var(--sea); stroke-width: 3px; }
+.rd { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.rd.major { stroke: var(--road); stroke-width: 4; } .rd.minor { stroke: var(--road); stroke-width: 2.4; }
+.rd.lane { stroke: var(--lane); stroke-width: 1.6; } .rd.path { stroke: var(--lane); stroke-width: 1; stroke-dasharray: 3 2; }
+.rd.steps { stroke: var(--muted); stroke-width: 1.6; stroke-dasharray: 1.5 1.5; }
+.zone { fill: var(--red-soft); stroke: var(--red); stroke-width: 1.5; }
+.qring { fill: var(--blue-soft); stroke: var(--blue); stroke-width: 1.2; }
+.qline { fill: none; stroke: var(--blue); stroke-width: 1.2; stroke-dasharray: 5 3; }
+.walk { fill: none; stroke: var(--blue); stroke-width: 2.2; stroke-linejoin: round; }
+.ask { fill: var(--card); stroke: var(--blue); stroke-width: 2; }
+.spot { fill: var(--red); stroke: var(--card); stroke-width: 2; }
+.redold { fill: none; stroke: var(--red); stroke-width: 1.5; }
+.term, .mus { fill: var(--ink); }
+.place { font: italic 600 14px var(--serif); fill: var(--muted); }
+.scale { stroke: var(--ink); stroke-width: 2; }
+
+/* callouts */
+.answer { border-left: 4px solid var(--red); background: var(--card); padding: 18px 20px; display: grid; gap: 10px; }
+.answer.b { border-left-color: var(--blue); }
+blockquote { margin: 0; padding: 0 0 0 14px; border-left: 2px solid var(--rule); color: var(--muted); font-size: .95rem; }
+blockquote cite { display: block; font-style: normal; font-size: .8rem; margin-top: 4px; }
+ul.plain { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; max-width: 42em; }
+
+/* timeline */
+.day { display: grid; gap: 12px; }
+.day > h3 { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; border-bottom: 1px solid var(--rule); padding-bottom: 6px; }
+.day > h3 .mono { font-size: .8rem; color: var(--muted); font-weight: 400; }
+.ev { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 14px; align-items: start; }
+.ev time { font-size: .82rem; color: var(--muted); padding-top: 3px; }
+.ev .body { display: grid; gap: 4px; min-width: 0; }
+.ev.q .body { background: var(--card); border: 1px solid var(--rule); padding: 10px 14px; }
+.qhead { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.qn { font: 600 .82rem var(--mono); color: var(--blue); }
+.cat { font-size: .74rem; padding: 1px 8px; border: 1px solid var(--rule); border-radius: 999px; color: var(--muted); white-space: nowrap; }
+.ans { font: 700 .86rem var(--mono); color: var(--red); white-space: nowrap; }
+.why { font-size: .88rem; color: var(--muted); }
+.cards { font-size: .82rem; color: var(--muted); }
+.cards b { color: var(--ink); font-weight: 500; }
+.ev.travel .body::before { content: ""; }
+.tag { font: 600 .7rem var(--mono); letter-spacing: .06em; padding: 1px 6px; border-radius: 3px; margin-right: 6px; }
+.tag.real { background: var(--red-soft); color: var(--red); }
+.tag.sim { background: var(--blue-soft); color: var(--blue); }
+.ev.found .body { border: 2px solid var(--red); background: var(--red-soft); padding: 12px 14px; }
+@media (max-width: 520px) { .ev { grid-template-columns: 1fr; gap: 2px; } }
+
+/* hand */
+.hand { display: flex; flex-wrap: wrap; gap: 8px; }
+.card { border: 1px solid var(--rule); background: var(--card); padding: 8px 10px; min-width: 120px; display: grid; gap: 2px; }
+.card b { font: 600 .95rem var(--mono); }
+.card span { font-size: .78rem; color: var(--muted); }
+.card.tb { border-top: 3px solid var(--gold); } .card.pu { border-top: 3px solid var(--blue); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.two > div { display: grid; gap: 10px; align-content: start; min-width: 0; }
+@media (max-width: 720px) { .two { grid-template-columns: 1fr; } }
+footer { font-size: .85rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 18px; display: grid; gap: 8px; }
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Jet Lag · Hide + Seek · 全球局 · 第一轮复盘</div>
+  <h1>阿纳菲 <span class="num">100</span> 小时</h1>
+  <p class="deck">红队从伦敦出发，赶在藏身期结束前 <b>1 分钟</b>登上爱琴海上没有机场的阿纳菲岛。蓝队只用 22 小时就锁定了这座岛，却又在希腊各地兜了三天，才等到一班开往阿纳菲的船。</p>
+  <div class="facts">
+    <div><b class="red">119:46</b><span>红队总分（小时:分钟）</span></div>
+    <div><b>100:33</b><span>纯藏身时间</span></div>
+    <div><b>18</b><span>蓝队提问数</span></div>
+    <div><b>90 分</b><span>终局搜索用时</span></div>
+  </div>
+</header>
+
+<section id="score">
+  <div class="eyebrow">结果</div>
+  <h2>计分</h2>
+  <p>2026-12-14 13:33 UTC，蓝队在阿纳菲 Chora 村上部的一段公共台阶上找到红队。计分从藏身期结束（12-10 09:00 UTC）起算，之后加上红队手里的时间奖励。</p>
+  <div class="tbl"><table>
+    <thead><tr><th>项目</th><th>说明</th><th class="n">分钟</th></tr></thead>
+    <tbody>
+      <tr><td>藏身时间</td><td>12-10 09:00Z → 12-14 13:33Z，无暂停</td><td class="n">6,033.0</td></tr>
+      <tr><td>时间奖励卡</td><td>黑 300 + 绿 100 + 黄 75 + 橙 50 + 红 25（全球局 = Large × 5）</td><td class="n">550.0</td></tr>
+      <tr><td>5% 时间奖励</td><td>纯藏身时间的 5%</td><td class="n">301.7</td></tr>
+      <tr><td>复制另一张牌</td><td>回合结束时复制价值最高的那张，也就是 5% 卡</td><td class="n">301.7</td></tr>
+      <tr><td>否决</td><td>没来得及用</td><td class="n">0</td></tr>
+      <tr class="total"><td>合计</td><td>119 小时 46 分</td><td class="n">7,186.3</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted">时间奖励一共约 19 小时，占总分 16%。剩下的 84% 来自一件蓝队无法改变的事：阿纳菲冬季的渡轮间隔。</p>
+</section>
+
+<section id="routes">
+  <div class="eyebrow">路线</div>
+  <h2>同一个目的地，两条完全不同的路</h2>
+  <div class="legend"><span><i style="border-color:var(--red)"></i>红队（藏）：盖特威克 → 雅典 → 圣托里尼 → 步行 → 渡轮</span><span><i style="border-color:var(--blue);border-top-style:dashed"></i>蓝队（找）：希思罗 → 慕尼黑 → 雅典 → 圣托里尼 → 雅典 → 伊拉克利翁 → 雅典 → 圣托里尼 → 步行 → 渡轮</span></div>
+  <figure>
+    {{EUROPE}}
+    <figcaption>红队飞了约 2,611 km，蓝队飞了约 3,732 km，外加两段各约 10.5 km 的徒步。虚线框是下图的范围。</figcaption>
+  </figure>
+  <figure>
+    {{AEGEAN}}
+    <figcaption>爱琴海段。蓝色虚线是蓝队在圣托里尼、雅典、伊拉克利翁之间的往返，每段稍微错开以便区分。三个圈是锁定阿纳菲的关键雷达：Q9（雅典 100 英里，否）、Q10（圣托里尼机场 10 英里，否）、Q13（25 英里，是）。</figcaption>
+  </figure>
+</section>
+
+<section id="plan">
+  <div class="eyebrow">红队</div>
+  <h2>藏身计划：1 分钟的余量</h2>
+  <p>以下是裁判按 12 月 9–10 日真实运行数据核验后的时间（UTC）。当天上午 Thameslink 在 Purley 附近发生事故，裁判按最坏情况加了 90 分钟，红队仍然赶得上值机。</p>
+  <div class="tbl"><table>
+    <thead><tr><th>段</th><th>交通</th><th>实际时间（UTC）</th><th>备注</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Thameslink，St Pancras → 盖特威克</td><td class="mono">09:30 → ≤11:44</td><td>当天事故，按 +90 分钟最坏情况</td></tr>
+      <tr><td>2</td><td>Sky Express GQ701，盖特威克 → 雅典</td><td class="mono">13:57 → 17:00</td><td>申根首次入境，EES 登记，18:05 出机场</td></tr>
+      <tr><td>3</td><td>Aegean/Olympic A3 364，雅典 → 圣托里尼</td><td class="mono">19:28 → 20:04</td><td>ATR 螺旋桨飞机</td></tr>
+      <tr><td>4</td><td>步行，圣托里尼机场 → Athinios 港</td><td class="mono">20:24 → 23:29</td><td>10.55 km，爬升 438 m，185 分钟</td></tr>
+      <tr><td>5</td><td>Maistros Santorini 号，Athinios → 阿纳菲</td><td class="mono">07:30 → <b class="red">08:59</b></td><td>周四唯一一班；藏身期 09:00 结束</td></tr>
+    </tbody>
+  </table></div>
+  <p>藏身区中心是阿纳菲港的渡轮码头（Agios Nikolaos），半径 805 m。第一天晚上红队打出"繁荣之家"把半径扩到 1,207.5 m，周一早上搬进 Chora 村上部的台阶巷。那个位置离码头 836 m，<b>在原来 805 m 的藏身区之外</b>。</p>
+
+  <div class="answer">
+    <h3>红队是不是一开始就算准了渡轮会很少？</h3>
+    <p><b>是，而且这就是整套策略的核心。</b>藏身期间写下的笔记里，第一条战略判断就是这个：</p>
+    <blockquote>寻找方比我们晚 24 小时出发，靠每天都有的航班，他们大致只是晚到同样的时间。真正能拉开差距的，是一段班次稀疏的最后一程（每周 1–3 班的渡轮或航班）：我们赶上了，他们就只能等。<cite>红队笔记 · Strategy thinking（译）</cite></blockquote>
+    <p>它比较过日本鹿儿岛以南只能坐船去的吐噶喇列岛（每周 2 班）和希腊冬季的小岛，最后选了阿纳菲：岛上没有机场，红队在渡轮时刻表网站 gtp.gr 上逐日查了 12 月的班次，确认周四那班之后，<b>周五、周六一班船都没有</b>，下一班要到周日深夜。出发前它就算出：</p>
+    <blockquote>寻找方最早能上岛的时间是 12-13 23:05Z，即藏身期结束后约 86 小时。任何让他们错过这班船的诅咒，都能再加 13 小时（周一的 Maistros）或 26 小时（周二的 Blue Star）。<cite>红队笔记 · ROUND 1 DECISION（译）</cite></blockquote>
+    <p>现实比它算得还狠：周日那班 Blue Star 因为真实天气停航，蓝队最后坐周一中午的 Maistros 上岛，比红队估算的最早时间又晚了 13 小时。红队也想到了第二轮：它在笔记里提醒自己，如果第二轮从阿纳菲开始，下一个藏的人也会被同一张时刻表困住或救出。</p>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="eyebrow">全过程</div>
+  <h2>寻找时间线</h2>
+  <p class="muted">时间均为 UTC（希腊当地时间 +2）。<span class="tag real">真实</span>表示用的是真实发生的航班、天气等数据；<span class="tag sim">模拟</span>表示事件发生在真实世界的"未来"，按时刻表和预报裁定。</p>
+
+  <div class="day">
+    <h3>周四 12-10 · 伦敦 <span class="mono">寻找开始 09:00</span></h3>
+    <div class="ev q"><time>09:48</time><div class="body"><div class="qhead"><span class="qn">Q1</span><span class="cat">温度计 3 英里</span><span>St Pancras → Ealing Broadway（向西 12.3 km），更热还是更冷？</span><span class="ans">更冷</span></div><p class="why">西行方位 261°：更冷 = 红队在伦敦"以东半个世界"（欧洲东部、亚洲、大洋洲、东非南非）。</p><p class="cards">红队抽 2 留 1：<b>留"复制另一张牌"</b>，弃 50 分钟时间奖励</p></div></div>
+    <div class="ev q"><time>09:52</time><div class="body"><div class="qhead"><span class="qn">Q2</span><span class="cat">天气 · 风速</span><span>你那里的风比我们大还是小？</span><span class="ans">更小</span></div><p class="why">蓝队查过同一套天气数据：珀斯当时风速 21–25 km/h，高于伦敦的 19 km/h。这一问相当于"你在不在珀斯"，赶在 QF10 值机截止前。裁判由此定下规则：天气题取提问时刻所在整点的数据。</p><p class="cards">留 5% 时间奖励，弃"预言家诅咒"</p></div></div>
+    <div class="ev q"><time>09:55</time><div class="body"><div class="qhead"><span class="qn">Q3</span><span class="cat">天气 · 气温</span><span>比我们（12.1 °C）热还是冷？</span><span class="ans">更热</span></div><p class="why">排除日本本州、韩国、华北和欧洲大部。</p><p class="cards">在蓝 150 和黑 300 之间留了<b>黑 300</b></p></div></div>
+    <div class="ev q"><time>10:07</time><div class="body"><div class="qhead"><span class="qn">Q4</span><span class="cat">温度计 ½ 英里</span><span>Hayes &amp; Harlington → 希思罗 T2&amp;3（方位 212°）</span><span class="ans">更冷</span></div><p class="why">第二刀方位切分：排除非洲东部和南部、印度洋诸岛，留下亚洲一侧。</p><p class="cards">留黄 75</p></div></div>
+    <div class="ev q"><time>10:12</time><div class="body"><div class="qhead"><span class="qn">Q5</span><span class="cat">雷达 · 自选 8,450 km</span><span>你在 8,450 km 以内吗？</span><span class="ans">是</span></div><p class="why">本意是切开南亚与东南亚，没想到红队只在 2,700 km 外，东地中海因此留在了范围里。</p><p class="cards">留绿 100，弃"羽毛笔诅咒"</p></div></div>
+    <div class="ev q"><time>10:16</time><div class="body"><div class="qhead"><span class="qn">Q6</span><span class="cat">照片 · 最宽的街道</span><span>一条约 6 m 宽、无车无人的双车道乡村路，对面是赭黄色碎石坡和灰绿色矮灌丛，"正午"的低角度冬阳。</span></div><p class="why">全场最值钱的推理：拍摄时间约 10:20Z，红队却写"正午"，说明在东经 25–35° 一带，印度当时是下午 4 点，被排除。灌丛像爱琴海山地植被。裁判修正了"影子短""万里无云"两处描述。</p><p class="cards">留"神圣祝福诅咒"（后来弃掉）</p></div></div>
+    <div class="ev q"><time>10:40</time><div class="body"><div class="qhead"><span class="qn">Q7</span><span class="cat">照片 · 宗教场所</span><span>白墙小教堂的一角：深蓝色木百叶窗、同色栏杆。</span></div><p class="why">希腊海岛，排除土耳其和塞浦路斯。照片来自港口的 Agios Nikolaos 小教堂。裁判把写反的光线方向改了回来。</p><p class="cards">留橙 50</p></div></div>
+    <div class="ev travel"><time>12:30</time><div class="body"><p><span class="tag real">真实</span><b>LH907 延误</b>：预计 14:20 才起飞，蓝队原定法兰克福转机必然错过（实际 14:38 起飞）。12:30 改签 BA952 经慕尼黑转 A3807。</p></div></div>
+    <div class="ev travel"><time>19:37</time><div class="body"><p><span class="tag real">真实</span>A3807 提前 18 分钟落地雅典。</p></div></div>
+    <div class="ev q"><time>19:37</time><div class="body"><div class="qhead"><span class="qn">Q8</span><span class="cat">天气 · 降雨概率</span><span>比雅典机场（23%）高还是低？</span><span class="ans">更高</span></div><p class="why">排除罗德岛、哈尔基、卡斯特洛里佐和克里特东部，蓝队放弃当晚飞罗德岛。</p><p class="cards">留"繁荣之家"，弃"勒索信"</p></div></div>
+    <div class="ev q"><time>19:41</time><div class="body"><div class="qhead"><span class="qn">Q9</span><span class="cat">雷达 100 英里</span><span>离雅典机场 100 英里以内吗？</span><span class="ans">否</span></div><p class="why">排除基克拉泽斯西部、帕罗斯、纳克索斯和埃维亚岛。</p><p class="cards red">红队随即打出<b>"繁荣之家"</b>：弃黄 75 + 红 25 支付代价，藏身区半径 805 m → 1,207.5 m</p></div></div>
+  </div>
+
+  <div class="day">
+    <h3>周五 12-11 · 圣托里尼，锁定阿纳菲</h3>
+    <div class="ev travel"><time>06:28</time><div class="body"><p><span class="tag real">真实</span>蓝队坐 GQ340 早班机落地圣托里尼。根据照片里的晴空和"火山岩"质感，它押注圣托里尼或锡拉夏。</p></div></div>
+    <div class="ev q"><time>06:28</time><div class="body"><div class="qhead"><span class="qn">Q10</span><span class="cat">雷达 10 英里</span><span>离圣托里尼机场 10 英里以内吗？</span><span class="ans">否</span></div><p class="why">押空：圣托里尼与锡拉夏排除。</p></div></div>
+    <div class="ev q"><time>06:31</time><div class="body"><div class="qhead"><span class="qn">Q11</span><span class="cat">匹配 · 二级行政区</span><span>和我们一样属于锡拉区域单位吗？</span><span class="ans">是</span></div><p class="why">锡拉区域单位只有六个岛，剩阿纳菲、伊奥斯、锡基诺斯、福莱甘兹罗斯。裁判确定希腊的行政层级：大区 → 区域单位 → 市镇 → 市镇单元。</p><p class="cards">留"无法穿透的迷雾"</p></div></div>
+    <div class="ev q"><time>06:35</time><div class="body"><div class="qhead"><span class="qn">Q12</span><span class="cat">天气 · 湿度</span><span>比我们（80%）高还是低？</span><span class="ans">更低</span></div><p class="why">伊奥斯 87%、锡基诺斯 83% 排除；剩福莱甘兹罗斯 78%、阿纳菲 76%。</p></div></div>
+    <div class="ev q"><time>06:38</time><div class="body"><div class="qhead"><span class="qn">Q13</span><span class="cat">雷达 25 英里</span><span>离圣托里尼机场 25 英里以内吗？</span><span class="ans">是</span></div><p class="why"><b>锁定阿纳菲</b>（26.6 km，福莱甘兹罗斯 53 km）。这时离寻找开始 21 小时 40 分。</p><p class="cards">留"快线诅咒"，准备在渡轮进港前打</p></div></div>
+    <div class="ev travel"><time>10:23</time><div class="body"><p><span class="tag real">真实</span>周五到周日没有任何船去阿纳菲。蓝队飞回雅典再飞伊拉克利翁（14:20 落地），打算赶周日晚上途经阿纳菲的 Blue Star Chios 号。</p></div></div>
+    <div class="ev travel"><time>—</time><div class="body"><p class="muted">接下来近两天，蓝队在伊拉克利翁等待。红队每 6 小时收到一次位置播报，一张牌都没出。</p></div></div>
+  </div>
+
+  <div class="day">
+    <h3>周日 12-13 · 停航</h3>
+    <div class="ev travel"><time>07:00</time><div class="body"><p><span class="tag real">真实</span><b>Blue Star Chios 停航</b>：卡尔帕索斯海峡阵风近 45 节，船滞留罗德岛，航次推迟约 26 小时。蓝队改走圣托里尼，赶周一中午的 Maistros。</p></div></div>
+    <div class="ev travel"><time>09:54</time><div class="body"><p><span class="tag real">真实</span>A3307 伊拉克利翁 → 雅典；OA366 雅典 → 圣托里尼（实际晚 17 分钟，13:16 落地）。</p></div></div>
+    <div class="ev travel"><time>13:36</time><div class="body"><p>蓝队沿红队四天前走过的同一条路，傍晚步行 10.55 km 到 Athinios 港（16:41 到，天已经黑了），在港口过夜。</p></div></div>
+  </div>
+
+  <div class="day">
+    <h3>周一 12-14 · 阿纳菲终局</h3>
+    <div class="ev travel"><time>10:30</time><div class="body"><p><span class="tag sim">模拟</span>Maistros 准点开出（按预报：风 7–9 节，浪 0.6–0.8 m）。11:44 离岛 15 分钟，红队<b>没有打"快线"</b>：阿纳菲是这条航线的终点站，这张牌无效。</p></div></div>
+    <div class="ev travel"><time>12:01</time><div class="body"><p><span class="tag sim">模拟</span>蓝队下船，12:03 船离港，终局开始。红队打出"无法穿透的迷雾"，代价骰掷出 5（奇数），<b>无效</b>。</p></div></div>
+    <div class="ev q"><time>12:04</time><div class="body"><div class="qhead"><span class="qn">Q14</span><span class="cat">雷达 ½ 英里</span><span>离码头 ½ 英里以内吗？</span><span class="ans">否</span></div><p class="why">这个圈和原来 805 m 的藏身区几乎重合。红队此时的藏点在原藏身区之外，能答"否"，靠的就是"繁荣之家"扩出来的那一圈。</p></div></div>
+    <div class="ev q"><time>12:17</time><div class="body"><div class="qhead"><span class="qn">Q15</span><span class="cat">照片 · 最近的街道</span><span>白墙夹着的窄台阶巷，石板白缝，往上一拐看不见尽头。</span></div><p class="why">蓝队按太阳方位 214°、仰角 23° 和影子方向，推出巷子大致南北走向、台阶向北爬升，红队在巷子下段。</p></div></div>
+    <div class="ev q"><time>12:53</time><div class="body"><div class="qhead"><span class="qn">Q16</span><span class="cat">雷达 ¼ 英里</span><span>旧港口步道上的一个点</span><span class="ans">否</span></div><p class="why">赛后才知道：红队只在这个圈外 1–2 米。</p><p class="cards">红队连出"弃 1 抽 2"和"抽 2 扩 2"，手牌上限扩到 8，"快线"在这时被弃掉</p></div></div>
+    <div class="ev q"><time>13:24</time><div class="body"><div class="qhead"><span class="qn">Q17</span><span class="cat">测量 · 商业机场</span><span>离（圣托里尼）机场比我们近还是远？</span><span class="ans">更远</span></div><p class="why">远处的机场在村里画出一条近乎直线的分界，排除村子西片。</p></div></div>
+    <div class="ev q"><time>13:30</time><div class="body"><div class="qhead"><span class="qn">Q18</span><span class="cat">测量 · 博物馆</span><span>离（唯一的）考古陈列馆比我们近还是远？</span><span class="ans">更近</span></div><p class="why">以博物馆为圆心、75 m 为半径的圆。剩下的范围只有几十米。</p><p class="cards">红队抽到"否决"并留下，但没有机会用</p></div></div>
+    <div class="ev found"><time>13:33</time><div class="body"><p><b>找到。</b>蓝队按声明路线走进 Kastro 城堡下方的台阶巷，与红队相遇。终局用时 90 分钟、5 个问题。</p></div></div>
+  </div>
+</section>
+
+<section id="endgame">
+  <div class="eyebrow">终局</div>
+  <h2>Chora 的台阶迷宫</h2>
+  <figure>
+    {{ANAFI}}
+    <figcaption>红色大圈："繁荣之家"扩大后的藏身区（1,207.5 m）。蓝色圈与虚线：Q14、Q16 的雷达范围，Q17 的机场等距线，Q18 的博物馆圆。蓝线：蓝队下船后的搜索路线（按声明的途经点连线，示意）。红色空心圈：红队最初计划的藏点；红点：最终藏点。道路与海岸线数据 © OpenStreetMap 贡献者，采用 ODbL 许可。</figcaption>
+  </figure>
+  <ul class="plain">
+    <li>红队在周四上岛后先在港口小村活动（Q6、Q7 的照片都在港口附近拍），周四晚上搬到 Chora 下部，周一 08:45 再搬到城堡下方的台阶上，等着蓝队上岛。</li>
+    <li>蓝队上岛前一个问题都不问，因为终局开始前红队还能在区内随意移动，问早了也白问。</li>
+    <li>上岛后它每一问都先算好"能把剩余路段切成两半"的提问坐标再走过去。裁判严格按真实步行路线计时，蓝队的估计普遍偏乐观约 30%。</li>
+  </ul>
+</section>
+
+<section id="cards">
+  <div class="eyebrow">卡牌</div>
+  <h2>红队的手牌：几乎只攒时间</h2>
+  <div class="two">
+    <div>
+      <h3>最终手牌（8/8）</h3>
+      <div class="hand">
+        <div class="card tb"><b>300</b><span>黑色时间奖励</span></div>
+        <div class="card tb"><b>100</b><span>绿色</span></div>
+        <div class="card tb"><b>75</b><span>黄色</span></div>
+        <div class="card tb"><b>50</b><span>橙色</span></div>
+        <div class="card tb"><b>25</b><span>红色</span></div>
+        <div class="card tb"><b>5%</b><span>百分比奖励</span></div>
+        <div class="card pu"><b>复制</b><span>回合结束复制 5%</span></div>
+        <div class="card pu"><b>否决</b><span>未使用</span></div>
+      </div>
+    </div>
+    <div>
+      <h3>打出去的诅咒</h3>
+      <ul class="plain">
+        <li><b>繁荣之家</b>（12-10 19:43）：藏身区半径 +50%。花了 100 分钟时间奖励，换来了 Chora 上部的藏点，Q14 也因此答"否"。</li>
+        <li><b>无法穿透的迷雾</b>（12-14 12:03）：代价骰掷出奇数，无效。</li>
+      </ul>
+      <h3>抽到却弃掉的 14 张诅咒</h3>
+      <p class="muted">预言家、羽毛笔、神圣祝福、勒索信、砍价猎人、心灵融合、邮局、快线、排队、蛋搭档、拉链嘴、柠檬护符、隐藏的绞刑架、好奇探险家。</p>
+    </div>
+  </div>
+  <p>红队的取舍很清楚：渡轮间隔已经替它拖住了蓝队，诅咒顶多再加几小时，时间奖励却是实打实的分数。唯一可能改变比分的是"快线"：它原本打算等蓝队坐周日那班<b>途经</b>阿纳菲、还要继续开往别处的 Blue Star 时打出，让他们 150 分钟下不了船，被带过阿纳菲。那班船停航后，这个计划就落空了。</p>
+</section>
+
+<section id="lessons">
+  <div class="eyebrow">两队怎么看</div>
+  <h2>复盘要点</h2>
+  <div class="answer b">
+    <h3>蓝队自评</h3>
+    <ul class="plain">
+      <li><b>最大的方法漏洞是没用"可达性"。</b>要是周四晚上就算一遍"红队 11:00（当地）前能到哪些小岛"，能省下 2–3 个问题，也能更早看清真正的瓶颈是去岛上的下一班船。</li>
+      <li><b>藏身的价值在于交通频率，不在于距离。</b>蓝队 22 小时就锁定了阿纳菲，之后又等了约 77 小时才上岛。</li>
+      <li>最有效的问题：开局两次"方位温度计"、能精确计算切分的天气题、用指定坐标把测量题变成几何切分。</li>
+      <li>错误：过度相信模型给出的云量（模型说阿纳菲全阴，照片里却是蓝天），把锡基诺斯、福莱甘兹罗斯排在阿纳菲前面；周五就该查海况预报，在圣托里尼直接等周一的船，不必去克里特绕一圈。</li>
+      <li>对藏的一方的建议：别在正午拍照，照片会暴露经度。</li>
+    </ul>
+  </div>
+  <div class="answer">
+    <h3>红队</h3>
+    <p>红队的赛后感想两次撞上 API 安全误判，没能生成。上面引用的是它藏身期间写下的笔记和行动日志。从这些记录看，它最大的赌注是那 1 分钟的渡轮余量：如果 Maistros 周四晚到几分钟，它在藏身计划里准备好了"人在船上、把阿纳菲港报为藏身车站"的备用方案。</p>
+  </div>
+</section>
+
+<section id="referee">
+  <div class="eyebrow">裁判与数据</div>
+  <h2>真实数据与裁定</h2>
+  <div class="two">
+    <div>
+      <h3>真实发生、影响了比赛的事</h3>
+      <ul class="plain">
+        <li>12-09 Thameslink Purley 事故（红队，按最坏情况仍赶上）</li>
+        <li>12-10 LH907 延误约 50 分钟（蓝队改走慕尼黑）</li>
+        <li>12-10 A3807 提前 18 分钟到雅典</li>
+        <li>12-13 Blue Star Chios 因大风停航（蓝队损失约 13 小时）</li>
+        <li>12-13 OA366 延误 17 分钟</li>
+        <li>天气题与照片的光线、云量，全部用 Open-Meteo 和气象站数据核对</li>
+      </ul>
+    </div>
+    <div>
+      <h3>按时刻表和预报模拟的部分</h3>
+      <ul class="plain">
+        <li>12-14 的 Maistros 航次（按预报风浪判定照常）</li>
+        <li>Blue Star 推迟后的新时刻</li>
+        <li>Q15 照片的光线（按预报）</li>
+      </ul>
+      <p class="muted">比赛进行时，真实时间是 12-13 晚上。这些事件等真实日期过去后会再核对一次，差异只做标注，结果不改。</p>
+    </div>
+  </div>
+  <h3>影响比赛的关键裁定</h3>
+  <ul class="plain">
+    <li>中东（阿联酋、卡塔尔、沙特等）按新加坡外交部的"暂缓一切旅行"公告不在地图内，也不能在那里转机。迪拜、多哈这些枢纽全部出局。</li>
+    <li>天气题取提问时刻所在 UTC 整点的数据（Q2 正是因此成立：按 10:00 的数据答案会相反）。</li>
+    <li>延误只在现实中会公布的时刻告诉玩家（默认起飞前 60 分钟），转机能否赶上按实际推出时间判定。</li>
+    <li>"离开交通工具"= 人下了车或船，并且车或船已经开走。</li>
+    <li>提问时刻 = 实际走到声明提问点的时刻；提早发出的回答顺延到这个时刻再计。</li>
+    <li>照片描述按计算出的太阳位置和实测天气核对，有误先修正再发给寻找方（Q6、Q7、Q15 都被修正过）。</li>
+  </ul>
+</section>
+
+<footer>
+  <p><b>这场模拟怎么跑的：</b>红队、蓝队、裁判各是一个独立的 AI agent，彼此看不到对方的上下文。主持人只负责传话和推进时钟。红队的位置只写在它自己的文件里，由裁判直接读取核验，主持人和观众都看不到。抽牌由红队用带日志的脚本完成，裁判逐题审计。蓝队在行进中时，主持人在登船、开船、到站等时间点向红队播报位置，红队可以在那些时刻出诅咒。</p>
+  <p><b>数据来源：</b>FlightRadar24、FlightAware（航班计划与实际时刻）、gtp.gr（希腊渡轮）、OurAirports、Natural Earth、OpenStreetMap（Nominatim、Overpass）、Open-Meteo（天气与空气质量）。规则依据 Jet Lag: The Game 家庭版、Expansion Pack Vol. 1 和 Expert Mode 的已知内容，按规则书"全球局"建议做了改编（时间类数值 = Large × 5）。</p>
+</footer>
+
+</div>

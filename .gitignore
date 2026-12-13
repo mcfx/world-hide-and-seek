@@ -1,0 +1,8 @@
+# local, generated or private — never commit
+rules/generated/
+run/
+data/
+.venv/
+__pycache__/
+*.pyc
+games/*/recap/maps.json

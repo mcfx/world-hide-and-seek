@@ -1,0 +1,91 @@
+[
+ {
+  "id": "Q1",
+  "type": "therm",
+  "a": [
+   51.5319,
+   -0.1263
+  ],
+  "b": [
+   51.515,
+   -0.3021
+  ],
+  "hotter": false,
+  "note": "3mi thermometer StP 09:00Z -> Ealing Broadway 09:48Z: COLDER"
+ },
+ {
+  "id": "Q2",
+  "type": "note",
+  "note": "wind at 09:00Z lower than ours (18.7-19.1 km/h at Hanwell/Southall)"
+ },
+ {
+  "id": "Q3",
+  "type": "note",
+  "note": "temp at 09:00Z higher than ours (~12.1 C near Southall)"
+ },
+ {
+  "id": "Q4",
+  "type": "therm",
+  "a": [
+   51.503,
+   -0.4206
+  ],
+  "b": [
+   51.4713,
+   -0.4524
+  ],
+  "hotter": false,
+  "note": "1/2mi Hayes 09:59Z -> T2&3 10:07Z: COLDER"
+ },
+ {
+  "id": "Q5",
+  "type": "radar",
+  "lat": 51.47,
+  "lon": -0.4543,
+  "km": 8450,
+  "inside": true,
+  "note": "Choose radar 8450 km from LHR T2/T3 landside 10:12Z: YES within"
+ },
+ {
+  "id": "Q8",
+  "type": "note",
+  "note": "rain at 19:00Z higher than ATH airport (23%) -> excludes Rhodes ports, Halki, Kastellorizo, Kasos, Sitia, AgNik"
+ },
+ {
+  "id": "Q9",
+  "type": "radar",
+  "lat": 37.9364,
+  "lon": 23.9445,
+  "km": 160.93,
+  "inside": false,
+  "note": "Radar 100 mi from ATH 19:41Z: NO"
+ },
+ {
+  "id": "Q10",
+  "type": "radar",
+  "lat": 36.3992,
+  "lon": 25.4793,
+  "km": 16.09,
+  "inside": false,
+  "note": "Radar 10 mi from JTR 06:28Z: NO -> not Santorini/Thirasia"
+ },
+ {
+  "id": "Q11",
+  "type": "note",
+  "note": "2nd admin = Thira regional unit"
+ },
+ {
+  "id": "Q12",
+  "type": "note",
+  "note": "humidity 06Z lower than JTR (80) -> Anafi 76 / Folegandros 78"
+ },
+ {
+  "id": "Q13",
+  "type": "radar",
+  "lat": 36.3992,
+  "lon": 25.4793,
+  "km": 40.23,
+  "inside": true,
+  "note": "Radar 25 mi from JTR: YES -> ANAFI"
+ }
+]

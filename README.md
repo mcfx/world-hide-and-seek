@@ -1,0 +1,119 @@
+# World Hide + Seek — an AI-agent simulation of Jet Lag's transit game
+
+[中文说明](README.zh-CN.md) · [Guide for AI agents](AGENTS.md)
+
+What happens if three AI agents play the Hide + Seek home game from *Jet Lag: The Game* across the **whole
+world**, with **real flights, trains and ferries**, real delays and cancellations, real weather and real maps?
+
+This repository is the record of the first game and the kit to run your own. It is an **unofficial fan project**
+(see [Disclaimer](#disclaimer)).
+
+## Game 1: 100 hours on Anafi
+
+Team RED left London St Pancras on 9 December 2026 and stepped off a small ferry on **Anafi**, a Greek island with
+no airport, **one minute** before the 24-hour hiding period ended. Team BLUE worked out which island it was in under
+22 hours, then spent three more days crossing Greece because no boat went there until Monday.
+
+| | |
+|---|---|
+| RED's score | **119 h 46 min** (100 h 33 min hidden + 19 h of time bonuses) |
+| Questions asked | 18 (radar 6, weather 4, photo 3, thermometer 2, measuring 2, matching 1) |
+| Real-world events that mattered | a ~50-minute flight delay in London, a ferry cancelled by a gale in the Karpathos Sea |
+| Endgame | 90 minutes and 5 questions in the stepped lanes of Chora |
+
+- [Recap page](games/2026-12-game1/recap.html) with maps, the full timeline and both teams' reflections (in
+  Chinese; download it and open it in a browser, or serve the repository with GitHub Pages).
+- [Game folder](games/2026-12-game1/README.md): the spectator log, every question and answer, the hider's plan and
+  logs, the seekers' notes and scripts, the referee's rulings.
+
+The main lesson: a hider who can reach a place with a ferry every few days wins on timetables, not on wits. The rules
+now require an hourly service at the hiding station and a frequent last mile (see
+[changes since game 1](#changes-since-game-1)).
+
+## How it works
+
+- **Three agents and a game master.** Team RED and Team BLUE are long-lived agents with private notes. The referee
+  sees everything and is called fresh for each task, with its memory kept in files. A game-master agent (usually your
+  main coding agent) relays every message, owns the clock and keeps the logs. No agent ever talks to another directly.
+- **Real data.** Flights are checked against FlightRadar24 and FlightAware: scheduled times for planning, actual
+  times (delays, cancellations) for what happens. Trains and ferries come from published timetables. Answers to
+  weather questions come from Open-Meteo, geography from OpenStreetMap, Natural Earth and OurAirports. Events after
+  the real-world present are ruled from timetables and forecasts.
+- **Watched like a TV episode.** The game master's screen is the audience's view: questions, answers, cards and the
+  seekers' travel are visible, but the hider's location is not. The hider writes its plan and position to files that
+  only the referee reads; the game master checks their format without printing them.
+- **Honest randomness.** The hider draws cards with a logged deck tool, and the referee audits every draw.
+- **Global scale.** Following the rulebook's own suggestion for a global game: 24-hour hiding period and Large-game
+  time values multiplied by 5. The full adaptation is in [rules/world_rules.md](rules/world_rules.md).
+
+## Repository layout
+
+```
+rules/world_rules.md        the global-game adaptation (our own text)
+rules/generated/            official rules bundle, built locally by tools/import_rules.py (git-ignored)
+protocol/protocol.md        message formats, secrecy rules, standing orders, stateless referee
+protocol/prompts/           role prompts for the team agents and the referee
+tools/                      flights.py, geo.py, hider_deck.py, check_format.py, import_rules.py, fetch_data.py, new_game.py
+games/2026-12-game1/        everything from game 1
+run/                        the working folders of the game in progress (git-ignored, created by tools/new_game.py)
+data/                       downloaded open datasets (git-ignored, filled by tools/fetch_data.py)
+```
+
+## Quick start
+
+Requires Python 3.11+.
+
+```sh
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+python tools/fetch_data.py      # airports, coastlines, borders (open data)
+python tools/import_rules.py    # builds rules/generated/ from fan sources at pinned versions
+python tools/new_game.py        # creates run/
+```
+
+Then hand [AGENTS.md](AGENTS.md) to your agent (for example Claude Code: "Read AGENTS.md and run a game for me").
+It explains how to set the game up with you, spawn the team and referee agents, and run the loop. If the rules
+import is incomplete, the guide tells the agent to search the web for the missing parts.
+
+Some sources rate-limit scrapers. You can route retries through your own proxy with
+`JLSIM_PROXY=http://user:pass@host:port`.
+
+## Rules and copyright
+
+This repository contains **no official card or rulebook text**. The game's wording belongs to Wendover Productions.
+`tools/import_rules.py` downloads it at pinned commits from fan-maintained sources
+([monolu/jetlag-stockholm](https://github.com/monolu/jetlag-stockholm),
+[Patokyo/jetlagtools-hiderdeck](https://github.com/Patokyo/jetlagtools-hiderdeck),
+[butlerx/jetlag](https://github.com/butlerx/jetlag), the fan rulebook site
+[jet-lag-web.pages.dev](https://jet-lag-web.pages.dev) and the official expansion clarifications), converts it on
+your machine and checks it for completeness. Keep `rules/generated/` local; do not commit or redistribute it. If you
+enjoy this, [buy the game](https://store.nebula.tv/collections/jetlag).
+
+## Changes since game 1
+
+Game 1 exposed two problems, so the rules and protocol were revised after it:
+
+1. **Service requirement for hiding zones** (world_rules §2): the hiding station needs a departure at least every
+   hour from 07:00 to 21:00 (the show's Japan-season practice), and the last mile from a busy airport must run at
+   least every 2 hours.
+2. **Pixel-objective photos** (world_rules §6): RED's photo described the light as "midday", which a real photo
+   would not say, and it gave away its longitude. Photo answers may now describe only what is visible in the frame.
+3. **Standing orders** replace the game master pinging the hider at every boarding and stop.
+4. **Stateless referee**: a fresh agent per task, with rulings and state kept in files.
+
+## Data sources and licences
+
+OpenStreetMap data (ODbL, © OpenStreetMap contributors), Natural Earth and OurAirports (public domain), Open-Meteo
+(CC BY 4.0). Flight times in the game records are facts observed on FlightRadar24 and FlightAware; the tools read
+their public pages, so respect their terms of service. Details in [NOTICE.md](NOTICE.md).
+
+## Disclaimer
+
+This is an unofficial fan project. It is not affiliated with, endorsed by or sponsored by Jet Lag: The Game,
+Wendover Productions LLC or Nebula. "Jet Lag: The Game" and "Hide + Seek" are used only to describe what this
+project simulates.
+
+## Licence
+
+Code: [MIT](LICENSE). Documentation and the game records in `games/`: CC BY 4.0. Third-party material keeps its own
+licence (see [NOTICE.md](NOTICE.md)). The game records were written by AI agents (Claude) during the simulation.

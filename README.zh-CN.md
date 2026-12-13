@@ -1,0 +1,106 @@
+# 全球捉迷藏：用 AI agent 模拟 Jet Lag 的交通捉迷藏
+
+[English](README.md) · [给 AI agent 的操作说明（英文）](AGENTS.md)
+
+如果让三个 AI agent 在**全世界**范围内玩《Jet Lag: The Game》的 Hide + Seek 家庭版，用**真实的航班、火车和渡轮**，
+遇上真实的延误和停航，用真实的天气和地图，会发生什么？
+
+这个仓库记录了第一局的全过程，并提供了自己开一局所需的全部工具。这是一个**非官方的粉丝项目**（见[免责声明](#免责声明)）。
+
+## 第一局：阿纳菲 100 小时
+
+红队 2026 年 12 月 9 日从伦敦 St Pancras 出发，赶在 24 小时藏身期结束前**1 分钟**，坐小渡轮登上了没有机场的希腊小岛**阿纳菲**。
+蓝队只用不到 22 小时就推断出是哪座岛，却又在希腊兜了三天，因为周一之前根本没有船去那里。
+
+| | |
+|---|---|
+| 红队得分 | **119 小时 46 分**（藏身 100 小时 33 分 + 时间奖励 19 小时） |
+| 提问数 | 18（雷达 6、天气 4、照片 3、温度计 2、测量 2、匹配 1） |
+| 影响比赛的真实事件 | 伦敦航班延误约 50 分钟；卡尔帕索斯海峡大风导致渡轮停航 |
+| 终局 | 在 Chora 村的台阶巷里，用了 90 分钟、5 个问题 |
+
+- [复盘网页](games/2026-12-game1/recap.html)：路线图、藏身区地图、完整时间线和两队自评。下载后用浏览器打开，或者通过 GitHub Pages 访问。
+- [第一局资料目录](games/2026-12-game1/README.md)：上帝视角日志、每道题的问答、红队的藏身计划和日志、蓝队的笔记和脚本、裁判的全部裁定。
+
+最大的教训：如果藏的一方能去一个几天才有一班船的地方，赢靠的是时刻表而不是技巧。所以规则已经改成要求藏身车站每小时有车，最后一程也要有足够密的班次（见[第一局之后的改动](#第一局之后的改动)）。
+
+## 怎么运作
+
+- **三个 agent 加一个主持人。** 红队、蓝队是全程常驻的 agent，各有私人笔记。裁判掌握全部信息，每次任务都新开一个，记忆保存在文件里。主持人通常就是你的主 agent，负责传话、推进时钟和记日志。agent 之间从不直接对话。
+- **真实数据。**
+  - **航班**：对照 FlightRadar24 和 FlightAware 核验。做计划用计划时刻，实际发生什么按真实时刻（含延误、取消）。
+  - **火车和渡轮**：用公布的时刻表。
+  - **天气题**：用 Open-Meteo 的数据。
+  - **地理**：用 OpenStreetMap、Natural Earth 和 OurAirports。
+  - **晚于现实当下的事件**：按时刻表和天气预报裁定。
+- **像看节目一样观看。** 主持人的屏幕就是观众视角：问题、答案、卡牌和寻找方的行程都看得到，看不到藏的一方在哪。藏的一方把计划和位置写进只有裁判能读的文件，主持人只检查格式，不显示内容。
+- **随机性可审计。** 藏的一方用带日志的发牌工具抽牌，裁判逐次审计。
+- **全球尺度。** 按规则书自己对全球局的建议：藏身期 24 小时，时间类数值取 Large 规模 ×5。完整改编规则见 [rules/world_rules.md](rules/world_rules.md)。
+
+## 目录结构
+
+```
+rules/world_rules.md        全球局改编规则（我们自己写的）
+rules/generated/            官方规则包，由 tools/import_rules.py 在本地生成（不进 git）
+protocol/protocol.md        消息格式、保密规则、条件指令、无状态裁判
+protocol/prompts/           队伍 agent 和裁判 agent 的角色提示词
+tools/                      flights.py、geo.py、hider_deck.py、check_format.py、import_rules.py、fetch_data.py、new_game.py
+games/2026-12-game1/        第一局的全部资料
+run/                        进行中这一局的工作目录（不进 git，由 tools/new_game.py 创建）
+data/                       下载的开放数据（不进 git，由 tools/fetch_data.py 下载）
+```
+
+## 快速开始
+
+需要 Python 3.11 以上。
+
+```sh
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+python tools/fetch_data.py      # 机场、海岸线、国界等开放数据
+python tools/import_rules.py    # 从粉丝来源按固定版本生成 rules/generated/
+python tools/new_game.py        # 创建 run/
+```
+
+然后把 [AGENTS.md](AGENTS.md) 交给你的 agent，比如对 Claude Code 说"读 AGENTS.md，帮我开一局"。里面写了怎么和你商定设置、
+启动队伍和裁判 agent、推进游戏。如果规则导入不完整，说明里会让 agent 自己上网搜索补齐。
+
+部分数据源会限制抓取频率，可以设置 `JLSIM_PROXY=http://user:pass@host:port`，让失败的请求通过你自己的代理重试。
+
+## 规则与版权
+
+本仓库**不包含任何官方卡牌或规则书原文**，这些文字的版权属于 Wendover Productions。
+
+`tools/import_rules.py` 会按固定 commit 从几个粉丝维护的来源下载原文，在你的机器上转换格式并检查完整性。来源有：
+[monolu/jetlag-stockholm](https://github.com/monolu/jetlag-stockholm)、
+[Patokyo/jetlagtools-hiderdeck](https://github.com/Patokyo/jetlagtools-hiderdeck)、
+[butlerx/jetlag](https://github.com/butlerx/jetlag)、粉丝规则站 [jet-lag-web.pages.dev](https://jet-lag-web.pages.dev)，以及官方的扩展包澄清文件。
+
+生成的 `rules/generated/` 请只在本地使用，不要提交或再分发。喜欢这个游戏的话，请[购买正版](https://store.nebula.tv/collections/jetlag)。
+
+## 第一局之后的改动
+
+第一局暴露了两个问题，所以赛后修订了规则和协议：
+
+1. **藏身车站的班次要求**（world_rules §2）：藏身车站在当地 07:00 到 21:00 之间每小时至少一班（节目日本季的做法）；从一个繁忙机场过去的最后一程，班次间隔不超过 2 小时。
+2. **照片只写画面里看得到的东西**（world_rules §6）：红队把光线写成"正午"，真实照片不会写这个，结果泄露了经度。现在照片答案只能描述画面中可见的内容。
+3. **条件指令**：不再由主持人在每次上车、靠站时提醒藏的一方，改为由它预先登记触发条件。
+4. **无状态裁判**：每次任务开一个新的裁判 agent，裁定和状态都保存在文件里。
+
+## 数据来源与许可
+
+- OpenStreetMap 数据：ODbL 许可，© OpenStreetMap 贡献者。
+- Natural Earth、OurAirports：公有领域。
+- Open-Meteo：CC BY 4.0。
+- 航班时刻：比赛记录里的航班时刻是在 FlightRadar24 和 FlightAware 上观察到的事实。工具读取的是它们的公开页面，请遵守其服务条款。
+
+详见 [NOTICE.md](NOTICE.md)。
+
+## 免责声明
+
+这是非官方的粉丝项目，与 Jet Lag: The Game、Wendover Productions LLC 及 Nebula 没有任何关联，也未获其认可或赞助。
+"Jet Lag: The Game" 和 "Hide + Seek" 仅用于说明本项目模拟的对象。
+
+## 许可
+
+代码采用 [MIT](LICENSE)；文档和 `games/` 下的比赛记录采用 CC BY 4.0；第三方材料保留各自的许可（见 [NOTICE.md](NOTICE.md)）。比赛记录由 AI agent（Claude）在模拟过程中写成。
