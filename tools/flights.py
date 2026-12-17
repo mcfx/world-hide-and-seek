@@ -6,12 +6,16 @@ Usage:
   flights.py flight IDENT           # FlightRadar24 history+schedule for a flight number (e.g. BA117, EK2) ~7 days back, ~7 days ahead; times are airport-local
   flights.py airport CODE           # airport info (name, city, country, lat/lon, timezone)
 
-Data is cached in data/cache for 20 minutes to be polite to the sources.
+Data is cached in data/cache for 20 minutes to be polite to the sources. During a game every response is also kept
+in run/referee/evidence/ (see tools/evidence.py).
 """
 import hashlib, html, json, os, re, sys, time, csv
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 import requests
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import evidence  # raw copies of every response during a game (tools/evidence.py)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, "data", "cache")
@@ -25,6 +29,7 @@ def fetch(url, ttl=1200):
     if os.path.exists(p) and time.time() - os.path.getmtime(p) < ttl:
         return open(p, encoding="utf-8").read()
     hdr = {"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"}
+    via = "direct"
     try:
         r = requests.get(url, headers=hdr, timeout=40)
         r.raise_for_status()
@@ -32,8 +37,10 @@ def fetch(url, ttl=1200):
         if not PROXY:
             raise
         # rate-limited or blocked: retry once through the configured proxy
+        via = "proxy"
         r = requests.get(url, headers=hdr, timeout=60, proxies={"https": PROXY, "http": PROXY})
         r.raise_for_status()
+    evidence.record(r.url, r.content, r.status_code, r.headers.get("Date"), r.headers.get("Content-Type"), via=via)
     open(p, "w", encoding="utf-8").write(r.text)
     return r.text
 

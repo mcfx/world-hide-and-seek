@@ -168,6 +168,8 @@ as the official book defines). Station name (for name length): OSM `name:en` if 
   - `tools/flights.py airport SIN` — airport info + timezone.
   - `tools/geo.py …` — distances, geocoding, admin divisions, nearest airports/POIs, coast/border distance,
     elevation, local time, radar circle test, weather. Run without arguments for help.
+  - `tools/evidence.py fetch URL` — keep a raw copy of a page you rely on. Lookups by the two tools above are kept
+    automatically in `run/referee/evidence/`, which only the referee reads.
   - Plus WebSearch / WebFetch for timetables (trains, ferries), airline schedules, maps, Wikipedia.
 
 ## 7. Referee rulings (public, binding)

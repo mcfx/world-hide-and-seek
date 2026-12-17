@@ -55,7 +55,7 @@ rules/world_rules.md        the global-game adaptation (our own text)
 rules/generated/            official rules bundle, built locally by tools/import_rules.py (git-ignored)
 protocol/protocol.md        message formats, secrecy rules, standing orders, stateless referee
 protocol/prompts/           role prompts for the team agents and the referee
-tools/                      flights.py, geo.py, hider_deck.py, check_format.py, import_rules.py, fetch_data.py, new_game.py
+tools/                      flights.py, geo.py, evidence.py, hider_deck.py, check_format.py, import_rules.py, fetch_data.py, new_game.py
 games/2026-12-game1/        everything from game 1
 run/                        the working folders of the game in progress (git-ignored, created by tools/new_game.py)
 data/                       downloaded open datasets (git-ignored, filled by tools/fetch_data.py)
@@ -102,6 +102,10 @@ Game 1 exposed two problems, so the rules and protocol were revised after it:
    would not say, and it gave away its longitude. Photo answers may now describe only what is visible in the frame.
 3. **Standing orders** replace the game master pinging the hider at every boarding and stop.
 4. **Stateless referee**: a fresh agent per task, with rulings and state kept in files.
+5. **Raw evidence and the start date** (from the post-game reality check): free data histories are short (flight
+   pages about a week, AIS port calls about 5 days). A game now starts about 4–5 days before real-world now,
+   `tools/evidence.py` keeps raw copies of everything the tools fetch (kept locally, never published), and events
+   ruled as future are checked against reality within about 5 days.
 
 ## Data sources and licences
 

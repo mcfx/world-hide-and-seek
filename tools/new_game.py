@@ -7,6 +7,7 @@ run/
   game/      GM files: log.md (spectator log), questions.md, state.md (the GM's memory)
   gm/        GM-only scratch
   referee/   referee files: rulings.md, r<N>_state.md, r<N>_hider_truth.md, deck_<N>.json
+  referee/evidence/   raw copies of fetched data (tools/evidence.py): secret during a round, private for good
   teams/red/, teams/blue/   each team's private folder (notes.md, hiding_plan.md, hider_log.md, inbox.md, orders*.md)
 
 Referee rulings carry over between games only if you copy them in on purpose (e.g. from games/*/referee/rulings.md).
@@ -35,6 +36,7 @@ def main():
         os.makedirs(os.path.dirname(path), exist_ok=True)
         open(path, "w", encoding="utf-8").write(body)
     os.makedirs(os.path.join(RUN, "gm"), exist_ok=True)
+    os.makedirs(os.path.join(RUN, "referee", "evidence"), exist_ok=True)
     if not os.path.exists(os.path.join(ROOT, "rules", "generated", "cards.json")):
         print("warning: rules/generated/cards.json is missing; run tools/import_rules.py first")
     print(f"created {RUN}. Next: shuffle the round-1 deck with tools/hider_deck.py 1 init")

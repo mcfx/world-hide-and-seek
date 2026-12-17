@@ -46,7 +46,7 @@ rules/world_rules.md        全球局改编规则（我们自己写的）
 rules/generated/            官方规则包，由 tools/import_rules.py 在本地生成（不进 git）
 protocol/protocol.md        消息格式、保密规则、条件指令、无状态裁判
 protocol/prompts/           队伍 agent 和裁判 agent 的角色提示词
-tools/                      flights.py、geo.py、hider_deck.py、check_format.py、import_rules.py、fetch_data.py、new_game.py
+tools/                      flights.py、geo.py、evidence.py、hider_deck.py、check_format.py、import_rules.py、fetch_data.py、new_game.py
 games/2026-12-game1/        第一局的全部资料
 run/                        进行中这一局的工作目录（不进 git，由 tools/new_game.py 创建）
 data/                       下载的开放数据（不进 git，由 tools/fetch_data.py 下载）
@@ -88,6 +88,7 @@ python tools/new_game.py        # 创建 run/
 2. **照片只写画面里看得到的东西**（world_rules §6）：红队把光线写成"正午"，真实照片不会写这个，结果泄露了经度。现在照片答案只能描述画面中可见的内容。
 3. **条件指令**：不再由主持人在每次上车、靠站时提醒藏的一方，改为由它预先登记触发条件。
 4. **无状态裁判**：每次任务开一个新的裁判 agent，裁定和状态都保存在文件里。
+5. **原始数据存档与开局时间**（来自赛后核对）：免费数据源的历史很短，航班页约一周，AIS 靠港记录约 5 天。所以开局时间定在真实当下之前约 4–5 天；`tools/evidence.py` 保存工具抓到的所有原始返回，只留在本地，不发布；按"未来"裁定的事件要在约 5 天内和真实情况核对。
 
 ## 数据来源与许可
 

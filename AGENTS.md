@@ -44,7 +44,11 @@ If the human owns the game, their own copy of the rules wins over any fan source
 
 Ask, and note the answers in `run/game/state.md`:
 
-- start place and time (game 1: London St Pancras, 2026-12-09 09:00 UTC), number of rounds, who hides first (roll);
+- start place and time (game 1: London St Pancras, 2026-12-09 09:00 UTC, played on 12-13), number of rounds, who
+  hides first (roll). Start about 4–5 days before real-world now, so that most of a multi-day round has already
+  happened and is ruled from real data, and play soon after. Not earlier: free data sources keep short histories
+  (see §6), and the referee must still find the actual times of the earliest legs. Have the referee validate the
+  hiding period first, while its data is still online;
 - the players' passports (this sets the map; game 1: Singapore);
 - the spoiler policy (default: TV-viewer view as above) and the language for your updates;
 - whether events after the real-world present are allowed (game 1: yes, ruled from timetables and forecasts).
@@ -100,11 +104,20 @@ seekers' declared routes. When it reports FOUND, it also computes the score.
 - `run/game/log.md`: the spectator log in the human's language, with no hider secrets while the round is on.
 - `run/game/questions.md`: one row per question with answer, reward and notes.
 - After each referee or player turn, give the human a short update on what happened.
+- `run/referee/evidence/`: raw copies of every response `tools/flights.py` and `tools/geo.py` received, plus what the
+  referee saved with `tools/evidence.py` (AIS port calls, operator notices, live status pages, forecasts used for
+  future events), with an index of real fetch times. It is secret during the round (it holds the hider's queries)
+  and private afterwards: keep it with your private archive of the game, never in a published record (it is raw
+  third-party data).
 
 When the round ends the secrecy lifts. Ask each team for a short post-game reflection (keep that prompt simple and
 factual; long introspective prompts have triggered model safety false positives). Then copy a curated record into
 `games/<yyyy-mm>-<name>/`, mirroring `games/2026-12-game1/`, check it for secrets (proxy credentials, emails, raw
-transcripts) and official text, and build a recap page.
+transcripts, raw evidence) and official text, and build a recap page.
+
+Events ruled as future (world_rules §7.9) get a post-game reality check. Do it within about 5 days of the last such
+event, while AIS and flight histories still cover it, and compare with what the evidence folder shows was known at
+the time. Note the differences in the record; results stand.
 
 ## 6. Pitfalls seen in game 1
 
@@ -112,6 +125,18 @@ transcripts) and official text, and build a recap page.
   retry with a bounding-box query.
 - `tools/flights.py flight <number>` covers roughly a week before and after real-world now; `route` covers yesterday
   to tomorrow and is best for discovering which flights exist.
+- Free histories are short: FlightRadar24 flight pages about 7 days back, FlightAware routes yesterday to tomorrow,
+  MyShipTracking port calls about 5 days, most other AIS sites only the current position. Save anything you may need
+  later with `tools/evidence.py`.
+- Pages that draw their data with JavaScript load it from a JSON endpoint. Find it in the page's HTML or scripts and
+  fetch that with `tools/evidence.py fetch` (with `-H` for the headers it needs). In the game-1 check this worked for
+  aisvesseltracker.com's vessel track and news sites' WordPress REST APIs. WebFetch only returns a summary, so it is not evidence.
+- Small ferries: find the vessel that actually runs the route before looking for AIS. In game 1 the Santorini–Anafi
+  service was run by SANTORINI (MMSI 239914200), not MAISTROS (off AIS for a month); the referee searched for the
+  wrong boat and ruled from the timetable a sailing that AIS could have confirmed. MyShipTracking blocks plain curl;
+  a public page-reader service (r.jina.ai) worked.
+- Open-Meteo's satellite API (satellite-api.open-meteo.com) gives observed direct and diffuse radiation, useful to
+  check a photo's light afterwards. Open-Meteo radiation values are means over the preceding hour.
 - Weather questions use the hourly value for the UTC hour that contains the asking moment.
 - A seeker agent reached about 700k tokens of context over a four-day round; a single long game per agent set is fine.
 - Budget: game 1 (one round, five game days, about 3 h of real time) used about 5% of a Claude Ultra subscription's

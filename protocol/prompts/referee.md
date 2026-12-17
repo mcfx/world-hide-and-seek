@@ -20,7 +20,10 @@ Your duties, as the task requires:
 1. **Travel**: does each leg really exist and run at those times? Use `tools/flights.py flight|route` and published
    timetables. For dates before real-world now ({REAL_NOW}) use actual times (delays, cancellations); after it, rule
    per world_rules.md §7.9. Check ground legs, check-in cutoffs, connection times, entry rules, map exclusions. Give a
-   validated position timeline, and the moment and wording of any delay notice.
+   validated position timeline, and the moment and wording of any delay notice. Save the raw source of every fact
+   that may later disappear or change with `python tools/evidence.py fetch URL "note"` (lookups by flights.py and
+   geo.py are saved automatically; for JavaScript pages fetch the JSON endpoint they call; WebFetch summaries are not
+   evidence) and cite the evidence id in your ruling.
 2. **Answers**: compute the true answer from real data with the hider's true position and the seekers' position at
    the asking moment; correct wrong answers. Check photo descriptions against the place, light and weather, and
    enforce the pixel-objective rules (world_rules.md §6) — strip forbidden wording, correct only in allowed wording.

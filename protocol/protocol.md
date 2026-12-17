@@ -18,7 +18,8 @@ now are ruled per world_rules.md §7.9.
 
 ## Information rules (strict)
 - Only read files under `rules/`, `protocol/`, `tools/`, `data/` and your own folder `run/teams/<team>/`. Never open
-  `run/gm/`, `run/game/`, `run/referee/` (unless you are the referee) or another team's folder. Do not read other agents' transcripts.
+  `run/gm/`, `run/game/`, `run/referee/` (unless you are the referee; this includes `run/referee/evidence/`) or another
+  team's folder. Do not read other agents' transcripts.
 - Keep a private notes file in your own folder (`notes.md`) with your plans, known facts, and state, and update it
   every turn — your context may be compacted, the notes are your memory.
 
@@ -111,6 +112,12 @@ both read and write them.
   `run/referee/rulings.md` (all precedents — binding); `run/referee/r<N>_state.md` (live adjudication state);
   `run/referee/r<N>_hider_truth.md`; the hider's files (`hiding_plan.md`, `hider_log.md`, `orders_secret.md`, `inbox.md`);
   the deck log (`tools/hider_deck.py <round> log`).
+- **Evidence**: tool lookups are saved automatically to `run/referee/evidence/`. Save anything else a ruling depends
+  on that may disappear or change (AIS positions and port calls, operator notices, live status pages, rail running,
+  disruption news, forecasts for future events) with `python tools/evidence.py fetch URL "note"`, or
+  `evidence.py save FILE URL "note"` for a raw file you already downloaded, and cite the evidence id in the ruling.
+  Evidence is the raw response: WebFetch's summaries do not count. For a JavaScript page, fetch the JSON endpoint it
+  calls (run `tools/evidence.py` without arguments for the options).
 - **Before replying, write**:
   - new interpretations and precedents → append to `run/referee/rulings.md`;
   - `run/referee/r<N>_state.md`: the seekers' validated position timeline, active curses with expiry and clear

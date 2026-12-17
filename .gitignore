@@ -6,3 +6,6 @@ data/
 __pycache__/
 *.pyc
 games/*/recap/maps.json
+# private: proxy settings and raw evidence (tools/evidence.py) are never published
+local.env
+**/evidence/

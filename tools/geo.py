@@ -21,6 +21,9 @@ Usage (all distances printed in km and miles):
 import json, math, os, sys, time, csv
 import requests
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import evidence  # raw copies of every response during a game (tools/evidence.py)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 UA = {"User-Agent": "jetlagsim-research/0.1 (hide-and-seek simulation)"}
@@ -40,16 +43,23 @@ def fmt(km):
     return f"{km:.2f} km ({km / 1.609344:.2f} mi)"
 
 
+def _keep(r, via, data=None):
+    evidence.record(r.url, r.content, r.status_code, r.headers.get("Date"), r.headers.get("Content-Type"), data=data,
+                    via=via)
+
+
 def get(url, **kw):
     try:
         r = requests.get(url, headers=UA, timeout=40, **kw)
         r.raise_for_status()
+        _keep(r, "direct")
         return r
     except requests.RequestException:
         if not PROXY:
             raise
         r = requests.get(url, headers=UA, timeout=60, proxies={"https": PROXY, "http": PROXY}, **kw)
         r.raise_for_status()
+        _keep(r, "proxy")
         return r
 
 
@@ -127,6 +137,7 @@ def overpass(q):
         try:
             r = requests.post(url, data={"data": q}, headers=UA, timeout=120)
             if r.status_code == 200 and r.text.lstrip().startswith("{"):
+                _keep(r, "direct", data=q)
                 return r.json()
             last = r.text[:200]
         except requests.RequestException as e:
