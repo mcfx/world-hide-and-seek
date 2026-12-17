@@ -54,7 +54,8 @@ curses, cards, the seekers' travel — but **NOT the hider's location**. Therefo
   to flipping (e.g. "just outside the radius").
 
 ### Hider → GM (each turn)
-Before replying: compute the answer, draw your reward with `tools/hider_deck.py <round> draw N Q<k>-<category>` and
+Before replying: compute the answer (weather questions: get your reading with `python tools/weather_q.py hider <k>
+<var> <your lat> <your lon> <asking UTC>` at your true position and answer from it), draw your reward with `tools/hider_deck.py <round> draw N Q<k>-<category>` and
 keep cards with `keep` (only after you decided to answer — veto/randomize first if you want), play cards (`play`,
 `note` for costs), update `run/teams/<you>/hider_log.md` (SECRET: current spot lat/lon + description, reasoning, what you
 did) and your standing orders (below).

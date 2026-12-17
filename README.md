@@ -55,7 +55,7 @@ rules/world_rules.md        the global-game adaptation (our own text)
 rules/generated/            official rules bundle, built locally by tools/import_rules.py (git-ignored)
 protocol/protocol.md        message formats, secrecy rules, standing orders, stateless referee
 protocol/prompts/           role prompts for the team agents and the referee
-tools/                      flights.py, geo.py, evidence.py, hider_deck.py, check_format.py, import_rules.py, fetch_data.py, new_game.py
+tools/                      flights.py, geo.py, weather_q.py, evidence.py, hider_deck.py, check_format.py, import_rules.py, fetch_data.py, new_game.py
 games/2026-12-game1/        everything from game 1
 run/                        the working folders of the game in progress (git-ignored, created by tools/new_game.py)
 data/                       downloaded open datasets (git-ignored, filled by tools/fetch_data.py)
@@ -93,7 +93,8 @@ enjoy this, [buy the game](https://store.nebula.tv/collections/jetlag).
 
 ## Changes since game 1
 
-Game 1 exposed two problems, so the rules and protocol were revised after it:
+Game 1 exposed two problems, and the review after it led to more changes. The rules and protocol now differ from
+game 1's as follows:
 
 1. **Service requirement for hiding zones** (world_rules §2): the hiding station needs a departure at least every
    hour from 07:00 to 21:00 (the show's Japan-season practice), and the last mile from a busy airport must run at
@@ -106,6 +107,13 @@ Game 1 exposed two problems, so the rules and protocol were revised after it:
    pages about a week, AIS port calls about 5 days). A game now starts about 4–5 days before real-world now,
    `tools/evidence.py` keeps raw copies of everything the tools fetch (kept locally, never published), and events
    ruled as future are checked against reality within about 5 days.
+6. **Expert Mode question book** (world_rules §5): the standard book's strongest global tools (radar "Choose",
+   Measuring, Tentacles) are gone. Game 2 uses the Expert book at Large size, where a "no" answer gives the hider
+   draw 4 keep 2, plus house questions for the global map: 250, 1,000 and 2,500 mi radars, a 1,000 mi thermometer for
+   flights and the Country match. The endgame follows the Expert rulebook (found at 10 ft).
+7. **Weather readings with a random error** (world_rules §5): each side reads a "phone app" value, interpolated to the
+   minute with its own normally distributed error, so close comparisons give only rough information
+   (`tools/weather_q.py`).
 
 ## Data sources and licences
 

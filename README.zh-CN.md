@@ -46,7 +46,7 @@ rules/world_rules.md        全球局改编规则（我们自己写的）
 rules/generated/            官方规则包，由 tools/import_rules.py 在本地生成（不进 git）
 protocol/protocol.md        消息格式、保密规则、条件指令、无状态裁判
 protocol/prompts/           队伍 agent 和裁判 agent 的角色提示词
-tools/                      flights.py、geo.py、evidence.py、hider_deck.py、check_format.py、import_rules.py、fetch_data.py、new_game.py
+tools/                      flights.py、geo.py、weather_q.py、evidence.py、hider_deck.py、check_format.py、import_rules.py、fetch_data.py、new_game.py
 games/2026-12-game1/        第一局的全部资料
 run/                        进行中这一局的工作目录（不进 git，由 tools/new_game.py 创建）
 data/                       下载的开放数据（不进 git，由 tools/fetch_data.py 下载）
@@ -82,13 +82,15 @@ python tools/new_game.py        # 创建 run/
 
 ## 第一局之后的改动
 
-第一局暴露了两个问题，所以赛后修订了规则和协议：
+第一局暴露了两个问题，赛后复盘又带来了更多改动。现在的规则和协议与第一局相比有这些不同：
 
 1. **藏身车站的班次要求**（world_rules §2）：藏身车站在当地 07:00 到 21:00 之间每小时至少一班（节目日本季的做法）；从一个繁忙机场过去的最后一程，班次间隔不超过 2 小时。
 2. **照片只写画面里看得到的东西**（world_rules §6）：红队把光线写成"正午"，真实照片不会写这个，结果泄露了经度。现在照片答案只能描述画面中可见的内容。
 3. **条件指令**：不再由主持人在每次上车、靠站时提醒藏的一方，改为由它预先登记触发条件。
 4. **无状态裁判**：每次任务开一个新的裁判 agent，裁定和状态都保存在文件里。
 5. **原始数据存档与开局时间**（来自赛后核对）：免费数据源的历史很短，航班页约一周，AIS 靠港记录约 5 天。所以开局时间定在真实当下之前约 4–5 天；`tools/evidence.py` 保存工具抓到的所有原始返回，只留在本地，不发布；按"未来"裁定的事件要在约 5 天内和真实情况核对。
+6. **Expert Mode 题库**（world_rules §5）：标准题库里全球范围最强的工具（自选半径雷达、测量题、触手题）都去掉了。第二局用 Large 规模的 Expert 题库，答“否”时藏方抽 4 留 2；另加适合全球地图的自定题：250、1000、2500 英里雷达，给航班用的 1000 英里温度计，以及“是否同一个国家”。终局按 Expert 规则书（10 英尺内算找到）。
+7. **天气读数带随机误差**（world_rules §5）：双方各读一个“手机 App”数值，按分钟插值，再各加一个正态分布的误差，所以差距小的时候只能得到大致信息（`tools/weather_q.py`）。
 
 ## 数据来源与许可
 

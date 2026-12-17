@@ -2,7 +2,8 @@
 """Hider deck engine. The HIDER runs it to draw/keep/play; the REFEREE audits it (log) and rolls dice.
 Nobody may read the state file directly (it contains the deck order).
 
-State lives in run/referee/deck_<round>.json. Cards come from rules/generated/cards.json (built by tools/import_rules.py):
+State lives in run/referee/deck_<round>.json. Cards come from rules/generated/cards.json (built by tools/import_rules.py),
+plus rules/cards_extra.json if present (house additions in our own words, same fields):
   [{"id": "TB-RED-1", "name": "...", "type": "time_bonus|powerup|curse|time_trap|pct_bonus|...", "count": 3, "text": "...", ...}, ...]
 
 Usage:
@@ -48,6 +49,9 @@ def main():
     if cmd == "init":
         seed = int(args[0]) if args else int.from_bytes(os.urandom(6), "big")
         cards = json.load(open(os.path.join(ROOT, "rules", "generated", "cards.json")))
+        extra = os.path.join(ROOT, "rules", "cards_extra.json")  # house additions, e.g. the known Expert Mode cards
+        if os.path.exists(extra):
+            cards += json.load(open(extra))
         deck = []
         for c in cards:
             for k in range(int(c.get("count", 1))):

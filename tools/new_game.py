@@ -6,7 +6,7 @@ Usage: tools/new_game.py [--force]
 run/
   game/      GM files: log.md (spectator log), questions.md, state.md (the GM's memory)
   gm/        GM-only scratch
-  referee/   referee files: rulings.md, r<N>_state.md, r<N>_hider_truth.md, deck_<N>.json
+  referee/   referee files: rulings.md, r<N>_state.md, r<N>_hider_truth.md, deck_<N>.json, weather_draws.json
   referee/evidence/   raw copies of fetched data (tools/evidence.py): secret during a round, private for good
   teams/red/, teams/blue/   each team's private folder (notes.md, hiding_plan.md, hider_log.md, inbox.md, orders*.md)
 

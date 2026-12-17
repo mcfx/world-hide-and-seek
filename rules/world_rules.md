@@ -11,8 +11,9 @@ The concrete values below (start time and place, passports, round order) were ga
 anew for each game and announces them at the start.
 
 - **Teams**: Team RED and Team BLUE, 2 players each. A team always acts as one unit and stays together (house rule:
-  teams may not split up). Both teams hold **Singapore passports**.
-- **Rounds**: each team hides once (2 rounds). Order was decided by die roll. The longer hiding time wins.
+  teams may not split up). Both teams hold the passport set at setup (game 1: **Singapore**).
+- **Rounds**: set at setup. Game 1 played one round (RED hid, chosen by die roll); a one-round game's result is the
+  hider's score. In a two-round game each team hides once and the longer hiding time wins.
 - **Round 1 start**: **Wednesday 2026-12-09 09:00 UTC (= 09:00 GMT London)**, both teams at **London St Pancras
   International** (51.5319, -0.1263). Round 2 starts 10 minutes after the round-1 hider is found, from the hiding spot.
 - **Clock**: all game times are written in UTC with a `Z` suffix (e.g. `2026-12-10T14:05Z`); add local time in
@@ -22,13 +23,14 @@ anew for each game and announces them at the start.
 
 ## 2. Map, transit, borders
 
-- **Map**: the whole world except (a) Antarctica, (b) countries/territories a Singapore passport holder cannot enter
-  without a visa obtained in advance from an embassy (e-visas, ETAs, ESTAs and visas on arrival are fine and are
-  assumed to be approved instantly), and (c) areas with active armed conflict or where Singapore's MFA advises
-  against all travel (e.g. Ukraine, Russia, Belarus, Israel/Palestine, Syria, Yemen, Afghanistan, Iran, Iraq, Libya,
-  Sudan, South Sudan, Somalia, Mali, Niger, Burkina Faso, Haiti, North Korea, Myanmar, Venezuela). The referee rules on
-  edge cases and records the ruling. Places outside the map **do not exist** for questions (null answers count as
-  answered and the hider draws).
+- **Map**: the whole world except (a) Antarctica, (b) countries/territories a holder of the players' passport cannot
+  enter without a visa obtained in advance from an embassy (e-visas, ETAs, ESTAs and visas on arrival are fine and are
+  assumed to be approved instantly), and (c) areas with active armed conflict or where the passport country's foreign
+  ministry advises against all travel. The referee draws up the excluded list and the entry conditions at setup, from
+  the advisories in force at the start date, and records them in the game's rulings; §7.1–7.2 are game 1's lists
+  (Singapore passport, December 2026). The referee rules on edge cases and records the ruling. Transiting, connecting
+  or stopping in an excluded country is forbidden; overflying on a nonstop flight is fine. Places outside the map
+  **do not exist** for questions (null answers count as answered and the hider draws).
 - **Allowed movement**: walking and **public transport only**: scheduled commercial flights, trains (incl.
   high-speed), metros, trams, light rail, scheduled buses and coaches (incl. airport buses), ferries, cable cars,
   funiculars. **No** taxis, rideshare, rental cars, private hire, hitchhiking, charter flights.
@@ -38,8 +40,8 @@ anew for each game and announces them at the start.
     (referee may vary by airport, e.g. US/Israel-style security, Schengen internal).
   - Minimum connection time: the airport's published MCT if known, else 60 min domestic / 90 min international.
   - After landing, allow realistic deplaning + immigration + baggage-free exit (referee estimates, typically 20–60 min).
-  - **Real-world delays apply**: for dates up to real-world "now" (get it from an HTTP `Date` header; this machine's
-    system clock is wrong), the referee uses the actual
+  - **Real-world delays apply**: for dates up to real-world "now" (get it from an HTTP `Date` header; system clocks
+    can be wrong), the referee uses the actual
     departure/arrival times recorded by FlightRadar24. Cancelled = didn't happen. For future dates, scheduled times.
   - **Players must plan using schedules only** (STD/STA). Do not use knowledge of actual delays/cancellations when
     choosing a flight — you only learn them from the referee as they happen.
@@ -72,9 +74,14 @@ anew for each game and announces them at the start.
    **score clock runs from the end of the hiding period** until they are found (paused during Move, and paused while
    an answer is overdue).
 3. **Tracker**: the hider always knows the seekers' live location. The seekers never know the hider's location.
-4. **Endgame**: begins once the seekers are inside the hiding zone **and off transit**. From that moment the hider's
-   spot is final: they must stay put at a publicly accessible spot within ~3 m (10 ft) of a mapped path or road. The
-   hider is **found** when the seekers are within 5 ft and have spotted them.
+4. **Endgame** (Expert Mode rules since game 2): begins once the seekers are inside the hiding zone **and off
+   transit**; the hider need not tell them. From that moment the hider's spot is final. The hider is **found** when the
+   seekers are within **10 ft (3 m)** and have spotted them (game 1: 5 ft). Should the seekers be outside the zone for
+   20 minutes or longer after the endgame began, the endgame ends for the hider, who can move again.
+   - **The hiding spot**: publicly accessible without paid entry; within 10 ft (3 m) of a mapped path or road both
+     horizontally and vertically; reachable without leaving the zone (other public transit inside the zone, such as a
+     ferry, only if it runs at least hourly); nowhere that would put the seekers at risk of harm, legal trouble or
+     real social discomfort to reach.
 5. **Score** = hiding time + time bonuses in hand at the end (Duplicate may copy one) + percentage bonuses (on raw
    hiding time) + bonuses awarded during play (curse penalties, time traps, etc.).
 
@@ -94,44 +101,72 @@ Cards print values as `[S x, M y, L z]`. In this game:
   Time Trap, curses) carries the printed [S/M/L] values: convert
   with the rule above; the referee's ruling (logged in the referee's rulings file) is final.
 - **Hand limit**: 6 (official).
+- **Hider deck** (since game 2): the base deck and Expansion Pack Vol. 1, plus the three Expert Mode cards whose text is
+  known: Curse of the Sandman, Curse of the Pocketwatch and the Expert red time bonus (4/6/10 min, global 50 min), one
+  copy each. The rest of the 50-card Expert deck is not documented, so it is not used. `tools/hider_deck.py` reads them
+  from `rules/cards_extra.json` (described in our own words).
 
 ## 5. Investigation book (what seekers may ask)
 
-Official LARGE book: all 80 questions in `rules/generated/questions.json` (`standard`) (Matching 20, Measuring 20, Thermometer 4,
-Radar 10 incl. "Choose", Tentacles 8, Photos 18) with official rewards and answer times:
-Matching D3K1, Measuring D3K1, Thermometer D2K1, Radar D2K1, Tentacles D4K2, Photos D1K1 (20 min).
+**Since game 2: the Expert Mode book at Large size, plus house questions for the global map.** Expert Mode replaces
+the standard book; Measuring and Tentacles are not used. (Game 1 used the standard Large book plus the Expert
+additions; see `games/2026-12-game1/`.) Question names below; the framing rules of the photos and the official
+wording are built locally in `rules/generated/` (`questions.json` → `expert`; `expert/expert_mode.md`), not in this
+repository. Answer time 5 min; photos 20 min.
 
-**Added for the global game**:
-- House question **Matching: Country** — "Is your current country the same as mine?" (D3K1). Country =
-  sovereign state; dependent territories with their own ISO 3166-1 code (Hong Kong, Puerto Rico, Greenland…) count
-  as separate countries.
-- **Expert Mode additions** (rewards per Expert Mode: on a **yes** answer Draw 2 Keep 1; on a **no** answer
-  Draw 4 Keep 2; Weather always D2K1; Expert photos D1K1, 20 min):
-  - Matching: Foreign Country (nearest country other than the one each player is in, measured to its nearest
-    territory), Major City (city proper population ≥ 1,000,000 per Wikipedia; nearest one), Elevation Band
-    (bands: <0, 0–50, 50–200, 200–500, 500–1000, 1000–2000, 2000–3000, >3000 m), Terrestrial Ecoregion (RESOLVE
-    Ecoregions 2017), Major External Body of Water (nearest named ocean/sea/gulf/bay per IHO sea areas), Degree of
-    Latitude (integer part, sign included), Degree of Longitude (integer part, sign included), Zoo or Aquarium.
-  - Weather: "Is your [Temperature / Humidity / Wind Speed / Chance of Rain / Air Quality (US AQI)] higher or lower
-    than mine?" — real data at the moment of asking (`tools/geo.py weather`). If equal, hider chooses.
-  - Expert photos (those not already in the base book): Timelapse of the Sky, Nearest Street, Selfie From Above,
-    Selfie In Front, Selfie From Below, Three Trees Nearest to Your Station, Tallest Building Above Three Stories
-    Visible From Station, Three Buildings Visible From Your Station, Transit Station Platform, A Roundabout,
-    Coastline, Largest Inland Body of Water, Your Station's Interior, A Sports Field, Every Rail Stop in Your Zone
-    Apart From Your Station. (Framing rules: `rules/generated/questions.json`, `expert` → photos.)
-- Every question may be asked once; asking again costs double/triple… (official re-ask rule). Only one question may
+**Rewards** (Expert): Matching, Radar and Thermometer: **yes → draw 2 keep 1, no → draw 4 keep 2**. For a thermometer,
+hotter = yes, colder = no. Weather: draw 2 keep 1. Photos: draw 1 keep 1. House questions follow their category.
+
+- **Matching** ("Is your nearest ___ the same as mine?"; 21 Expert questions plus one house question):
+  1st, 2nd, 3rd and 4th admin division; Foreign Country (nearest country other than the one each player is in,
+  measured to its nearest territory); Major City (city proper ≥ 1,000,000 per Wikipedia); Landmass; Elevation Band
+  (<0, 0–50, 50–200, 200–500, 500–1000, 1000–2000, 2000–3000, >3000 m); Terrestrial Ecoregion (RESOLVE Ecoregions 2017);
+  Major External Body of Water (nearest IHO sea area); Commercial Airport; Transit Line; Degree of Latitude and Degree
+  of Longitude (whole degrees, sign included, no rounding); Park; Movie Theater; Zoo or Aquarium; Golf Course; Museum;
+  Hospital; Library.
+  **House: Country** — "Is your current country the same as mine?" Country = sovereign state; dependent territories
+  with their own ISO 3166-1 code (Hong Kong, Puerto Rico, Greenland…) count as separate countries.
+- **Radar** ("Are you within ___ of me?"): ¼, 5, 10, 25 and 50 mi (Expert Large; no "Choose", no 100 mi).
+  **House, global**: 250, 1,000 and 2,500 mi.
+- **Thermometer** ("After travelling ___, am I hotter or colder?"): 2, 5, 10, 25 and 50 mi (the printed rulebook's
+  cumulative list for Large; one fan app lists only 25 and 50 for Large). **House, global**: 1,000 mi, meant for
+  flights: START at the departure, END on arrival (asked on the ground; while it runs no other question may be asked).
+- **Weather** ("Is your ___ higher or lower than mine?"): Temperature, Humidity, Wind Speed, Chance of Rain, Air
+  Quality (US AQI). Each side compares a **phone-app reading**, so close comparisons give only rough information:
+  the Open-Meteo value interpolated linearly to the asking minute, plus that side's own random error drawn from a
+  normal distribution, clipped and rounded to whole units. Error (one standard deviation): temperature 1 °C,
+  humidity 5 %, wind speed 3 km/h, chance of rain 10 points, US AQI 10 % of the value. The error is drawn once per
+  question and side with `tools/weather_q.py`, which logs it for the referee. The seekers are told their own reading
+  when they ask; the hider's reading stays secret. If the readings are equal, the hider chooses.
+- **Photos** (all 20 Expert photos): Timelapse of the Sky; Nearest Street; A Selfie From Above; Three Trees Nearest to
+  Your Station; A Selfie In Front; A Selfie From Below; Tallest Structure in Your Current Sightline; Tallest Building
+  Above Three Stories Visible From Station; A Random Location; Any Building Visible From Your Station; Widest Street;
+  Transit Station Platform; A Roundabout; Coastline; Largest Inland Body of Water; Three Buildings Visible From Your
+  Station; Your Station's Interior; A Sports Field; Every Rail Stop in Your Zone Apart From Your Station; Tallest
+  Mountain Visible From Your Station.
+  - **A Random Location** (house procedure, as seen on the show; the book's own instructions were not found): the
+    referee rolls with the logged dice (`tools/hider_deck.py <round> roll 8 3`): a direction (1 = N, 2 = NE … 8 = NW),
+    a distance (roll × 100 m) from the station's map icon, and the camera direction. The spot is the nearest publicly
+    accessible point on a mapped path to that target, pulled back towards the station along the same direction if it
+    falls outside the zone. The hider walks there (its position changes) and answers within 20 min plus the walking
+    time. Not available during the endgame.
+  - During the endgame, and for the Timelapse of the Sky at any time, the hider takes the photo when answering, from
+    where it is; earlier photos do not count.
+- Every question may be asked once; asking again costs double/triple… (official base re-ask rule; a "no re-asking"
+  rule reported for Expert Mode is unverified and not used). Only one question may
   be outstanding at a time.
 
 **Definitions ("the mapping app" = OpenStreetMap)**: all "nearest X" use OSM objects measured to their map
 icon/centroid (`tools/geo.py poi`). Museum `tourism=museum`; Zoo `tourism=zoo`; Aquarium `tourism=aquarium`;
-Amusement park `tourism=theme_park`; Golf course `leisure=golf_course` (not miniature); Movie theater
+Golf course `leisure=golf_course` (not miniature); Movie theater
 `amenity=cinema`; Hospital `amenity=hospital`; Library `amenity=library`; Park `leisure=park`; Mountain
-`natural=peak` (named); Foreign consulate `office=diplomatic` + `diplomatic=consulate|embassy` (exclude honorary);
-Body of water: named `natural=water` (no pools) or sea; Rail station: `railway=station` / `station=subway|light_rail`;
-High-speed line: OSM `highspeed=yes` lines (or official HSR); Commercial airport: OurAirports large/medium airport
+`natural=peak` (named); Body of water: named `natural=water` (no pools) or sea; Rail station: `railway=station` /
+`station=subway|light_rail`; Transit line: an OSM public-transport route relation (train, metro, tram, bus, ferry)
+serving the nearest station or stop; Landmass: the continent or island (Natural Earth land polygon) the player is on;
+Commercial airport: OurAirports large/medium airport
 with scheduled service (`tools/geo.py airports`); Coastline and international borders: Natural Earth 1:10m
 (`tools/geo.py coast|border`); Admin divisions: OSM/Nominatim per country (1st = state/province/region etc.,
-as the official book defines). Station name (for name length): OSM `name:en` if present, else `name`.
+as the official book defines; see P-ADM-GR in game 1's rulings for an example).
 
 ## 6. Simulation conventions
 
@@ -151,7 +186,8 @@ as the official book defines). Station name (for name length): OSM `name:en` if 
     model or brand names a viewer could not read or recognise from the image alone; anything heard, smelled or known
     from outside the frame.
   - **Referee check in both directions**: the referee verifies the description against the real place and the real
-    light and weather at that moment, strips anything forbidden, and corrects errors **using only allowed wording**
+    light and weather at that moment (for a moment already past, from observations: satellite radiation from
+    Open-Meteo's satellite API for sun and haze, nearby METARs for cloud; forecasts only for future moments), strips anything forbidden, and corrects errors **using only allowed wording**
     (e.g. "shadows fall towards the lower left and are about twice as long as the posts", never "low sun from the
     right"). A description that cannot be fixed this way is sent back to the hider within the answer window.
 - **Physical tasks** (curses like Pong Champion, Cairn, Bird Guide, Featherless Flight…) are resolved by the referee
@@ -168,21 +204,27 @@ as the official book defines). Station name (for name length): OSM `name:en` if 
   - `tools/flights.py airport SIN` — airport info + timezone.
   - `tools/geo.py …` — distances, geocoding, admin divisions, nearest airports/POIs, coast/border distance,
     elevation, local time, radar circle test, weather. Run without arguments for help.
+  - `tools/weather_q.py` — readings for weather questions (the GM draws the seekers', the hider its own).
   - `tools/evidence.py fetch URL` — keep a raw copy of a page you rely on. Lookups by the two tools above are kept
     automatically in `run/referee/evidence/`, which only the referee reads.
   - Plus WebSearch / WebFetch for timetables (trains, ferries), airline schedules, maps, Wikipedia.
 
 ## 7. Referee rulings (public, binding)
 
-Set during game 1 and kept as precedents for later games unless the GM announces a change. Further rulings live in
+Set during game 1 and kept as precedents for later games unless the GM announces a change. Where a game-1
+precedent conflicts with this file as revised for game 2 (for example the 5 ft found distance in P-END1, or questions no
+longer in the book), this file wins. Further rulings live in
 `run/referee/rulings.md` (game 1's are in `games/2026-12-game1/referee/rulings.md`).
 
-1. **Additional map exclusions**: Algeria, Central African Republic, Republic of the Congo, Eritrea, Nauru,
-   Turkmenistan (embassy visa needed); **UAE, Qatar, Bahrain, Kuwait, Jordan, Lebanon** (Singapore MFA regional
-   "defer all travel" advisory since 28 Feb 2026, still in force) and **Saudi Arabia**. **Transiting/connecting or
-   stopping in an excluded country is forbidden** (no DXB, AUH, DOH, BAH, KWI, AMM, RUH, JED…). Overflying on a
-   nonstop flight is fine. Egypt (except North Sinai) and Oman are on the map.
-2. **Entry (Singapore passport)**: UK ETA, US ESTA, Canada eTA, Australia ETA, NZeTA — approved instantly. China
+1. **Game 1's map exclusions** (Singapore passport, December 2026; redo at each game's setup): armed conflict or
+   Singapore MFA "all travel" advisories: Ukraine, Russia, Belarus, Israel/Palestine, Syria, Yemen, Afghanistan, Iran,
+   Iraq, Libya, Sudan, South Sudan, Somalia, Mali, Niger, Burkina Faso, Haiti, North Korea, Myanmar, Venezuela; embassy
+   visa needed: Algeria, Central African Republic, Republic of the Congo, Eritrea, Nauru, Turkmenistan; **UAE, Qatar,
+   Bahrain, Kuwait, Jordan, Lebanon** (Singapore MFA regional "defer all travel" advisory since 28 Feb 2026, still in
+   force) and **Saudi Arabia**. **Transiting/connecting or stopping in an excluded country is forbidden** (no DXB, AUH,
+   DOH, BAH, KWI, AMM, RUH, JED…). Overflying on a nonstop flight is fine. Egypt (except North Sinai) and Oman are on
+   the map.
+2. **Game 1's entry conditions (Singapore passport)**: UK ETA, US ESTA, Canada eTA, Australia ETA, NZeTA — approved instantly. China
    visa-free 30 days. Korea no K-ETA needed. Schengen EES registration on first entry (slower immigration).
 3. **Airports**: be at the terminal ≥ 60 min before international departures, ≥ 45 min before domestic /
    Schengen-internal / UK–Ireland flights. Connections: published MCT, else 60 min domestic / 90 min international;

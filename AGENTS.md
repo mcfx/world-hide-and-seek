@@ -49,7 +49,8 @@ Ask, and note the answers in `run/game/state.md`:
   happened and is ruled from real data, and play soon after. Not earlier: free data sources keep short histories
   (see §6), and the referee must still find the actual times of the earliest legs. Have the referee validate the
   hiding period first, while its data is still online;
-- the players' passports (this sets the map; game 1: Singapore);
+- the players' passports (this sets the map; game 1: Singapore). Then have the referee draw up the excluded countries
+  and entry conditions for that passport from the advisories in force (world_rules §2; §7.1–7.2 are game 1's);
 - the spoiler policy (default: TV-viewer view as above) and the language for your updates;
 - whether events after the real-world present are allowed (game 1: yes, ruled from timetables and forecasts).
 
@@ -65,7 +66,9 @@ python tools/hider_deck.py 1 init
 ## 3. Spawn the players
 
 - **Teams**: one long-lived agent per team, using `protocol/prompts/team.md` with the fields filled in. Keep each
-  agent for the whole game; record their ids in `run/game/state.md`.
+  agent for the whole round; record their ids in `run/game/state.md`. In a game with more than one round, start
+  fresh team agents for each round and let them read their team's `notes.md` from the earlier round: one round can
+  take a seeker past 700k tokens of context.
 - **Referee**: a fresh agent for every referee task, using `protocol/prompts/referee.md` plus the task. Its memory is
   `run/referee/`. Give it everything it needs in the task text (quote the players' messages verbatim).
 
@@ -82,7 +85,9 @@ python tools/hider_deck.py 1 init
 **Seeking loop.** For each seekers' turn:
 1. Read their `SEEKER ACTIONS`. If they travel, ask a referee to validate the legs (actual times, notices).
 2. When a question is asked, send it to the hider with the seekers' live position at the asking moment and the
-   answer deadline. The hider answers, draws its reward with the deck tool and may play cards.
+   answer deadline. For a weather question, first run `python tools/weather_q.py seekers <k> <var> <lat> <lon> <UTC>`
+   with the seekers' position and asking moment, and give the printed reading to both teams. The hider answers,
+   draws its reward with the deck tool and may play cards.
 3. Ask a referee to verify the answer (and any curse) and audit the deck log. Send the seekers the verified answer,
    any announced curse, and travel updates.
 4. Advance the clock to the seekers' next `WAKE` moment, an answer, a delay notice the referee scheduled, or a
@@ -137,8 +142,10 @@ the time. Note the differences in the record; results stand.
   a public page-reader service (r.jina.ai) worked.
 - Open-Meteo's satellite API (satellite-api.open-meteo.com) gives observed direct and diffuse radiation, useful to
   check a photo's light afterwards. Open-Meteo radiation values are means over the preceding hour.
-- Weather questions use the hourly value for the UTC hour that contains the asking moment.
-- A seeker agent reached about 700k tokens of context over a four-day round; a single long game per agent set is fine.
+- Weather questions: game 1 used the hourly value of the UTC hour containing the asking moment, and the seekers timed
+  a question just before the hourly value changed. Readings are now interpolated to the minute and carry a random
+  error (world_rules §5, `tools/weather_q.py`).
+- A seeker agent reached about 700k tokens of context over a four-day round: one round per agent fits, two may not.
 - Budget: game 1 (one round, five game days, about 3 h of real time) used about 5% of a Claude Ultra subscription's
   weekly usage limit on Claude Opus 5.5 at xhigh effort.
 - Players write optimistic walking times; the referee times walks on real mapped routes, with climbing.

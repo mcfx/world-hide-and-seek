@@ -1,0 +1,34 @@
+[
+ {
+  "id": "X01",
+  "name": "Curse of the Sandman",
+  "type": "curse",
+  "count": 1,
+  "set": "expert",
+  "text": "For the rest of the round, every card that is not a time bonus is removed from the deck.",
+  "cost": "Discard every card in your hand that is not a time bonus."
+ },
+ {
+  "id": "X02",
+  "name": "Curse of the Pocketwatch",
+  "type": "curse",
+  "count": 1,
+  "set": "expert",
+  "text": "For the rest of the round, whenever you draw you may keep any number of the time bonuses drawn; when you may keep several cards, keeping several time bonuses counts as one card kept.",
+  "cost": "Reduce your hand limit by 1."
+ },
+ {
+  "id": "X03",
+  "name": "Time bonus, Expert red",
+  "type": "time_bonus",
+  "count": 1,
+  "set": "expert",
+  "minutes": {
+   "small": 4,
+   "medium": 6,
+   "large": 10
+  },
+  "minutes_global": 50,
+  "text": "Time bonus: 4/6/10 min (S/M/L); global game = 50 min. Scores only if in hand at the end of the round. Count in the Expert deck unknown (house: 1)."
+ }
+]

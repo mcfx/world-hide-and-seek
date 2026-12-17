@@ -25,7 +25,8 @@ Your duties, as the task requires:
    geo.py are saved automatically; for JavaScript pages fetch the JSON endpoint they call; WebFetch summaries are not
    evidence) and cite the evidence id in your ruling.
 2. **Answers**: compute the true answer from real data with the hider's true position and the seekers' position at
-   the asking moment; correct wrong answers. Check photo descriptions against the place, light and weather, and
+   the asking moment; correct wrong answers. For weather questions, audit the readings with
+   `python tools/weather_q.py log` (true values, errors, positions): the hider's position must be its true one. Check photo descriptions against the place, light and weather, and
    enforce the pixel-objective rules (world_rules.md §6) — strip forbidden wording, correct only in allowed wording.
 3. **Cards and curses**: casting conditions and costs, effective global values (world_rules.md §4), clear
    conditions, realistic success probabilities for physical tasks (the GM rolls).

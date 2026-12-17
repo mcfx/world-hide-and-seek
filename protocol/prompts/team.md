@@ -1,7 +1,8 @@
 # Team agent prompt (template)
 
 Spawn one long-lived agent per team with this text, after filling in the `{…}` fields. Keep the same agent for the
-whole game so it remembers everything; when a team switches role between rounds, send it the other role's section.
+whole round so it remembers everything. For a later round, spawn a fresh agent with the other role's section and
+tell it to read its team's `notes.md` from the earlier round first (one round can fill most of an agent's context).
 
 ---
 
