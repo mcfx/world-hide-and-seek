@@ -58,4 +58,4 @@
 ## POST-GAME STATUS (done 2026-12-13 real)
 - [x] Ferry-sparsity analysis (in recap §plan): YES, RED planned around sparse winter ferries from the start.
 - [x] Full recap published: https://claude.ai/artifact/FfvdNnQW7JdiDmxNjt8VtS (source recap/anafi_100h.html, template.html, maps.py)
-- [ ] After 2026-12-14 passes in real life: REFEREE re-checks Maistros 14 Dec sailing, Blue Star Chios revised times, Q15 light/weather vs actual; add discrepancy notes to recap (results unchanged).
+- [x] (done 2026-12-17 real, see referee/postgame_reality_check.md; recap updated) After 2026-12-14 passes in real life: REFEREE re-checks Maistros 14 Dec sailing, Blue Star Chios revised times, Q15 light/weather vs actual; add discrepancy notes to recap (results unchanged).

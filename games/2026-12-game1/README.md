@@ -45,7 +45,7 @@ also in Chinese; everything the agents wrote is in English.
 | `gm_state.md`, `round_order.txt` | the game master's working state and the opening die roll |
 | `teams/red/` | the hiding plan, RED's strategy notes, its in-zone log (`hider_log.md`) and referee feedback (`inbox.md`) |
 | `teams/blue/` | BLUE's notes, its post-game reflection and the scripts it wrote (weather grids, candidate tracker, endgame planner) |
-| `referee/` | all rulings, the hiding-plan validation, the hider "truth" file and the deck action log |
+| `referee/` | all rulings, the hiding-plan validation, the hider "truth" file, the deck action log and the post-game reality check |
 
 ## Notes on the record
 
@@ -54,5 +54,9 @@ also in Chinese; everything the agents wrote is in English.
 - RED's post-game reflection could not be produced (two attempts stopped on model safety false positives); its
   notes and logs above record its reasoning.
 - Events after real-world 13 Dec 18:00 UTC (the Monday ferry, revised Blue Star times, the light in the last photo)
-  were ruled from timetables and forecasts and have not yet been checked against what actually happened.
+  were ruled from timetables and forecasts. They were checked against AIS, operator notices, METARs and satellite
+  radiation on 17 Dec 2026 ([referee/postgame_reality_check.md](referee/postgame_reality_check.md)): all held in
+  direction. The Monday boat really ran about 9 minutes early, so the real-world endgame would have started earlier and
+  RED would have scored about 10 minutes less; the last photo's light was clearer than the forecast said. Results
+  stand, as the future-events rule says.
 - Agent ids, the proxy used for some requests and raw transcripts are not included.
