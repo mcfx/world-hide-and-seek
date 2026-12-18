@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>里斯本 45 小时</title>
+<meta name="claude:search" content="第二局模拟的世界范围捉迷藏比赛的完整复盘：从新加坡出发，蓝队藏在里斯本 Alfama，红队经法兰克福、马德里追到并找到。页面有时间线、三幅矢量地图、问答、诅咒、待命指令、计分和两队自评。也可以叫赛后回顾、战报或比赛记录。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Same reading column and palette as the game-1 recap. Team colours stay with the teams: BLUE hid this time, RED sought. */
+:root {
+  --paper: #f3f4f0;
+  --card: #fbfbf8;
+  --ink: #16202b;
+  --muted: #5b6570;
+  --rule: #d8dcd4;
+  --sea: #dce6eb;
+  --land: #ebe6da;
+  --coast: #9aa3a8;
+  --road: #ffffff;
+  --lane: #c6bfae;
+  --hatch: #b9a98f;
+  --tram: #8a7f6a;
+  --red: #c93c27;
+  --red-soft: rgba(201, 60, 39, 0.08);
+  --red-fill: rgba(201, 60, 39, 0.22);
+  --blue: #2356c2;
+  --blue-soft: rgba(35, 86, 194, 0.07);
+  --gold: #9a6b12;
+  --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f151b; --card: #151d25; --ink: #e3e7eb; --muted: #98a2ac; --rule: #27313b;
+    --sea: #12202b; --land: #232b32; --coast: #46525c; --road: #3a444d; --lane: #5c5546; --hatch: #5e5442; --tram: #8d8370;
+    --red: #ee6a51; --red-soft: rgba(238, 106, 81, 0.12); --red-fill: rgba(238, 106, 81, 0.28);
+    --blue: #7aa0ff; --blue-soft: rgba(122, 160, 255, 0.10); --gold: #e0b45a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f151b; --card: #151d25; --ink: #e3e7eb; --muted: #98a2ac; --rule: #27313b;
+  --sea: #12202b; --land: #232b32; --coast: #46525c; --road: #3a444d; --lane: #5c5546; --hatch: #5e5442; --tram: #8d8370;
+  --red: #ee6a51; --red-soft: rgba(238, 106, 81, 0.12); --red-fill: rgba(238, 106, 81, 0.28);
+  --blue: #7aa0ff; --blue-soft: rgba(122, 160, 255, 0.10); --gold: #e0b45a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font: 400 16px/1.75 var(--sans); }
+.wrap { max-width: 880px; margin: 0 auto; padding-inline: 20px; padding-block: 48px 80px; display: grid; gap: 64px; }
+h1, h2, h3 { font-family: var(--serif); text-wrap: balance; margin: 0; }
+h2 { font-size: 1.7rem; font-weight: 900; letter-spacing: .01em; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+p { margin: 0; max-width: 40em; }
+section { display: grid; gap: 20px; min-width: 0; }
+.eyebrow { font: 600 .74rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.mono, time { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.red { color: var(--red); } .blue { color: var(--blue); }
+.muted { color: var(--muted); }
+a { color: var(--blue); }
+
+/* hero */
+.hero { display: grid; gap: 22px; }
+.hero h1 { font-size: clamp(2.6rem, 8vw, 4.6rem); font-weight: 900; line-height: 1.05; }
+.hero h1 .num { font-family: var(--mono); font-weight: 600; letter-spacing: -.03em; color: var(--blue); }
+.deck { font-size: 1.15rem; color: var(--ink); max-width: 34em; }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+.facts div { background: var(--card); padding: 14px 16px; display: grid; gap: 2px; min-width: 0; }
+.facts b { font: 600 1.35rem/1.2 var(--mono); font-variant-numeric: tabular-nums; }
+.facts span { font-size: .82rem; color: var(--muted); }
+@media (max-width: 640px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* tables */
+.tbl { overflow-x: auto; border: 1px solid var(--rule); background: var(--card); }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font: 600 .74rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td.n { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.k { white-space: nowrap; font-weight: 500; }
+tr.total td { font-weight: 700; border-top: 2px solid var(--ink); }
+
+/* maps */
+figure { margin: 0; display: grid; gap: 10px; min-width: 0; }
+figure svg { width: 100%; height: auto; display: block; border: 1px solid var(--rule); }
+figcaption { font-size: .86rem; color: var(--muted); max-width: 46em; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .84rem; color: var(--muted); }
+.legend i { display: inline-block; width: 22px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 6px; }
+.legend i.box { height: 12px; border: 1px solid; }
+.sea { fill: var(--sea); } .land, .landbg { fill: var(--land); } .land { stroke: var(--coast); stroke-width: .6; }
+.excl { stroke: none; } .hatchline { stroke: var(--hatch); stroke-width: 1.6; }
+.route { fill: none; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.route.blue { stroke: var(--blue); } .route.red { stroke: var(--red); stroke-dasharray: 6 4; }
+.route.ghost { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 2 3; }
+.city { fill: var(--ink); } .hub { fill: var(--card); stroke: var(--ink); stroke-width: 1.2; }
+.lbl { font: 500 12px var(--sans); fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
+.lbl.small { font-size: 10.5px; } .lbl.red { fill: var(--red); } .lbl.blue { fill: var(--blue); } .lbl.muted { fill: var(--muted); }
+.lbl.strong { font-weight: 700; font-size: 13px; }
+.inset { fill: none; stroke: var(--ink); stroke-dasharray: 2 2; }
+.rd { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.rd.major { stroke: var(--road); stroke-width: 3.4; } .rd.minor { stroke: var(--road); stroke-width: 2.2; }
+.rd.lane { stroke: var(--lane); stroke-width: 1.2; } .rd.path { stroke: var(--lane); stroke-width: .9; stroke-dasharray: 3 2; }
+.rd.steps { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 1.5 1.5; }
+.tram { fill: none; stroke: var(--tram); stroke-width: 1; stroke-dasharray: 4 1.5; }
+.zone { fill: var(--blue-soft); stroke: var(--blue); stroke-width: 1.6; }
+.guess { fill: none; stroke: var(--red); stroke-width: 1.2; stroke-dasharray: 6 4; }
+.qring { fill: none; stroke: var(--red); stroke-width: 1.2; stroke-dasharray: 2 3; }
+.remain { fill: var(--red-fill); stroke: var(--red); stroke-width: .8; }
+.walk { fill: none; stroke: var(--red); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.bus { fill: none; stroke: var(--red); stroke-width: 2; stroke-dasharray: 5 3; }
+.ask { fill: var(--card); stroke: var(--red); stroke-width: 2; }
+.bq { fill: var(--card); stroke: var(--blue); stroke-width: 1.6; }
+.poi { fill: var(--muted); }
+.spot { fill: var(--blue); stroke: var(--card); stroke-width: 2; }
+.term { fill: var(--blue); } .guessst { fill: var(--card); stroke: var(--red); stroke-width: 2; }
+.place { font: italic 600 14px var(--serif); fill: var(--muted); }
+.scale { stroke: var(--ink); stroke-width: 2; }
+
+/* callouts */
+.answer { border-left: 4px solid var(--blue); background: var(--card); padding: 18px 20px; display: grid; gap: 10px; }
+.answer.r { border-left-color: var(--red); }
+blockquote { margin: 0; padding: 0 0 0 14px; border-left: 2px solid var(--rule); color: var(--muted); font-size: .95rem; }
+blockquote cite { display: block; font-style: normal; font-size: .8rem; margin-top: 4px; }
+ul.plain { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; max-width: 42em; }
+ol.plain { margin: 0; padding-left: 1.4em; display: grid; gap: 10px; max-width: 42em; }
+
+/* timeline */
+.day { display: grid; gap: 12px; }
+.day > h3 { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; border-bottom: 1px solid var(--rule); padding-bottom: 6px; }
+.day > h3 .mono { font-size: .8rem; color: var(--muted); font-weight: 400; }
+.ev { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 14px; align-items: start; }
+.ev time { font-size: .82rem; color: var(--muted); padding-top: 3px; }
+.ev .body { display: grid; gap: 4px; min-width: 0; }
+.ev.q .body { background: var(--card); border: 1px solid var(--rule); padding: 10px 14px; }
+.qhead { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.qn { font: 600 .82rem var(--mono); color: var(--red); }
+.cat { font-size: .74rem; padding: 1px 8px; border: 1px solid var(--rule); border-radius: 999px; color: var(--muted); white-space: nowrap; }
+.ans { font: 700 .86rem var(--mono); color: var(--blue); white-space: nowrap; }
+.why { font-size: .88rem; color: var(--muted); }
+.cards { font-size: .82rem; color: var(--muted); }
+.cards b { color: var(--ink); font-weight: 500; }
+.tag { font: 600 .7rem var(--mono); letter-spacing: .06em; padding: 1px 6px; border-radius: 3px; margin-right: 6px; }
+.tag.real { background: var(--red-soft); color: var(--red); }
+.tag.rev { background: var(--blue-soft); color: var(--blue); }
+.tag.gm { background: var(--rule); color: var(--muted); }
+.ev.found .body { border: 2px solid var(--blue); background: var(--blue-soft); padding: 12px 14px; }
+.ev.note .body { color: var(--muted); font-size: .9rem; }
+@media (max-width: 520px) { .ev { grid-template-columns: 1fr; gap: 2px; } }
+
+/* hand */
+.hand { display: flex; flex-wrap: wrap; gap: 8px; }
+.card { border: 1px solid var(--rule); background: var(--card); padding: 8px 10px; min-width: 120px; display: grid; gap: 2px; }
+.card b { font: 600 .95rem var(--mono); }
+.card span { font-size: .78rem; color: var(--muted); }
+.card.tb { border-top: 3px solid var(--gold); } .card.pu { border-top: 3px solid var(--blue); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.two > div { display: grid; gap: 10px; align-content: start; min-width: 0; }
+@media (max-width: 720px) { .two { grid-template-columns: 1fr; } }
+footer { font-size: .85rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 18px; display: grid; gap: 8px; }
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Jet Lag · Hide + Seek · 全球局 · 第二局复盘</div>
+  <h1>里斯本 <span class="num">45</span> 小时</h1>
+  <p class="deck">蓝队从新加坡出发，经慕尼黑飞到里斯本，在藏身期结束前 <b>19 分钟</b>走到 Alfama 山坡上的一个电车站。红队只用 6 张照片就认出了里斯本，猜的车站离真车站只差 430 米；可它在法兰克福被欧盟新的出入境登记（EES）拖住，错过当晚法兰克福飞里斯本的最后一班，只好在马德里机场过夜。第二天早上进入藏身区 98 分钟后，红队在一条 14 米长的死胡同尽头找到了蓝队。</p>
+  <div class="facts">
+    <div><b class="blue">2,741.5</b><span>蓝队总分（分钟），即 45 小时 41.5 分</span></div>
+    <div><b>32:35</b><span>纯藏身时间（小时:分钟）</span></div>
+    <div><b>13</b><span>红队提问数（8 张照片）</span></div>
+    <div><b>98 分</b><span>终局用时，7 个问题</span></div>
+  </div>
+</header>
+
+<section id="score">
+  <div class="eyebrow">结果</div>
+  <h2>计分</h2>
+  <p>2026-12-16 09:35 UTC（里斯本 12 月的当地时间就是 UTC），红队在 Alfama 的 Beco do Forno da Galé 死胡同尽头找到蓝队。计分从藏身期结束（12-15 01:00Z）起算，之后加上蓝队手里的时间奖励。整局没有暂停：每个回答都在时限内，也没有人用"转移"卡。</p>
+  <div class="tbl"><table>
+    <thead><tr><th>项目</th><th>说明</th><th class="n">分钟</th></tr></thead>
+    <tbody>
+      <tr><td>藏身时间</td><td>12-15 01:00Z → 12-16 09:35Z，无暂停</td><td class="n">1,955.0</td></tr>
+      <tr><td>时间奖励卡</td><td>黄 75 ×2 + Expert 红 50（全球局 = Large × 5）</td><td class="n">200.0</td></tr>
+      <tr><td>10% 时间奖励 ×3</td><td>每张都按纯藏身时间算 10%，互不叠乘</td><td class="n">586.5</td></tr>
+      <tr class="total"><td>合计</td><td>45 小时 41.5 分</td><td class="n">2,741.5</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted">时间奖励一共 786.5 分钟（约 13 小时），占总分 29%；其中三张 10% 卡就占了 21%。</p>
+
+  <h3>和第一局比</h3>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>第一局</th><th>第二局</th></tr></thead>
+    <tbody>
+      <tr><td class="k">起点</td><td>伦敦 St Pancras，12-09 09:00Z</td><td>新加坡多美歌站，12-14 01:00Z</td></tr>
+      <tr><td class="k">藏的一方</td><td class="red">红队</td><td class="blue">蓝队</td></tr>
+      <tr><td class="k">藏身车站</td><td>阿纳菲岛渡轮码头（希腊）</td><td>Voz do Operário 电车站（里斯本）</td></tr>
+      <tr><td class="k">去那里的班次</td><td>冬季每周 1–3 班船</td><td>28E 电车白天 8–14 分钟一班</td></tr>
+      <tr><td class="k">找方锁定地区</td><td>约 21 小时 40 分（锁定阿纳菲）</td><td>约 2 小时 08 分（锁定 Alfama 一带，猜的车站差了 430 m）</td></tr>
+      <tr><td class="k">纯藏身时间</td><td class="mono">100:33</td><td class="mono">32:35</td></tr>
+      <tr><td class="k">时间奖励</td><td>约 19 小时（16%）</td><td>约 13 小时（29%）</td></tr>
+      <tr><td class="k">总分</td><td class="mono red">119:46</td><td class="mono blue">45:41.5</td></tr>
+      <tr><td class="k">提问 / 终局</td><td>18 问；终局 90 分钟、5 问</td><td>13 问；终局 98 分钟、7 问</td></tr>
+    </tbody>
+  </table></div>
+  <div class="answer">
+    <h3>为什么纯藏身时间只有第一局的三分之一？</h3>
+    <p>第一局红队靠的是时刻表：蓝队不到 22 小时就推出了阿纳菲，却又等了约 77 小时才有船上岛。赛后我们加了两条<b>藏身车站班次要求</b>：</p>
+    <ul class="plain">
+      <li><b>要求 A（车站本身）</b>：藏身期结束那个当地日，车站在 07:00–21:00 之间每两班之间不超过 60 分钟（各线路、各方向合计）。</li>
+      <li><b>要求 B（最后一程）</b>：同一天，从一个当天至少有 10 班起飞的商业机场，能坐公共交通到达这个车站，每一程在 07:00–21:00 之间的班次间隔不超过 2 小时（步行段不限）。</li>
+    </ul>
+    <p>阿纳菲这样的岛在新规则下不合法。蓝队只能藏在一个交通密集的城市，于是分数主要由两件事决定：红队从新加坡飞过去要多久（从寻找开始到踏进藏身区约 31 小时，其中约 8 小时是错过 LH1172 的代价），以及终局要找多久（98 分钟）。红队一旦认出城市，就再也没有"等船"这回事。</p>
+  </div>
+</section>
+
+<section id="settings">
+  <div class="eyebrow">开局</div>
+  <h2>设定</h2>
+  <ul class="plain">
+    <li><b>起点</b>：新加坡多美歌（Dhoby Ghaut）MRT 站，2026-12-14（周一）01:00 UTC，即当地 09:00。藏身期 24 小时，到 12-15 01:00Z。只打一轮。</li>
+    <li><b>谁藏</b>：开局掷 d2（1 = 红，2 = 蓝），掷出 2：<b class="blue">蓝队藏</b>，<b class="red">红队找</b>。</li>
+    <li><b>护照与地图</b>：两队都持新加坡护照。裁判按新加坡外交部当时有效的旅行建议、正在进行的武装冲突和需要提前去使馆办签证的国家划定地图：整国排除 34 个（外交部"暂缓一切旅行"16 国，包括海湾六国中的五国和约旦；战区 12 国，包括俄罗斯、乌克兰、白俄罗斯；需提前办签证 6 国），外加几个分离地区和一批局部排除区（泰柬边境 20 km 带、西藏、印度东北几个邦、菲律宾南部、刚果东部等）。和第一局不同：白俄罗斯排除，土库曼斯坦因为 10 月起有了电子签而可以去。</li>
+    <li><b>中东转机例外</b>（房主定的）：迪拜、阿布扎比、多哈、巴林、科威特、安曼、利雅得、吉达等枢纽可以空侧转机，但不能出机场、不能停留或藏在那里。以色列/巴勒斯坦、伊朗、伊拉克、叙利亚、也门（裁判又加上黎巴嫩和阿富汗）连转机也不行。最后两队都直接经欧洲飞，没用上这条例外。</li>
+    <li><b>入境</b>：申根区的 EES（出入境系统）已全面运行，第一次入境要录指纹和面部，按 45–60 分钟算（法兰克福、马德里等大枢纽按 60）；ETIAS 尚未启用。</li>
+    <li><b>规则</b>：Expert Mode 题库（Large），外加为全球地图加的自定题（250/1,000/2,500 英里雷达、航班用的 1,000 英里温度计、"是否同一国家"）；答"否"时藏方抽 4 留 2。牌堆 183 张：基础 100 + 扩展包一 80 + 3 张已知的 Expert 牌。时间类数值取 Large × 5，藏身区半径 805 m，3 m（10 英尺）内算找到。天气题改成带随机误差的"手机读数"，不过这局一道天气题都没问。</li>
+    <li><b>真实数据</b>：开局时间定在真实当下之前约 4 天，所以整局（包括 12-16 的终局）都发生在过去，全部按真实的航班、航迹、时刻表和天气裁定，不需要赛后现实核对。</li>
+  </ul>
+  <p class="muted">红队开局时的估计：24 小时内蓝队能到亚太全境、欧洲和北非，勉强能到纽约和美国西海岸，南美和撒哈拉以南非洲基本到不了。</p>
+</section>
+
+<section id="routes">
+  <div class="eyebrow">路线</div>
+  <h2>同一个城市，两条航线</h2>
+  <div class="legend"><span><i style="border-color:var(--blue)"></i>蓝队（藏）：新加坡 → 慕尼黑（SQ368）→ 里斯本（LH1780）</span><span><i style="border-color:var(--red);border-top-style:dashed"></i>红队（找）：新加坡 → 法兰克福（SQ326）→ 马德里（LH1118）→ 里斯本（UX1159）</span><span><i class="box" style="border-color:var(--hatch);background:repeating-linear-gradient(45deg,var(--hatch) 0 1.5px,transparent 1.5px 5px)"></i>整国排除的国家</span></div>
+  <figure>
+    {{WORLD}}
+    <figcaption>大圆距离：蓝队约 12,042 km，红队约 12,213 km；新加坡到里斯本直线约 11,891 km，没有直飞。航线按大圆画，只是示意，不是真实航迹。斜线是按新加坡护照整国排除的国家（只画本图范围内的，局部排除区未画）。虚线框是下图的范围。</figcaption>
+  </figure>
+  <figure>
+    {{EUROPE}}
+    <figcaption>欧洲段，时间均为 UTC（德国和西班牙当地 +1，里斯本当地 = UTC）。两队都在德国第一次进入申根、做 EES 登记：蓝队在慕尼黑有 2 小时转机，赶上了；红队在法兰克福想赶 70 分钟后的 LH1172（灰色点线），不可能赶上，改飞马德里过夜。</figcaption>
+  </figure>
+</section>
+
+<section id="plan">
+  <div class="eyebrow">蓝队</div>
+  <h2>藏身计划：一路顺利</h2>
+  <p>以下是裁判按 12 月 14–15 日真实运行数据核验后的时间（UTC；新加坡当地 +8，德国 +1，里斯本 = UTC）。蓝队做计划时只能用计划时刻，实际延误由裁判按 FlightRadar24 记录和 ADS-B 航迹裁定。</p>
+  <div class="tbl"><table>
+    <thead><tr><th>段</th><th>交通</th><th>实际时间（UTC）</th><th>备注</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>MRT 多美歌 → 政府大厦 → 丹那美拉 → 樟宜机场</td><td class="mono">01:00 → ≈01:45</td><td>当地 09:00 出发</td></tr>
+      <tr><td>2</td><td>新加坡航空 SQ368，新加坡 → 慕尼黑（A350）</td><td class="mono">05:04 → 18:26</td><td>推出晚 4 分钟，靠桥晚 26 分钟</td></tr>
+      <tr><td>3</td><td>慕尼黑转机：第一次进入申根，EES 登记</td><td class="mono">≈19:21–19:36 过边检，≈19:41 到登机口</td><td>登机口约 19:50 关闭，赶上</td></tr>
+      <tr><td>4</td><td>汉莎 LH1780，慕尼黑 → 里斯本（A320）</td><td class="mono">20:12 → 23:04</td><td>比计划早到 26 分钟</td></tr>
+      <tr><td>5</td><td>出机场（申根内航班，无边检）→ 地铁红线 → Alameda 换绿线 → Martim Moniz</td><td class="mono">≈23:34 → ≈00:22 出站</td><td>夜间红线约 10 分钟一班，赶在 01:00 停运前</td></tr>
+      <tr><td>6</td><td>步行 905 m，爬升约 70 m，到 Voz do Operário 电车站</td><td class="mono">→ <b class="blue">00:41</b></td><td>藏身期 01:00 结束，余 19 分钟</td></tr>
+    </tbody>
+  </table></div>
+  <p>藏身区中心是 28E 电车的 <b>Voz do Operário</b> 站（São Vicente 堂区），半径 805 m。这个圆盖住了整个 Alfama、Castelo、Mouraria、Graça、São Vicente 和 Santa Apolónia：蓝队数过，区内有约 94 km 已测绘的路、89 条 beco（小巷、死胡同）和约 5 km 台阶。Martim Moniz 地铁站（西边约 690 m）和 Santa Apolónia 火车站（东边约 570 m）都在区内，Rossio 和商业广场刚好在外面。</p>
+  <ul class="plain">
+    <li><b>要求 A</b>：12-15（周二）28E 在这一站两个方向合计，07:00–21:00 最长间隔 14 分钟；单看往 Martim Moniz 方向也不超过 19 分钟。远低于 60 分钟。</li>
+    <li><b>要求 B</b>：里斯本机场每天几百班起飞 → 地铁红线（白天最长约 10 分钟一班）→ 绿线（约 6 分钟）→ 步行 905 m（或坐 28E）。通过。</li>
+    <li><b>备用方案</b>：00:44 以后才出 Martim Moniz 站就改报 Martim Moniz 地铁站；赶不上地铁就报机场地铁站；慕尼黑转机断了就坐 S-Bahn 进城，报一个慕尼黑的车站。都没用上。</li>
+  </ul>
+
+  <div class="answer">
+    <h3>为什么是里斯本、为什么是这一站？</h3>
+    <p>蓝队藏身期间的笔记把账算得很清楚：</p>
+    <blockquote>从新加坡 09:00 出发，能在 01:00Z 前飞得够远的只有中午那几班飞欧洲的（11:40 的土航、12:45/12:50/13:00 的新航）。美国西海岸只能经台北绕，没用；南美 24 小时内到不了。里斯本离新加坡约 7,385 英里，差不多是能赶到的最远的大城市，而且新加坡没有直飞里斯本，寻找方必须转机。<cite>蓝队笔记 · Why Lisbon（译）</cite></blockquote>
+    <p>最终藏点是它在 12-15 18:26（红队刚在法兰克福靠桥）定下的：<b>Beco do Forno da Galé</b> 的尽头，一条 14 m 长、"无出口"的石铺死胡同，离车站 495 m。理由是下 Alfama 巷子最密；离车站超过 ¼ 英里，从车站问一个 ¼ 英里雷达也罩不住；在"最近的博物馆、公园、医院、图书馆……"这几类匹配题的分区里，它所在的那一片路网最长之一（约 5 km）；死胡同要专门绕进去才看得到。</p>
+    <blockquote>位置规则：从寻找方进入车站 15 km 内那一刻起，我就在最终藏点，除了去车站拍照（单程 7–8 分钟，记录在案）。在那之前，我在藏点 150 m 内的下 Alfama 等着。<cite>蓝队行动日志 · 18:26Z（译）</cite></blockquote>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="eyebrow">全过程</div>
+  <h2>寻找时间线</h2>
+  <p class="muted">时间均为 UTC。<span class="tag real">真实</span>表示用的是真实发生的航班、航迹或天气；<span class="tag rev">揭晓</span>是当时保密、现在可以公开的蓝队一侧信息。"抽 1 留 1"等是蓝队答题后的抽牌奖励：照片抽 1 留 1，匹配和雷达答"是"抽 2 留 1、答"否"抽 4 留 2。</p>
+
+  <div class="day">
+    <h3>周二 12-15 · 新加坡 <span class="mono">寻找开始 01:00Z（当地 09:00）</span></h3>
+    <div class="ev q"><time>01:00</time><div class="body"><div class="qhead"><span class="qn">Q1</span><span class="cat">照片 · 天空延时摄影</span><span>在多美歌站提问</span><span class="ans">晴朗夜空</span></div><p class="why">01:13 回答：漆黑、全晴的天空，底边一圈暗淡的灰橙色城市光晕，几颗暗星，上方一颗明显更亮，5 分钟里几乎不动。这一问是一张全球的昼夜表：红队排除亚太、印度（白天或黎明）和美国西海岸（黄昏），再对照 Open-Meteo 云量排除当时阴雨的纽约和多云的中北欧，留下伊比利亚、法国南部、意大利、匈牙利/波兰南部、巴尔干、苏格兰/爱尔兰，可能还有土耳其、希腊和塔什干。</p><p class="why"><span class="tag rev">揭晓</span>蓝队在 Graça 观景台（Miradouro Sophia de Mello Breyner Andresen）朝西北仰拍。那颗亮星是五车二，高度 78°。裁判按美国海军天文台的星位把"很暗、位置不变"改成"一颗明显更亮、几乎不动"。</p><p class="cards">蓝队抽 1 留 1：<b>无尽翻滚诅咒</b>，随答案立即施放（代价骰掷出 3，生效）</p></div></div>
+    <div class="ev"><time>01:03</time><div class="body"><p>红队坐 MRT：北南线 → 政府大厦换东西线 → 丹那美拉换机场支线，01:39 到樟宜机场站。</p></div></div>
+    <div class="ev"><time>01:55</time><div class="body"><p><b>无尽翻滚</b>：下一个问题之前，红队得让一颗骰子滚出至少 30 m 并停在 5 或 6。樟宜机场陆侧全是平地，每掷成功率只有约 1/60；红队走到 2B 停车楼一段约 30 m 的直坡道，成功率约 1/12，每掷约 2 分钟。主持人用记录在案的骰子替它掷：前 5 掷里 4 次滚得够远但点数不对，1 次滚不够远；<b>第 6 掷（02:05）滚过 30 m、停在 5</b>，诅咒解除，没砸到路人。</p></div></div>
+    <div class="ev q"><time>02:05</time><div class="body"><div class="qhead"><span class="qn">Q2</span><span class="cat">照片 · 你所在车站的内部</span><span>樟宜 2B 停车楼</span><span class="ans">"无法回答这个问题。"</span></div><p class="why">按官方规则，所拍对象在藏身区里不存在时就这样回答，照样抽奖励。红队推断是没有站房的地面电车/轻轨站或露天小站，列出爱丁堡、都柏林、里斯本、塞维利亚、瓦伦西亚、马赛、尼斯、米兰、罗马、那不勒斯、布达佩斯、克拉科夫、贝尔格莱德等候选。</p><p class="why"><span class="tag rev">揭晓</span>Voz do Operário 只是路边两个带开放式雨棚的站台。</p><p class="cards">抽 1 留 1：黄色时间奖励 75 分钟</p></div></div>
+    <div class="ev q"><time>02:10</time><div class="body"><div class="qhead"><span class="qn">Q3</span><span class="cat">照片 · 最近的街道（含两侧）</span><span>停车楼，边问边走去 T3</span></div><p class="why">02:20 回答：夜里，一条沥青单车道，两侧停满车，对面是浅色细纹石块人行道、一排大树和一排浅色多层公寓。红队认出了葡式碎石路（calçada），而当晚里斯本全晴：不改签，仍坐 SQ326 去法兰克福再转。</p><p class="why"><span class="tag rev">揭晓</span>蓝队特意走了 559 m，到车站东北约 370 m 处一条 1949 年命名的普通公寓街（Rua Leite de Vasconcelos）去拍，避开电车轨道和古迹。它漏写了树，裁判按里斯本市的行道树清单和航拍补上对面那排大树，删掉被树冠和楼挡住、其实拍不到的"一小条夜空"。</p><p class="cards">抽 1 留 1：10% 时间奖励</p></div></div>
+    <div class="ev note"><time>02:20</time><div class="body"><p><span class="tag gm">流程</span>第一任裁判上下文约 40 万 token，换第二任。房主拍板新照片房规（见<a href="#changes">规则与流程改动</a>），从 Q4 起生效。</p></div></div>
+    <div class="ev q"><time>02:21</time><div class="body"><div class="qhead"><span class="qn">Q4</span><span class="cat">照片 · 从车站能看到的三栋建筑</span><span>樟宜 T3 出发大厅</span></div><p class="why">02:32 的第一次回答被裁判<b>退回</b>：说是手机竖拍、正对街道、三栋楼都完整入画，可从站台看过去，那三栋楼的立面横跨约 129°，任何手机镜头都装不下（超广角横拍也只有约 106°）。蓝队 02:38 改成斜着朝上坡方向重拍，02:40 交卷，离截止只剩 1 分钟，裁判又改了 4 处。画面里是嵌着轨道的深色石块坡路、汇聚的架空线、浅色小石块人行道。红队 02:41 判断：<b>里斯本</b>老城山坡上的电车站，约九成把握（波尔图的观光电车早上开得太晚，不满足每小时一班）。它从 OSM 拉出约 110 个里斯本电车站，按"站台这一侧是墙"筛出 Estrela、Ajuda、Voz do Operário、Graça 等。</p><p class="cards">抽 1 留 1：<b>大力士诅咒</b>，留着，登记公开指令 P1（见<a href="#orders">待命指令</a>）。从这题起，主持人只告诉红队蓝队有几张牌，不说是什么。</p></div></div>
+    <div class="ev q"><time>02:41</time><div class="body"><div class="qhead"><span class="qn">Q5</span><span class="cat">照片 · 车站可见的最高建筑（四层以上）</span><span>樟宜 T3</span></div><p class="why">02:49 回答：对街一栋四层长楼，深红色抹灰立面、白窗框、华丽的黑铁小阳台；楼前是对向站的玻璃候车亭和一根黄色站牌杆。裁判按星表补了一句"屋檐线上方偏左一颗亮星"（参宿四）。红队：视线里最高的才四层，是低矮的老城区；Estrela 旁有五六层楼，降权；剩下 Ajuda、Lapa、Alfama/São Vicente、São Pedro de Alcântara 等几处。</p><p class="cards">抽 1 留 1：功能牌"弃我"</p></div></div>
+    <div class="ev"><time>02:49</time><div class="body"><p>红队定下行程：SQ326 飞法兰克福，赌一个 70 分钟的转机 LH1172 去里斯本（22:50 到），备选第二天早上的 TP575。裁判按新裁定 P2-ATTEMPT 接受这个"尝试"：结果按真实时间裁定，在红队能亲眼确定的那一刻才告诉它。</p></div></div>
+    <div class="ev q"><time>02:50</time><div class="body"><div class="qhead"><span class="qn">Q6</span><span class="cat">照片 · 海岸线</span><span>樟宜 T3；测藏身区是否碰到特茹河</span></div><p class="why">03:07 回答：从一条石砌滨水步道拍出去，避风港池里有低矮的浮桥和小船，远处是一条低平、亮着一串灯的对岸。裁判补上横贯画面的长石码头，并把码头外的开阔水面改成"细细一条"。红队：对岸低平，是从里斯本东部河岸望 Barreiro/Seixal；又把 Q5 的红房子对上了维基共享资源里 28E 电车经过 Santa Luzia 的老照片，<b>锁定 Miradouro de Santa Luzia 电车站</b>（约九成）。这时离寻找开始 2 小时 08 分。红队决定落地前不再提问。</p><p class="why"><span class="tag rev">揭晓</span>照片拍于 Doca da Marinha 港池的东北角，离车站 720 m。Q5 的红房子其实是 Rua da Voz do Operário 1 号，就在蓝队站台对面。</p><p class="cards">抽 1 留 1：黄色时间奖励 75 分钟（手牌 5/6）</p></div></div>
+    <div class="ev note"><time>03:07</time><div class="body"><p><span class="tag gm">流程</span>第二任裁判约 40 万 token，换第三任。</p></div></div>
+    <div class="ev"><time>04:58</time><div class="body"><p><span class="tag real">真实</span>SQ326 推出 → 蓝队公开指令 P1 触发，施放<b>大力士诅咒</b>：蓝队掷 2d6 得 [3, 1]，俯卧撑数 = 30 + 10 × 4 = <b>70</b>。它在 Largo do Chafariz de Dentro 做了 15 分钟，诅咒 05:13 生效：红队两人合计做同样标准的 70 个才能再提问，而且只能在地面公共场所做，不能在飞机上做。</p></div></div>
+  </div>
+
+  <div class="day">
+    <h3>周二 12-15 晚 · 法兰克福、马德里 <span class="mono">当地 = UTC+1</span></h3>
+    <div class="ev"><time>18:26</time><div class="body"><p><span class="tag real">真实</span>SQ326 18:17 落地，ADS-B 航迹显示 18:26 靠桥（不是默认滑行时间推出的 18:32）。主持人此刻通知红队：前面还有首次进入申根的 EES 登记，LH1172 的登机口约 19:20（当地 20:20）关闭，<b>赶不上</b>。同一时刻，公开指令 P2 叫醒蓝队：它定下最终藏点，并登记了秘密位置规则 S4。</p></div></div>
+    <div class="ev"><time>18:26</time><div class="body"><p>红队改计划：LH1118 飞马德里，在机场过夜，第二天坐首班 UX1159 去里斯本，比 TP575 早 1 小时 25 分。<span class="tag real">真实</span>19:26 过 EES 边检；LH1118 晚 7 分钟推出，22:55 在马德里 T2 靠桥（申根内航班，不过边检）。</p><p class="why">红队原备选的 TP575 实际晚了约 32 分钟，08:55 才在里斯本靠桥。</p></div></div>
+    <div class="ev"><time>23:10</time><div class="body"><p>红队在马德里 T2 到达区做完 70 个俯卧撑（约 7 分钟），23:17 <b>大力士诅咒解除</b>。之后在机场陆侧过夜，04:45 前到 Air Europa 柜台。</p></div></div>
+  </div>
+
+  <div class="day">
+    <h3>周三 12-16 · 里斯本 <span class="mono">当地 = UTC，日出约 07:48</span></h3>
+    <div class="ev"><time>05:11</time><div class="body"><p>红队登上 UX1159 → 蓝队秘密指令 S3 触发（唤醒）。蓝队手里没有诅咒，什么也没出，05:15 走进最终藏点。</p></div></div>
+    <div class="ev"><time>06:31</time><div class="body"><p><span class="tag real">真实</span>UX1159 05:31 准点推出。06:31 进入蓝队车站 50 km 内（S1，唤醒）；06:42 进入 15 km 内（S4，位置规则，不唤醒）；06:46 落地，06:56 靠桥，07:16 出 T1（申根内航班，无边检）。</p></div></div>
+    <div class="ev"><time>07:25</time><div class="body"><p>地铁红线从机场发车（周三平日班次，无罢工）；07:39 在 Bela Vista 与 Olaias 之间进入车站 3 km 内 → S2 唤醒蓝队；07:41 Alameda 换绿线，07:50 发车。</p></div></div>
+    <div class="ev"><time>07:57</time><div class="body"><p><b>终局开始</b>：红队在 Martim Moniz 站台下车，列车开走。这个地下站台在蓝队的真藏身区内（离车站约 675 m）。裁判只把这件事记在秘密文件里，红队不知道；它以为终局从出站那一刻开始。它以为的藏身区是 Santa Luzia 那一个，Martim Moniz 同样在里面。</p></div></div>
+    <div class="ev q"><time>08:00</time><div class="body"><div class="qhead"><span class="qn">Q7</span><span class="cat">匹配 · 海拔带</span><span>Praça Martim Moniz 出站口，红队 23 m（0–50 m 带）</span><span class="ans">是</span></div><p class="why">"是" → 蓝队在低地。城堡–Graça 那座山整片排除，剩下环绕山脚的一圈低地：西北 Mouraria、西南 Baixa 下段和商业广场、东边下 Alfama 和 Santa Apolónia。红队取消了上山去 Santa Luzia 实地核对的计划。</p><p class="why"><span class="tag rev">揭晓</span>藏点海拔 34 m（游戏用的 Open-Meteo 高程），用更细的 EU-DEM 交叉核对是 38.5 m。</p><p class="cards">抽 2 留 1：留 10% 时间奖励，弃石堆诅咒（藏点已经固定，用不上）</p></div></div>
+    <div class="ev q"><time>08:03</time><div class="body"><div class="qhead"><span class="qn">Q8</span><span class="cat">匹配 · 医院</span><span>Rua Fernandes da Fonseca；红队指明 OSM 上的"圣若泽医院门诊"这个点</span><span class="ans">是</span></div><p class="why">"是" → 排除 Baixa 西南和商业广场一带（那里最近的是 Ordem Terceira 医院），剩西北 Mouraria 和东边下 Alfama 两块。裁判定下 P2-MATCH-OBJ：匹配题以一个 OSM 对象（地图上一个图标）为准，同名但分开标注的算不同。</p><p class="why"><span class="tag rev">揭晓</span>蓝队离这个点 0.96 km，第二近的 Ordem Terceira 医院 1.06 km。</p><p class="cards">抽 2 留 1：抽到赌徒之脚和远方美食，<b>施放赌徒之脚诅咒</b>（代价骰 3，生效，到 13:05）；远方美食要蓝队去餐馆，做不到，弃掉</p></div></div>
+    <div class="ev q"><time>08:06</time><div class="body"><div class="qhead"><span class="qn">Q9</span><span class="cat">雷达 · ¼ 英里（402 m）</span><span>原地提问</span><span class="ans">否</span></div><p class="why">这个圈覆盖剩余低地约 37%，主要是 Mouraria。"否" → 剩东边下 Alfama、Jardim do Tabaco、Santa Apolónia（约 77%）和 Baixa 东北角（约 23%）。</p><p class="why"><span class="tag rev">揭晓</span>蓝队在 0.77 km 外。</p><p class="cards">抽 4 留 2：瘟疫之词、游魂、乘客公主、Expert 红色 50 分钟；留<b>乘客公主</b>和红色 50。打出"弃我"抵掉乘客公主"弃两张牌"的代价，立即施放（到 13:08）。瘟疫之词的施放条件（25 英里）达不到，游魂的代价会暴露蓝队位置，都弃掉</p></div></div>
+    <div class="ev q"><time>08:11</time><div class="body"><div class="qhead"><span class="qn">Q10</span><span class="cat">照片 · 你当前视线中最高的建筑物</span><span>原地；终局照片必须现拍</span></div><p class="why">08:17 回答：一条很窄的石铺小巷，最高的是巷子尽头几米外一栋四层房子的正面：抹灰斑驳、小窗、部分百叶关着、排水管和电线；顶上一条平淡的灰色天空，没有影子，路面潮湿（当时有雾和低云）。裁判改正：那栋房子只占画面宽度中间三分之一，两边是巷墙；删掉"因为是广角镜头"这种描述镜头而不是画面的话。红队：典型的 Alfama 死胡同（beco），剩余范围里这样的约 64 条。</p><p class="cards">抽 1 留 1：功能牌"抽一扩一"，打出（手牌上限变 7），再抽到<b>无法穿透的迷雾</b>，立即施放（代价骰 2，生效，08:17–09:17）</p></div></div>
+    <div class="ev"><time>08:11</time><div class="body"><p>红队问完 Q10 就步行去 Martim Moniz 的 734 路公交站：只有 202 m，赌徒之脚下走了约 9.5 分钟（08:20:30 到），没赶上 08:17 那班。08:17 起迷雾也生效了，但剩下的路上没有需要掷骰的路口。到站后它按乘客公主的规则站了 3 分钟才决定上车，坐 08:26 那班。公交向北绕经 Anjos 和 Graça，08:28–08:32 在藏身区外约 4.5 分钟（不到 20 分钟，终局不中断），<b>08:36 从蓝队的车站 Voz do Operário 门口开过</b>，08:40 在 Rua dos Remédios 下车。</p></div></div>
+    <div class="ev q"><time>08:40</time><div class="body"><div class="qhead"><span class="qn">Q11</span><span class="cat">匹配 · 博物馆</span><span>Rua dos Remédios 站；红队最近的是法多博物馆（125 m）</span><span class="ans">否</span></div><p class="why">"否" → 排除下 Alfama 中段。红队把剩下的分成四个死胡同群：城堡下/主教座堂南、São Miguel 广场一带、Alfama 东（Beco da Lapa 等）、Santa Apolónia。</p><p class="why"><span class="tag rev">揭晓</span>蓝队离装饰艺术博物馆 170.1 m，离法多博物馆 176.9 m，<b>只差约 7 m</b>。蓝队在误差范围内挪 3 m 也不会改变答案。</p><p class="cards">抽 4 留 2：留两张红色 25 分钟，弃榨干大脑、先知（手牌 7/7）</p></div></div>
+    <div class="ev q"><time>08:45</time><div class="body"><div class="qhead"><span class="qn">Q12</span><span class="cat">匹配 · 图书馆</span><span>同一站；红队最近的是陆军图书馆（192 m）</span><span class="ans">是</span></div><p class="why">红队本想再问一次 ¼ 英里雷达，主持人提醒重复提问要付双倍代价，它改问图书馆（第二近的军事历史档案馆只远 9 m，裁判确认答案稳定）。"是" → 主要指向 São Miguel 广场周围约 150 × 150 m 的老巷群：Beco da Cardosa、Pátio do Prior、Beco das Cruzes、Beco do Loureiro、Beco do Forno da Galé、Pátio da Cruz……</p><p class="why"><span class="tag rev">揭晓</span>蓝队离陆军图书馆 429 m，离档案馆 473 m。</p><p class="cards">抽 2 留 1：留 10%，弃时间陷阱；超出上限，再弃一张红色 25</p></div></div>
+    <div class="ev q"><time>08:50</time><div class="body"><div class="qhead"><span class="qn">Q13</span><span class="cat">照片 · 正面自拍</span><span>同一站；想看 Q10 那条巷子的另一头</span></div><p class="why">08:55 回答：两人胸部以上，身后几米是窄巷尽头：抹灰房子正面，底部磨损有污渍，地面一扇门，上方窗户的下沿；两侧巷墙贴得很近，没有天空，光线昏暗均匀，墙面潮湿。裁判删掉"冬季"（不许写季节），改成两人挡住了门的一部分、画面底边切过胸口（看不到地面）。和 Q10 是同一面墙。红队：蓝队在死胡同里背对封闭端；São Miguel 一带符合全部答案的死胡同有 6 条，它的搜索路线第一站就是 Beco do Forno da Galé。</p><p class="cards">抽 1 留 1：功能牌"弃一抽二"，打出（弃一张红色 25），抽到自由骑手和海鸟：<b>施放海鸟诅咒</b>（红队已下车，离特茹河约 290 m），自由骑手要求红队在 50 英里外，弃掉</p></div></div>
+    <div class="ev"><time>08:58</time><div class="body"><p>红队不再提问（海鸟封住提问也无所谓），站着等迷雾 09:17 散去，再按 5 段路线挨个看死胡同。第一段：Remédios → Chafariz de Dentro → Rua de São Pedro → Rua da Galé（Forno da Galé、Pátio da Cruz）。</p></div></div>
+    <div class="ev"><time>09:17</time><div class="body"><p>出发：09:21:30 Largo do Chafariz de Dentro → 09:26 Rua de São Pedro → 09:32:30 Rua de São Miguel → 09:33 Rua da Galé → 09:34:30 Beco do Forno da Galé 巷口。312 m 的路，赌徒之脚下走了约 17.5 分钟；只有"司机"在找人。</p></div></div>
+    <div class="ev found"><time>09:35</time><div class="body"><p><b>找到。</b>巷子笔直，长 14 m、宽约 2.4 m。"司机"从巷口一眼看到站在尽头的蓝队，再挪 11.5 m 到 3 m 以内。终局用时 98 分钟、7 个问题。</p></div></div>
+  </div>
+</section>
+
+<section id="endgame">
+  <div class="eyebrow">终局</div>
+  <h2>Alfama 的死胡同</h2>
+  <div class="legend"><span><i style="border-color:var(--blue)"></i>蓝队藏身区（805 m）</span><span><i style="border-color:var(--red);border-top-style:dashed"></i>红队以为的藏身区</span><span><i style="border-color:var(--red);border-top-style:dotted"></i>Q9 雷达</span><span><i class="box" style="border-color:var(--red);background:var(--red-fill)"></i>Q7–Q12 之后剩下的范围</span><span><i style="border-color:var(--red)"></i>红队步行</span><span><i style="border-color:var(--red);border-top-style:dashed;border-top-width:2px"></i>734 路公交</span></div>
+  <figure>
+    {{LISBON}}
+    <figcaption>粉色：同时满足 Q7（海拔 0–50 m）、Q8（最近的医院是圣若泽医院门诊）、Q9（在 ¼ 英里雷达外）、Q11（最近的博物馆不是法多博物馆）和 Q12（最近的图书馆是陆军图书馆）的区域，按 50 m 网格的 Open-Meteo 高程和最近邻分区算出，示意；没有计入 Q10、Q13 两张照片。蓝色空心圈是蓝队拍 Q1、Q3、Q6 的地方，灰色菱形是匹配题用到的医院、博物馆和图书馆，浅褐色虚线是电车轨道。道路与海岸线数据 © OpenStreetMap 贡献者（ODbL）。</figcaption>
+  </figure>
+  <ul class="plain">
+    <li><b>车站猜错了，地方没猜错。</b>红队猜的 Santa Luzia 站离 Voz do Operário 429 m，两个 805 m 的圆重叠约 67%。蓝队的藏点离真车站 495 m，离红队猜的车站只有 <b>122 m</b>。终局里红队的问题都是相对它自己的位置问的，所以猜错车站几乎没造成损失。</li>
+    <li><b>五个匹配和雷达题，把范围缩到约 3%。</b>Q7–Q12 之后剩下的地面约 5.6 公顷，约占真藏身区陆地面积的 3%，分成两大块：藏点所在的 São Miguel 一带（约 2.3 公顷），和东北边 Santa Apolónia 上方一块（约 3 公顷，九成在红队以为的藏身区外，红队根本没考虑它）。只看红队以为的那个圆，剩下的约 80% 就是藏点那一片。之后 Q10、Q13 的照片又说明那是一条尽头有房子的死胡同。</li>
+    <li><b>三个移动诅咒，换来的是"少走路"。</b>赌徒之脚、乘客公主和迷雾叠在一起时，平地每 100 m 要走约 4.7 分钟。红队的对策是坐公交、站着问：终局 98 分钟里它在地面上一共只走了约 710 m，Q8–Q13 六个问题都是站着问的。</li>
+    <li><b>直的死胡同一眼见底。</b>蓝队赛后自己承认：藏点离 Largo do Chafariz de Dentro–Rua de São Pedro–Rua da Galé 这条明显的步行线只有约 120 m，巷子又短又直，站在巷口就能看到底。</li>
+  </ul>
+</section>
+
+<section id="curses">
+  <div class="eyebrow">卡牌</div>
+  <h2>六个诅咒和蓝队的手牌</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>诅咒</th><th>来路与施放</th><th>效果（大意）</th><th>结果</th></tr></thead>
+    <tbody>
+      <tr><td class="k">无尽翻滚<br><span class="muted">Endless Tumble</span></td><td>Q1 奖励，12-15 01:13 施放，代价骰 3 → 生效</td><td>下一个问题前，找方要让一颗骰子滚出至少 30 m 并停在 5 或 6；每砸到一个路人，藏方加 150 分钟</td><td>樟宜停车楼坡道上第 6 掷解除（02:05），没砸到人。红队这段时间本来就在赶路，损失不大</td></tr>
+      <tr><td class="k">大力士<br><span class="muted">Strongman</span></td><td>Q4 奖励，留到公开指令 P1：12-15 04:58 SQ326 推出时施放</td><td>藏方先做 15 分钟俯卧撑并掷骰定数量，找方两人合计做同样多个才能再提问；不能在飞机上做</td><td>70 个。从 05:13 一直封到 23:17，整段长途飞行都不能提问；红队 23:10–23:17 在马德里机场做完。红队说它本来就不打算在落地前提问，而且这个诅咒在身时蓝队不能再下别的封问诅咒，反倒是一种保护</td></tr>
+      <tr><td class="k">赌徒之脚<br><span class="muted">Gambler's Feet</span></td><td>Q8 奖励，12-16 08:05 施放，代价骰 3（奇数）→ 生效</td><td>300 分钟内，找方每走一段都要先掷骰，掷几点只能走几步</td><td>裁判模型：每掷约 4.5 秒、每步 0.7 秒、平均 3.5 步，平地每 100 m 约 4.7 分钟。红队因此没赶上 08:17 的公交，之后尽量坐车、站着问</td></tr>
+      <tr><td class="k">乘客公主<br><span class="muted">Passenger Princess</span></td><td>Q9 奖励，08:08 施放，"弃我"抵付"弃两张牌"的代价</td><td>300 分钟内，被选中的找方队员不能拿自己的东西、不能查资料或看地图、不能讨论比赛</td><td>被选中的是 08:08 正在导航的那位。按新规则，红队之后每收到一条新信息，都正好站定或乘车 3 分钟才行动（08:08→08:11、08:20:30→08:23:30、08:42→08:45、08:47→08:50、08:55→08:58）</td></tr>
+      <tr><td class="k">无法穿透的迷雾<br><span class="muted">Impenetrable Fog</span></td><td>Q10 奖励链（抽一扩一），08:17 施放，代价骰 2（偶数）→ 生效</td><td>一小时内，找方每到一个路口都要给每个方向分配骰点，掷骰决定往哪走</td><td>08:17–09:17。红队坐车不受影响，下车后站在 Rua dos Remédios 站问了三题、等到雾散才出发，一次也没掷。红队自评：稳妥但慢，冒雾走也许能省 10 分钟</td></tr>
+      <tr><td class="k">海鸟<br><span class="muted">Seabird</span></td><td>Q13 奖励链（弃一抽二），08:55 施放；条件是找方下了车、离天然水体 1 km 内</td><td>找方要拍到一只离水 3 m 以内的鸟才能再提问；300 分钟后自动解除</td><td>裁判给了几处水面的成功率（特茹河岸和港池 80%、大水池 30%、小水池 15–20%）。红队不需要再提问，直接去找，海鸟没起作用</td></tr>
+    </tbody>
+  </table></div>
+  <div class="two">
+    <div>
+      <h3>最终手牌（6/7）</h3>
+      <div class="hand">
+        <div class="card tb"><b>75</b><span>黄色时间奖励</span></div>
+        <div class="card tb"><b>75</b><span>黄色时间奖励</span></div>
+        <div class="card tb"><b>50</b><span>Expert 红色时间奖励</span></div>
+        <div class="card tb"><b>10%</b><span>百分比奖励</span></div>
+        <div class="card tb"><b>10%</b><span>百分比奖励</span></div>
+        <div class="card tb"><b>10%</b><span>百分比奖励</span></div>
+      </div>
+      <h3>打出的功能牌</h3>
+      <ul class="plain">
+        <li><b>弃我</b>：抵付乘客公主的弃牌代价。</li>
+        <li><b>抽一扩一</b>：手牌上限 6 → 7，多抽一张（抽到迷雾）。</li>
+        <li><b>弃一抽二</b>：弃一张红色 25，抽到自由骑手和海鸟。</li>
+      </ul>
+    </div>
+    <div>
+      <h3>弃掉的牌</h3>
+      <p class="muted">诅咒 7 张：石堆、远方美食、瘟疫之词、游魂、榨干大脑、先知、自由骑手。另有时间陷阱 1 张、红色 25 分钟 2 张（一张为了回到手牌上限，一张付"弃一抽二"）。</p>
+      <p>蓝队的取舍很清楚：手里留诅咒还是留 10%，它每次都留了 10%。三张 10% 带来 586.5 分钟，接近 10 小时。最后 4 个诅咒全在终局开始后的 50 分钟里打出，因为终局里藏点固定、"抽到就打"的诅咒最好用；而在 S1–S3 三次被叫醒时，它手里一张诅咒都没有。</p>
+    </div>
+  </div>
+</section>
+
+<section id="orders">
+  <div class="eyebrow">待命指令</div>
+  <h2>蓝队怎么"盯着"红队</h2>
+  <p>藏方不再由主持人在每次登机、到站时去问，而是事先登记触发条件。公开指令红队也看得到；秘密指令只有裁判按红队核验过的时间线判断，触发时只报"某某指令触发"。所有指令在终局开始时失效。</p>
+  <div class="tbl"><table>
+    <thead><tr><th>指令</th><th>内容</th><th>触发</th></tr></thead>
+    <tbody>
+      <tr><td class="k">P1 公开</td><td>红队乘坐计划飞行 ≥ 4 小时的航班推出时，施放大力士（前提是没有别的封问诅咒在生效）</td><td class="mono">12-15 04:58 · SQ326 推出 → 施放</td></tr>
+      <tr><td class="k">P2 公开</td><td>只唤醒：红队的 ≥ 4 小时航班在目的地靠桥</td><td class="mono">12-15 18:26 · SQ326 在法兰克福靠桥</td></tr>
+      <tr><td class="k">S1 秘密</td><td>只唤醒：红队第一次进入车站 50 km 内（不论是否在交通工具上）</td><td class="mono">12-16 06:31 · UX1159 下降中</td></tr>
+      <tr><td class="k">S2 秘密</td><td>只唤醒：红队第一次进入车站 3 km 内</td><td class="mono">12-16 07:39 · 地铁红线上</td></tr>
+      <tr><td class="k">S3 秘密</td><td>只唤醒：红队登上目的地在车站 300 km 内的航班（里斯本、波尔图、法鲁或西班牙西南部）</td><td class="mono">12-16 05:11 · UX1159 登机</td></tr>
+      <tr><td class="k">S4 秘密</td><td>位置规则，不唤醒：红队进入 15 km 内起，蓝队就在最终藏点（去车站拍照除外）</td><td class="mono">12-16 06:42 · UX1159 进近</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted">如果红队按原计划坐 TP575，S3 会在 05:12、S1 会在 08:33 触发。裁判每次核验红队行程，都要把这几条秘密指令重算一遍。S4 让蓝队不用在红队落地时被叫醒，也能保证它在终局开始前已经站在藏点。</p>
+</section>
+
+<section id="changes">
+  <div class="eyebrow">规则与流程</div>
+  <h2>这一局中途改了什么</h2>
+  <ol class="plain">
+    <li><b>照片房规（房主决定，从 Q4 起）。</b>主持人发现一个漏洞：如果照片要拍的东西存在、但当下拍不了（比如夜里锁门的车站大厅），藏方只能等开门。房主定了三条：
+      <ul class="plain">
+        <li>除了天空延时摄影和终局照片，照片可以用本轮更早时候（包括藏身期）拍的；藏方私下记下时间地点，裁判核对它当时确实在那里，描述也符合当时的光线、天气和人。</li>
+        <li>拍摄对象存在但现在拍不了、从公共场所也拍不到（隔着玻璃也算拍得到）、又没有旧照片时，回答和"对象不存在"一字不差的"无法回答这个问题。"，照常抽奖励，不告诉找方是哪种情况。</li>
+        <li>任何照片题得到"无法回答"后，找方可以之后再问一次，按正常代价，不翻倍。</li>
+      </ul>
+      <blockquote>等到开门再拍，会暴露当地时间，也就是时区，这个信息量太大了。<cite>房主的理由，记在裁定 G2-PHOTO-ACCESS 里（译）</cite></blockquote></li>
+    <li><b>只告诉找方手牌数量。</b>节目里寻找方看不到藏方的手牌。Q4 之后，主持人只告诉红队蓝队有几张牌；观众仍然能看到全部。</li>
+    <li><b>带时间闸的收件箱（房主建议）。</b>07:39 S2 唤醒蓝队时，它在收件箱里读到了一条写于 07:57（终局开始）的裁判通知，早了 18 分钟。这次没有影响：蓝队什么也没抽、没出，位置早已由 S4 固定。之后改用 <span class="mono">tools/inbox.py</span>：裁判发给藏方的每条消息都带"可读时刻"，主持人每次唤醒前只放出到唤醒时刻为止的消息。</li>
+    <li><b>迷雾的方向骰由找方自己掷（房主建议）。</b>原办法是主持人预先掷一批骰子交给裁判，按路口依次使用。房主认为方向应该在路口当场决定，于是新增 <span class="mono">tools/dice.py</span>：找方自己掷，每次连真实时间和理由记进裁判目录的日志，裁判核对骰子按顺序使用、没有重掷。结果红队一次也没掷：它站着等到雾散。</li>
+    <li><b>乘客公主怎么模拟。</b>第一局的做法是"角色扮演、不罚时间"，可两名找方由同一个 agent 扮演时，这个诅咒等于没有效果。新规则 P2-PRINCESS：只有"司机"能研究、导航、选题，而且只能在站定或乘车时研究；每收到新信息，至少站定或乘车 3 分钟才能提问或改路线；徒步搜索时只有司机能认人。</li>
+    <li><b>赌徒之脚的步行模型。</b>第一局简单地按正常步行 ×3.5。这一局细化成：每掷约 4.5 秒，每步约 0.7 秒，平均每掷 3.5 步；陡坡步子更小，台阶一级算一步。平地每 100 m 约 4.7 分钟。</li>
+    <li><b>裁判轮换三次。</b>这一局的裁判是常驻 agent，上下文超过约 40 万 token 就换新的：第一任在 Q3 后（约 40.1 万），第二任在 Q6 后（约 40.5 万），第三任在 Q8 后（约 37.5 万），第四任一直到找到。每任新裁判都只靠裁判目录里的裁定、状态和藏方真相文件接手。</li>
+  </ol>
+</section>
+
+<section id="referee">
+  <div class="eyebrow">裁判与数据</div>
+  <h2>真实数据与裁定</h2>
+  <div class="two">
+    <div>
+      <h3>真实发生、影响了比赛的事</h3>
+      <ul class="plain">
+        <li>SQ368 晚 4 分钟推出、靠桥晚 26 分钟，蓝队仍赶上慕尼黑的 2 小时转机；LH1780 早到 26 分钟。</li>
+        <li>SQ326 18:17 落地、18:26 靠桥（ADS-B）；首次 EES 登记让 70 分钟后的 LH1172 不可能赶上。</li>
+        <li>LH1118 晚 7 分钟，不影响；UX1159 准点。红队没坐的 TP575 晚了约 32 分钟。</li>
+        <li>12-15 凌晨里斯本全晴、无月（Q1–Q6 的夜景）；12-16 早上有雾、低云和毛毛雨（Q10、Q13 的灰天和湿路面）。</li>
+        <li>12-16 是平日：里斯本地铁和 Carris 都没有罢工或改线。734 路公交用的是时刻表时间，因为 Carris 不公布实际运行记录。</li>
+      </ul>
+      <h3>照片是怎么核对的</h3>
+      <p>8 道照片题里，Q2 是"无法回答"，其余 7 道全部被裁判修改过，Q4 还被退回重答。用到的数据：美国海军天文台的星位（Q1 的五车二、Q5 的参宿四）、机场 METAR 和卫星辐射（天空和光线）、里斯本市的行道树清单和建筑轮廓（Q3、Q4、Q10）、航拍影像、维基共享资源的老照片，以及按真实手机镜头视场算出的取景范围。5 道匹配和雷达题全部答对。</p>
+    </div>
+    <div>
+      <h3>影响比赛的关键裁定</h3>
+      <ul class="plain">
+        <li><b>EES 转机</b>（P2-EESX）：非申根 → 申根的空侧转机 = 靠桥 + 首次登记 45 分钟（法兰克福、马德里等大枢纽 60）+ 10 分钟转机安检和步行，要在登机口关闭（起飞前 20 分钟）前到。</li>
+        <li><b>赌一把的转机</b>（P2-ATTEMPT）：只有前一班提前到才接得上的转机，可以申报为"尝试"，但要有备选；结果在找方能亲眼确定的那一刻才通知。</li>
+        <li><b>ADS-B 优先</b>（P2-ADSB）：有航迹时按航迹定靠桥时间，没有才用默认滑行时间。</li>
+        <li><b>路边站的"入口"</b>（P2-STOP-ENTRANCE）：没有站房的电车站，每个站台都算入口；没有封闭室内空间就算"没有内部"。</li>
+        <li><b>取景必须拍得出来</b>（P2-PHOTO-FRAME）：照片描述要能用真实手机镜头从所说的位置拍到，否则在时限内退回。</li>
+        <li><b>夜空</b>（P2-SKY）：画面里亮于 1 等的星和行星必须写出来。</li>
+        <li><b>"最高"</b>（P2-TALLEST、P2-SIGHTLINE）：按视高算；阁楼和屋顶层不算楼层；贴着身边的墙不算候选。</li>
+        <li><b>海岸线</b>（P2-COAST）：以 Natural Earth 1:10m 标为海的水为准，特茹河口算，通向它的港池也算。</li>
+        <li><b>匹配对象</b>（P2-MATCH-OBJ）：一个 OSM 对象就是一个地物；<b>海拔带</b>（P2-ELEV）以游戏工具的高程为准。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="lessons">
+  <div class="eyebrow">两队怎么看</div>
+  <h2>赛后自评</h2>
+  <div class="answer">
+    <h3>蓝队（藏）</h3>
+    <ul class="plain">
+      <li><b>选地。</b>从新加坡 09:00 出发，只有中午飞欧洲的航班能在 01:00Z 前飞得够远，南美和美国东海岸 24 小时内到不了。坐 SQ368 到慕尼黑、LH1780 到里斯本：离新加坡约 7,400 英里，没有直飞。选 Voz do Operário，是因为它的 805 m 藏身区盖住了整个 Alfama、Castelo、Mouraria 和 Graça：约 94 km 的路、89 条巷子。</li>
+      <li><b>有效的。</b>转机都接上了。红队头几个小时在新加坡没什么线索，大力士又在它飞法兰克福的整整 13.7 小时里封住了提问；当晚没有去里斯本的直飞，红队只能在马德里过夜。在夜里（01:00–03:00Z）回答，让照片又暗、细节又少。终局前用预先登记的位置规则（S4），红队到的时候它已经在藏点。</li>
+      <li><b>失败的。</b>早期的车站照片暴露了地点：电车轨道、里斯本式的立面、石块路面，再加上一条对岸低平的海岸线，明明白白指向里斯本。最终藏点是一条又短又直的死胡同，从巷口一眼就看到底；虽然赌徒之脚、迷雾和乘客公主同时生效，红队进终局 1.5 小时就找到了它。</li>
+      <li><b>下次会这样做。</b>选会拐弯的死胡同或台阶巷，让人从巷口看不到尽头；别选离 Chafariz de Dentro–Rua de São Pedro–Rua da Galé 这条明显步行线只有约 120 m 的地方；发照片前先算好取景几何（Q4 被退回）；更早看街景照片，挑最不起眼的拍摄对象。</li>
+      <li><b>最重要的牌。</b>三张 10% 带来 586.5 分钟，约占总分 21%，留它们而不留诅咒是对的。大力士（飞机离开新加坡时）和无尽翻滚（在新加坡）在最要紧的时候让红队没法提问。终局里赌徒之脚和海鸟拖慢了红队，但挡不住红队直接去走最近的巷子。</li>
+    </ul>
+  </div>
+  <div class="answer r">
+    <h3>红队（找）</h3>
+    <ul class="plain">
+      <li><b>有效的。</b>Q1 延时摄影只花一张牌，就显示出漆黑的晴夜；对照 Open-Meteo 云量，排除了阴雨的纽约，指向南欧。便宜的照片题在起飞前就认出了车站一带：Q2（没有室内）= 路边站；Q3、Q4（碎石人行道、电车爬坡）= 里斯本；Q5 的红房子对上了 Santa Luzia 的老照片，Q6（低平的对岸）= 东部河岸。</li>
+      <li>终局里海拔带 → 医院 → 雷达 → 博物馆 → 图书馆，七个问题把范围缩到一个巷子群；这些题都事先用 OpenStreetMap 的最近邻分区在低地上规划好了。Q10 和 Q13（死胡同、尽头房子有门）把搜索变成"找死胡同"，平路上的第一条就是。</li>
+      <li><b>下次会这样做。</b>因为法兰克福的 EES 错过 LH1172，损失约 8 小时；选法兰克福转机之前，就该先查马德里方案和 EES 的时间。差点重复问 ¼ 英里雷达（双倍代价），要在笔记表里记下已经问过的题。站着等迷雾 19 分钟稳妥但慢，冒雾走也许能省 10 分钟。</li>
+      <li><b>诅咒。</b>赌徒之脚、迷雾和乘客公主叠在一起，每段步行都慢了约 3.6 倍，所以改坐公交、站着提问。海鸟来得太晚，没起作用。无尽翻滚和大力士代价很小，都是在等待的时间里解掉的。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="learned">
+  <div class="eyebrow">总结</div>
+  <h2>我们学到了什么</h2>
+  <ul class="plain">
+    <li><b>班次要求管用。</b>藏方赢不了时刻表，比赛就变回了推理加转机。分数的大头是找方从起点飞到藏身城市的时间（这一局约 31 小时），终局只占 98 分钟。</li>
+    <li><b>照片题又便宜又好用。</b>抽 1 留 1，代价最低；红队在起飞前用 6 张照片就把全世界缩到一个街区。夜里拍也挡不住电车轨道和碎石路。对藏方来说，挑一个"不像任何地方"的拍摄对象，比挑拍摄时间更重要。</li>
+    <li><b>边检是真实的瓶颈。</b>EES 首次登记要 45–60 分钟。蓝队在慕尼黑留了 2 小时，红队在法兰克福想赶 70 分钟；按红队自己的估算，这一个差别就值 8 小时。</li>
+    <li><b>终局里，地形比诅咒重要。</b>三个移动诅咒让红队走路慢了 3–4 倍，可红队用公交和站着提问把损失压到最低；真正决定结果的，是那条死胡同直不直。</li>
+    <li><b>流程要能审计。</b>时间闸收件箱和骰子日志，让"谁在什么时候知道了什么"都能事后核查；裁判把一切写进文件，三次轮换都是靠文件接手的。照片房规、时间闸收件箱、自掷骰子这三个公平性改动，都是比赛中途经房主拍板、当场落地的。</li>
+  </ul>
+</section>
+
+<footer>
+  <p><b>这场模拟怎么跑的：</b>红队、蓝队、裁判各是独立的 AI agent，彼此看不到对方的上下文。主持人只负责传话、推进时钟和记日志。蓝队的路线和位置只写在它自己的文件里，由裁判直接读取核验，主持人和观众在比赛中都看不到。抽牌由蓝队用带日志的脚本完成，裁判逐题审计；蓝队对红队行程的反应通过事先登记的待命指令触发。整局在现实中用了约 4 小时。</p>
+  <p><b>数据来源：</b>FlightRadar24（航班时刻）、adsb.lol（ADS-B 航迹）、新加坡外交部旅行建议与维基百科（地图和入境条件）、里斯本地铁和 Carris 公布的班次与时刻表、美国海军天文台（日月星位）、Iowa Environmental Mesonet（METAR）、Open-Meteo（天气、高程、卫星辐射）、里斯本市开放数据（行道树、建筑）、Esri 航拍、Wikimedia Commons、Mapillary、OpenStreetMap（Overpass、OSRM）、Natural Earth、OurAirports。规则依据 Jet Lag: The Game 家庭版、Expansion Pack Vol. 1、Expert Mode 的调查手册（Large）和 3 张已知的 Expert 牌，按规则书"全球局"建议改编（时间类数值 = Large × 5）。本页卡牌效果都是我们自己的概述，不是官方原文。</p>
+  <p>这是非官方的粉丝项目，与 Jet Lag: The Game、Wendover Productions 及 Nebula 没有关联。</p>
+</footer>
+
+</div>

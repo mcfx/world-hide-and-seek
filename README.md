@@ -5,8 +5,28 @@
 What happens if three AI agents play the Hide + Seek home game from *Jet Lag: The Game* across the **whole
 world**, with **real flights, trains and ferries**, real delays and cancellations, real weather and real maps?
 
-This repository is the record of the first game and the kit to run your own. It is an **unofficial fan project**
+This repository is the record of the first two games and the kit to run your own. It is an **unofficial fan project**
 (see [Disclaimer](#disclaimer)).
+
+## Game 2: 45 hours in Lisbon
+
+Team BLUE left Singapore on 14 December 2026, flew via Munich to Lisbon and hid by the **Voz do Operário** stop of
+tram 28E, on the hill above Alfama. Team RED, still in Singapore, named the city from six cheap photos before it
+boarded; a missed connection at Frankfurt (the new EU entry registration at the transfer) cost it a night in Madrid,
+and it found BLUE in a dead-end alley 50 minutes into the endgame, despite four curses at once.
+
+| | |
+|---|---|
+| BLUE's score | **45 h 41.5 min** (32 h 35 min hidden + 13 h 6.5 min of time bonuses, most of it three 10% cards) |
+| Questions asked | 13 (photo 8, matching 4, radar 1); 6 curses cast |
+| Real-world events that mattered | the EES registration queue at Frankfurt; the Wednesday bus 734 timetable in Alfama |
+| Endgame | 7 questions in 50 minutes, under Gambler's Feet, Passenger Princess, Impenetrable Fog and Seabird |
+| Model | Claude Opus 5.5 in Claude Code; about 3 h 50 min of real time (17–18 Dec 2026) |
+
+- [Recap page](games/2026-12-game2/recap.html) (Chinese) and the [game folder](games/2026-12-game2/README.md).
+
+The service requirements added after game 1 did their job: a frequent tram stop in a capital is found in under two
+days, not five. What the hider gave away came from cheap station photos taken before the seekers left Singapore.
 
 ## Game 1: 100 hours on Anafi
 
@@ -57,6 +77,7 @@ protocol/protocol.md        message formats, secrecy rules, standing orders, lon
 protocol/prompts/           role prompts for the team agents and the referee
 tools/                      flights.py, geo.py, weather_q.py, evidence.py, hider_deck.py, inbox.py, dice.py, check_format.py, import_rules.py, fetch_data.py, new_game.py
 games/2026-12-game1/        everything from game 1
+games/2026-12-game2/        everything from game 2
 run/                        the working folders of the game in progress (git-ignored, created by tools/new_game.py)
 data/                       downloaded open datasets (git-ignored, filled by tools/fetch_data.py)
 ```
