@@ -2,7 +2,8 @@
 
 Spawn one referee agent with this text plus the first task, and send it every later task (with the current real-world
 now). When its context passes about 400k tokens (the token count the GM sees when the referee finishes a task), spawn a
-fresh referee with this text: it continues from the files in `run/referee/`. Fill in the `{…}` fields.
+fresh referee with this text: it continues from the files in `run/referee/`. Keep the same referee for the whole
+hiding period, whatever its context, and rotate only after it. Fill in the `{…}` fields.
 
 ---
 

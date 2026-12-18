@@ -245,7 +245,11 @@ as the official book defines; see P-ADM-GR in game 1's rulings for an example).
   A question asked, or a route started or changed, in that turn can happen no earlier than the moment the team
   received the information that started the turn plus the research time; the GM (for the seekers) or the referee (for
   the hider's moves) moves earlier timestamps later. Research runs in parallel with travel and waiting (people
-  research on planes), so it costs nothing when the team would be riding or sitting still anyway. It applies to the
+  research on the move), so it costs nothing when the team would be riding or sitting still anyway, **provided it
+  can get online there**: on a flight only if the flight has Wi-Fi (§7.7: yes by default for long-haul widebodies of
+  major full-service carriers, no for low-cost and regional flights; the referee rules doubtful cases). On a flight
+  without Wi-Fi the research time starts counting when the aircraft lands. Trains, buses, ferries, metros and
+  stations are assumed to be online. It applies to the
   seekers' turns and to the hider's turns in the hiding period (and to the hider's moves while seeking, such as a Move
   to a new zone). It does not apply to the hider's work to compose an answer or a photo, which is part of answering
   and bound only by the answer windows. Teams may not start sub-agents: all research is done by the team agent itself.

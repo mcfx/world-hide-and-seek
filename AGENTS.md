@@ -76,7 +76,9 @@ python tools/hider_deck.py 1 init
 - **Referee**: one agent using `protocol/prompts/referee.md` plus the first task; send it every later task, each with
   the current real-world now, so the rules stay in its cached context. When the token count reported at the end of a
   referee task passes about 400k, start a fresh referee with the same prompt: it continues from `run/referee/`, where
-  the referee writes its rulings and state after every task. Record the current referee's id in `run/game/state.md`.
+  the referee writes its rulings and state after every task. Exception: keep the same referee for the whole hiding
+  period, even past 400k (it holds the hider's secret clock turn by turn; the context limit is 1M), and rotate, if
+  needed, once the hiding period is over. Record the current referee's id in `run/game/state.md`.
   Give it everything it needs in the task text (quote the players' messages verbatim).
 
 ## 4. Run the round

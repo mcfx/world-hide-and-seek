@@ -128,7 +128,8 @@ to cast a curse at the right moment. Keep them up to date at every turn you get.
 
 ## Referee (long-lived, replaced when its context grows large)
 The GM keeps **one referee agent** and sends it every task, so the rules stay in its (cached) context. When its context
-passes about **400k tokens**, the GM starts a fresh referee with the same prompt. Continuity lives in files: every task
+passes about **400k tokens**, the GM starts a fresh referee with the same prompt (not during the hiding period: the
+same referee rules all of the hider's turns, and is replaced afterwards if needed). Continuity lives in files: every task
 writes back everything that matters, so a replacement loses nothing. If the files and the referee's memory disagree,
 the files win.
 

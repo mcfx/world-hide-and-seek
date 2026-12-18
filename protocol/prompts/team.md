@@ -19,7 +19,7 @@ updated every turn. Never read `run/gm/`, `run/game/`, `run/referee/` or the oth
 Game settings (from the GM): start {START_UTC} at {START_PLACE}; passports: {PASSPORTS}; real-world "now" ≈ {REAL_NOW}.
 Do all research yourself: do not start sub-agents. Seekers' research costs game time (world_rules.md §6: the GM
 charges max(2 min per tool call, 10 × the turn's real duration), at least 3 min, before your next question or route
-change; it overlaps travel and waiting). This applies to the seekers' turns and to the hider's turns while hiding,
+change; it overlaps travel and waiting where you can get online, on a flight only with Wi-Fi). This applies to the seekers' turns and to the hider's turns while hiding,
 not to composing answers or photos, so research efficiently.
 Use real transport only, planned against published schedules (`tools/flights.py route|flight`, web timetables); the
 referee applies real delays.

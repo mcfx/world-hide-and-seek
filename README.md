@@ -158,11 +158,12 @@ From the post-game review (world_rules §3–§6):
 
 1. **Research takes game time**: an AI agent researches in seconds what takes a person hours, so each turn is
    charged max(2 min per tool call, 10 × its real duration), at least 3 min, before its next question or route
-   change (it overlaps travel and waiting). This covers the seekers and the hider's moves, not the hider's work on
+   change (it overlaps travel and waiting, but on a flight only if it has Wi-Fi). This covers the seekers and the hider's moves, not the hider's work on
    answers and photos. Teams may not start sub-agents.
 2. **The hiding period is played in turns**: the hider no longer writes a whole-day plan at the start, with free
    research, but decides its next moves turn by turn while its research clock runs; the referee rules each turn from
-   actual times and tells the hider of delays as they are announced. The hider's clock stays secret
+   actual times and tells the hider of delays as they are announced; one referee rules the whole hiding period, even
+   past the usual 400k-token rotation. The hider's clock stays secret
    (`tools/inbox.py release <hider> next`, `tools/check_format.py hider_turn`).
 3. **Photo descriptions are capped at 80 English words**, describing only what a person notices on a phone screen in a
    few seconds (objects and surfaces covering a noticeable part of the frame): an AI reads a photo like a top
