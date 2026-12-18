@@ -69,8 +69,11 @@ python tools/hider_deck.py 1 init
   agent for the whole round; record their ids in `run/game/state.md`. In a game with more than one round, start
   fresh team agents for each round and let them read their team's `notes.md` from the earlier round: one round can
   take a seeker past 700k tokens of context.
-- **Referee**: a fresh agent for every referee task, using `protocol/prompts/referee.md` plus the task. Its memory is
-  `run/referee/`. Give it everything it needs in the task text (quote the players' messages verbatim).
+- **Referee**: one agent using `protocol/prompts/referee.md` plus the first task; send it every later task, each with
+  the current real-world now, so the rules stay in its cached context. When the token count reported at the end of a
+  referee task passes about 400k, start a fresh referee with the same prompt: it continues from `run/referee/`, where
+  the referee writes its rulings and state after every task. Record the current referee's id in `run/game/state.md`.
+  Give it everything it needs in the task text (quote the players' messages verbatim).
 
 ## 4. Run the round
 
@@ -79,7 +82,7 @@ python tools/hider_deck.py 1 init
 2. Run `python tools/check_format.py hiding_plan run/teams/<hider>/hiding_plan.md`. It prints only whether the
    required fields are there; never print the file. Send the hider back to fix the format if needed.
 3. Ask a referee to validate the plan, including the service requirements (world_rules §2). If it fails, the referee
-   writes the reasons to the hider's inbox; wake the hider to replan.
+   queues the reasons for the hider (`tools/inbox.py`); wake the hider to replan.
 4. Meanwhile the seekers may prepare and give their first `SEEKER ACTIONS` for the moment seeking starts.
 
 **Seeking loop.** For each seekers' turn:
@@ -96,6 +99,9 @@ python tools/hider_deck.py 1 init
 **Standing orders.** Read `run/teams/<hider>/orders.md` and evaluate each public trigger against the referee's
 validated seeker timeline. Secret orders are evaluated by the referee. When one fires, wake the hider at that moment
 with the seekers' state; the hider confirms or declines.
+
+**Inbox.** Before every wake of a team, run `python tools/inbox.py release <team> <wake UTC>`: it moves the referee's
+queued messages that are readable by then into the team's `inbox.md` and prints only counts.
 
 **Clock and notices.** Never tell a team about a real-world delay or cancellation before the moment the referee says
 it would be announced. Keep `run/game/state.md` current (clock, outstanding question, active curses, pending events)
@@ -149,3 +155,20 @@ the time. Note the differences in the record; results stand.
 - Budget: game 1 (one round, five game days, about 3 h of real time) used about 5% of a Claude Ultra subscription's
   weekly usage limit on Claude Opus 5.5 at xhigh effort.
 - Players write optimistic walking times; the referee times walks on real mapped routes, with climbing.
+
+## 7. Lessons from game 2
+
+- Referees passed ~400k tokens after 4–8 seeking tasks (each photo check is heavy); game 2 used four. A fresh referee
+  reads the files in one task and continues; tell it the correct real-world now (check the `Date` header each time).
+- Tell the seekers only the hider's hand **count**, never the cards. Never print the deck log on screen: the hider's
+  `note` lines may hold position details.
+- Before sending a question, check `run/game/questions.md` for a repeat: a re-ask costs double. Tell the seekers and let
+  them confirm or replace it (a replaced draft does not count as asked).
+- Endgame status is secret from the GM too: ask the referee to keep it in its files, never in its reply.
+- Wake the hider only after `tools/inbox.py release`; a note read early (game 2, 07:39Z) told the hider the endgame had
+  begun 18 minutes before it did.
+- Curses that hinge on a person (Passenger Princess) or on choices made while walking (Impenetrable Fog) need a
+  concrete simulation rule for one-agent teams: see game 2's P2-PRINCESS (3 min of standing still or riding after each
+  new piece of information) and P2-FOG (the seekers roll their own directions with `tools/dice.py`).
+- Cheap photos from the hider's station (Q2–Q6) identified the city before the seekers left Singapore; the hider's
+  short, straight dead end was seen from its mouth. Hiders should prefer bending alleys and bland photo subjects.

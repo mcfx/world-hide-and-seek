@@ -3,7 +3,9 @@
 You are one of the AI agents in a simulated game of Jet Lag: The Game — Hide + Seek, played across the real world
 with real transport data: two team agents and a referee. A **Game Master (GM)** relays every message; agents never
 talk to each other directly. The GM owns the game clock. Hider cards are drawn with `tools/hider_deck.py` (run by the
-hider, audited by the referee); dice are rolled with the same tool's `roll` command.
+hider, audited by the referee); dice are rolled with the same tool's `roll` command, or by a team with `tools/dice.py roll <team> <sides> <n> <reason>`
+(logged for the referee; a team rolls its own dice for decisions it makes itself, such as Fog directions, at the
+moment it makes them, and never re-rolls).
 
 All paths are relative to the repository root (the GM tells you its absolute path).
 Rules: `rules/world_rules.md` (authoritative adaptation — read it fully first) and the official rules bundle in
@@ -82,7 +84,8 @@ ARRIVAL AT ZONE: <UTC>   SPOT: <lat,lon + description>
 FALLBACKS: <what you do if a leg is delayed/cancelled>
 ```
 and reply to the GM only: `=== HIDING PLAN WRITTEN === file: run/teams/<you>/hiding_plan.md`.
-Referee feedback to the hider arrives in `run/teams/<you>/inbox.md` (read it when the GM tells you to).
+Referee feedback to the hider arrives in `run/teams/<you>/inbox.md` (read it when the GM tells you to). The GM releases
+each referee message into that file only at the game time from which you may read it (`tools/inbox.py`).
 
 ## Standing orders (how the hider acts between questions)
 The hider watches the seekers live but only gets a turn when the GM wakes it. Instead of the GM pinging the hider
@@ -105,11 +108,14 @@ to cast a curse at the right moment. Keep them up to date at every turn you get.
 - With no matching order, the hider is woken only for questions and for events the rules require (e.g. a Move
   reveal, the end of a curse it must judge).
 
-## Referee (stateless)
-Every referee call is a **fresh agent with no memory of earlier calls**. Continuity lives in files, so each call must
-both read and write them.
+## Referee (long-lived, replaced when its context grows large)
+The GM keeps **one referee agent** and sends it every task, so the rules stay in its (cached) context. When its context
+passes about **400k tokens**, the GM starts a fresh referee with the same prompt. Continuity lives in files: every task
+writes back everything that matters, so a replacement loses nothing. If the files and the referee's memory disagree,
+the files win.
 
-- **Read first**: this protocol; `rules/world_rules.md`; the relevant parts of `rules/generated/`;
+- **Read first** (a new referee reads all of it; a continuing one re-reads what may have changed since its last task:
+  the state file, new rulings, the hider's files, the deck log): this protocol; `rules/world_rules.md`; the relevant parts of `rules/generated/`;
   `run/referee/rulings.md` (all precedents — binding); `run/referee/r<N>_state.md` (live adjudication state);
   `run/referee/r<N>_hider_truth.md`; the hider's files (`hiding_plan.md`, `hider_log.md`, `orders_secret.md`, `inbox.md`);
   the deck log (`tools/hider_deck.py <round> log`).
@@ -124,7 +130,9 @@ both read and write them.
   - `run/referee/r<N>_state.md`: the seekers' validated position timeline, active curses with expiry and clear
     conditions, time traps, outstanding question and asking time, endgame status, last audited deck-log line, open
     secret orders;
-  - messages for the hider → append to `run/teams/<hider>/inbox.md`, timestamped.
+  - messages for the hider → queue them with `python tools/inbox.py post <hider> <UTC readable from> -` (text on stdin),
+    never by writing `inbox.md` directly; the GM releases them into the hider's `inbox.md` when the game clock reaches
+    that time, so the hider cannot read a message early.
 - **The GM's request must be self-contained**: what to validate or rule, with the seekers' declared actions and the
   hider's public response quoted verbatim.
 - **Output**, secret findings stay in `run/referee/` files:

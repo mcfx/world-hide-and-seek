@@ -152,6 +152,17 @@ hotter = yes, colder = no. Weather: draw 2 keep 1. Photos: draw 1 keep 1. House 
     time. Not available during the endgame.
   - During the endgame, and for the Timelapse of the Sky at any time, the hider takes the photo when answering, from
     where it is; earlier photos do not count.
+  - **Photos taken in advance** (house rule since game 2): apart from those two cases, the hider may send a photo it
+    took earlier in the round (hiding period included), as players do in the show. The hider records privately when
+    and where it was taken (it must really have been there then); the description must match that moment (light,
+    weather, people), and the referee checks it against that moment.
+  - **Subject exists but cannot be photographed now** (house rule since game 2; the game runs round the clock, so a
+    station hall may be locked at night): if no photo meeting the framing can be taken from a publicly accessible
+    point (through glass doors counts) and the hider has no earlier photo of it, the answer is "I cannot answer the
+    question.", worded exactly as when the subject does not exist, after the official end-game rule for photos the
+    hider cannot take. The hider draws the normal photo reward. The seekers are not told which case applies, so that
+    the answer does not reveal local opening hours. After any "I cannot answer the question." (either case, questions
+    asked from game 2's Q4 on), the seekers may ask the same photo once more later at the normal cost (no doubling).
 - Every question may be asked once; asking again costs double/triple… (official base re-ask rule; a "no re-asking"
   rule reported for Expert Mode is unverified and not used). Only one question may
   be outstanding at a time.

@@ -90,7 +90,15 @@ def record(url, body, status=None, date_header=None, content_type=None, data=Non
 
 
 def _proxy():
-    return os.environ.get("JLSIM_PROXY")  # optional, e.g. http://user:pass@host:port
+    if os.environ.get("JLSIM_PROXY"):
+        return os.environ["JLSIM_PROXY"]
+    path = os.path.join(ROOT, "local.env")
+    if os.path.exists(path):
+        for line in open(path, encoding="utf-8"):
+            k, _, v = line.strip().partition("=")
+            if k == "JLSIM_PROXY" and v:
+                return v
+    return None
 
 
 SECRET_HEADERS = ("cookie", "authorization", "proxy-authorization")

@@ -53,9 +53,9 @@ now require an hourly service at the hiding station and a frequent last mile (se
 ```
 rules/world_rules.md        the global-game adaptation (our own text)
 rules/generated/            official rules bundle, built locally by tools/import_rules.py (git-ignored)
-protocol/protocol.md        message formats, secrecy rules, standing orders, stateless referee
+protocol/protocol.md        message formats, secrecy rules, standing orders, long-lived referee
 protocol/prompts/           role prompts for the team agents and the referee
-tools/                      flights.py, geo.py, weather_q.py, evidence.py, hider_deck.py, check_format.py, import_rules.py, fetch_data.py, new_game.py
+tools/                      flights.py, geo.py, weather_q.py, evidence.py, hider_deck.py, inbox.py, dice.py, check_format.py, import_rules.py, fetch_data.py, new_game.py
 games/2026-12-game1/        everything from game 1
 run/                        the working folders of the game in progress (git-ignored, created by tools/new_game.py)
 data/                       downloaded open datasets (git-ignored, filled by tools/fetch_data.py)
@@ -102,7 +102,9 @@ game 1's as follows:
 2. **Pixel-objective photos** (world_rules §6): RED's photo described the light as "midday", which a real photo
    would not say, and it gave away its longitude. Photo answers may now describe only what is visible in the frame.
 3. **Standing orders** replace the game master pinging the hider at every boarding and stop.
-4. **Stateless referee**: a fresh agent per task, with rulings and state kept in files.
+4. **Referee memory in files**: rulings and state are kept in files after every task. Since game 2 one long-lived
+   referee takes every task (the rules stay in its cached context) and is replaced by a fresh one when its context
+   passes about 400k tokens; game 1's post-game plan of a fresh agent per task was dropped.
 5. **Raw evidence and the start date** (from the post-game reality check): free data histories are short (flight
    pages about a week, AIS port calls about 5 days). A game now starts about 4–5 days before real-world now,
    `tools/evidence.py` keeps raw copies of everything the tools fetch (kept locally, never published), and events
@@ -114,6 +116,20 @@ game 1's as follows:
 7. **Weather readings with a random error** (world_rules §5): each side reads a "phone app" value, interpolated to the
    minute with its own normally distributed error, so close comparisons give only rough information
    (`tools/weather_q.py`).
+
+## Changes during game 2
+
+Made at the owner's request while game 2 was running, and kept:
+
+1. **Photos taken in advance, and subjects that are locked** (world_rules §5): apart from the Timelapse of the Sky and
+   endgame photos, a photo may have been taken earlier in the round. If the subject exists but cannot be photographed
+   now (a station hall locked at night) and there is no earlier photo, the answer is "I cannot answer the question.",
+   worded exactly as for a subject that does not exist, and the seekers may re-ask that photo once at the normal cost.
+   Waiting for opening time would have told the seekers the local time, which is far too much information.
+2. **Time-gated inbox** (`tools/inbox.py`): the referee queues each message for a team with the game time from which
+   it may be read, and the game master releases it at that time. A team cannot read a note "from the future".
+3. **Seekers roll their own dice** (`tools/dice.py`): decisions made under a curse while walking (Impenetrable Fog
+   directions) are the seekers' own; every roll is logged with its real time for the referee to audit.
 
 ## Data sources and licences
 

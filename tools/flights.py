@@ -21,7 +21,20 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, "data", "cache")
 UA = "Mozilla/5.0 (X11; Linux aarch64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 os.makedirs(CACHE, exist_ok=True)
-PROXY = os.environ.get("JLSIM_PROXY")  # optional, e.g. http://user:pass@host:port
+def _setting(key):
+    """Environment variable first, then the private local.env file in the project root."""
+    if os.environ.get(key):
+        return os.environ[key]
+    path = os.path.join(ROOT, "local.env")
+    if os.path.exists(path):
+        for line in open(path, encoding="utf-8"):
+            k, _, v = line.strip().partition("=")
+            if k == key and v:
+                return v
+    return None
+
+
+PROXY = _setting("JLSIM_PROXY")  # optional, e.g. http://user:pass@host:port (env var or local.env)
 
 
 def fetch(url, ttl=1200):

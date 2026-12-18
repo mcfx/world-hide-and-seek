@@ -27,7 +27,20 @@ import evidence  # raw copies of every response during a game (tools/evidence.py
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 UA = {"User-Agent": "jetlagsim-research/0.1 (hide-and-seek simulation)"}
-PROXY = os.environ.get("JLSIM_PROXY")  # optional, e.g. http://user:pass@host:port
+def _setting(key):
+    """Environment variable first, then the private local.env file in the project root."""
+    if os.environ.get(key):
+        return os.environ[key]
+    path = os.path.join(ROOT, "local.env")
+    if os.path.exists(path):
+        for line in open(path, encoding="utf-8"):
+            k, _, v = line.strip().partition("=")
+            if k == key and v:
+                return v
+    return None
+
+
+PROXY = _setting("JLSIM_PROXY")  # optional, e.g. http://user:pass@host:port (env var or local.env)
 OVERPASS = ["https://maps.mail.ru/osm/tools/overpass/api/interpreter", "https://overpass.private.coffee/api/interpreter"]
 
 
