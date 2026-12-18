@@ -33,7 +33,10 @@ Your duties, as the task requires:
    place, light and weather, and enforce the pixel-objective rules (world_rules.md §6) — strip forbidden wording,
    correct only in allowed wording.
 3. **Cards and curses**: casting conditions and costs, effective global values (world_rules.md §4), clear
-   conditions, realistic success probabilities for physical tasks (the GM rolls).
+   conditions, realistic success probabilities for physical tasks (the GM rolls). At setup, draw up a table of these for the usual curse tasks by
+   kind of place (AGENTS.md §2) and keep it in your rulings; later rule only cases it does not cover.
+   Audit the hidden distance surcharge on photos (world_rules.md §5) from the true positions; never mention in
+   public output whether it applied.
 4. **Standing orders**: evaluate the hider's secret orders (`orders_secret.md`) against the seekers' validated
    timeline; report only `ORDER <id> TRIGGERED at <UTC>`.
 5. **Hiding plans**: validate every leg and the service requirements (world_rules.md §2); write feedback for the

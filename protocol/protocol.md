@@ -48,7 +48,8 @@ curses, cards, the seekers' travel — but **NOT the hider's location**. Therefo
   train numbers, local time/time zone, weather, language, current spot, plans. These go ONLY into files in
   `run/teams/<hider>/` (the referee reads them there). Never put them in a final message.
 - The hider's final message contains only what the seekers would legitimately receive (answer text, announced
-  curses/time traps/Move reveals) plus card bookkeeping (cards drawn/kept/held — this is fine to show).
+  curses/time traps/Move reveals) plus card bookkeeping (cards drawn/kept/held — fine for the audience to see, but the GM never passes it to the
+  seekers: they learn nothing about the hider's hand, world_rules §5).
 - Photo answers ARE sent to the seekers, so they appear in the final message (that is legitimate). They must follow
   the pixel-objective photo rules in world_rules.md §6 — no time-of-day words, no sun position unless the sun is in
   frame, no regional labels.

@@ -50,7 +50,11 @@ Ask, and note the answers in `run/game/state.md`:
   (see §6), and the referee must still find the actual times of the earliest legs. Have the referee validate the
   hiding period first, while its data is still online;
 - the players' passports (this sets the map; game 1: Singapore). Then have the referee draw up the excluded countries
-  and entry conditions for that passport from the advisories in force (world_rules §2; §7.1–7.2 are game 1's);
+  and entry conditions for that passport from the advisories in force (world_rules §2; §7.1–7.2 are game 1's). In the
+  same setup task, have it draw up a **table for the physical curse tasks** (Endless Tumble, Seabird, Strongman pace,
+  Cairn, Bird Guide, Pong Champion…: success chance and time per attempt by kind of place, and the walking models for
+  Gambler's Feet and Impenetrable Fog), so you can roll most attempts without a referee call; the referee rules only
+  places the table does not cover;
 - the spoiler policy (default: TV-viewer view as above) and the language for your updates;
 - whether events after the real-world present are allowed (game 1: yes, ruled from timetables and forecasts).
 
@@ -86,19 +90,24 @@ python tools/hider_deck.py 1 init
 4. Meanwhile the seekers may prepare and give their first `SEEKER ACTIONS` for the moment seeking starts.
 
 **Seeking loop.** For each seekers' turn:
-1. Read their `SEEKER ACTIONS`. If they travel, ask a referee to validate the legs (actual times, notices).
+1. Read their `SEEKER ACTIONS`. Charge their research time (world_rules §6): from the finished turn's tool-call count
+   and real duration, research = max(2 min × calls, 5 × duration), at least 3 min; move any question or new or changed
+   route earlier than (moment they received the information + research) to that moment, and tell them. If they
+   travel, ask a referee to validate the legs (actual times, notices).
 2. When a question is asked, send it to the hider with the seekers' live position at the asking moment and the
-   answer deadline. For a weather question, first run `python tools/weather_q.py seekers <k> <var> <lat> <lon> <UTC>`
+   answer deadline. Tell the hider only what a live tracker shows (where the seekers are, what they are riding, where
+   they have been), never the seekers' declared plans, next legs or intended destinations. For a weather question, first run `python tools/weather_q.py seekers <k> <var> <lat> <lon> <UTC>`
    with the seekers' position and asking moment, and give the printed reading to both teams. The hider answers,
    draws its reward with the deck tool and may play cards.
-3. Ask a referee to verify the answer (and any curse) and audit the deck log. Send the seekers the verified answer,
-   any announced curse, and travel updates.
+3. Ask a referee to verify the answer (and any curse) and audit the deck log, including the hidden distance surcharge
+   on photos. Send the seekers the verified answer, any announced curse, and travel updates, but nothing about the
+   hider's cards or hand size.
 4. Advance the clock to the seekers' next `WAKE` moment, an answer, a delay notice the referee scheduled, or a
    standing order trigger, whichever comes first.
 
 **Standing orders.** Read `run/teams/<hider>/orders.md` and evaluate each public trigger against the referee's
 validated seeker timeline. Secret orders are evaluated by the referee. When one fires, wake the hider at that moment
-with the seekers' state; the hider confirms or declines.
+with the seekers' observable state (as above, no declared plans); the hider confirms or declines.
 
 **Inbox.** Before every wake of a team, run `python tools/inbox.py release <team> <wake UTC>`: it moves the referee's
 queued messages that are readable by then into the team's `inbox.md` and prints only counts.
@@ -160,8 +169,8 @@ the time. Note the differences in the record; results stand.
 
 - Referees passed ~400k tokens after 4–8 seeking tasks (each photo check is heavy); game 2 used four. A fresh referee
   reads the files in one task and continues; tell it the correct real-world now (check the `Date` header each time).
-- Tell the seekers only the hider's hand **count**, never the cards. Never print the deck log on screen: the hider's
-  `note` lines may hold position details.
+- Tell the seekers nothing about the hider's hand, not even the count (world_rules §5: the hidden photo surcharge
+  would show in it). Never print the deck log on screen: the hider's `note` lines may hold position details.
 - Before sending a question, check `run/game/questions.md` for a repeat: a re-ask costs double. Tell the seekers and let
   them confirm or replace it (a replaced draft does not count as asked).
 - Endgame status is secret from the GM too: ask the referee to keep it in its files, never in its reply.

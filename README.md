@@ -152,6 +152,25 @@ Made at the owner's request while game 2 was running, and kept:
 3. **Seekers roll their own dice** (`tools/dice.py`): decisions made under a curse while walking (Impenetrable Fog
    directions) are the seekers' own; every roll is logged with its real time for the referee to audit.
 
+## Changes after game 2
+
+From the post-game review (world_rules §3–§6):
+
+1. **Research takes game time**: an AI agent researches in seconds what takes a person hours, so each seekers' turn
+   is charged max(2 min per tool call, 5 × its real duration), at least 3 min, before its next question or route
+   change (it overlaps travel and waiting). Teams may not start sub-agents.
+2. **Street-level imagery** of every kind (Mapillary, KartaView, Look Around…) is banned for the seekers like Google
+   Street View; ordinary photo archives stay allowed, as the official rules allow everything but Street View.
+3. **Hidden distance surcharge on photos**: a photo asked from more than 1,000 mi away costs double, and the seekers
+   are not told whether it applied; so that the cost does not leak the distance, the seekers learn nothing about the
+   hider's hand during the round.
+4. **On-foot curses keep their printed duration** (Gambler's Feet, Right Turn, Runner, Shark, Passenger Princess…):
+   ×5 made them last a whole endgame. The rule depends on the card only, never on the secret endgame status.
+5. **Spotting**: the hider records its posture and concealment when the endgame begins, the seekers declare how they
+   search, and the referee sets a chance of noticing the hider for each sighting, which the game master rolls.
+6. **Process**: a table of odds for physical curse tasks is drawn up at setup, and the hider is told only what a
+   live tracker shows, never the seekers' declared plans.
+
 ## Data sources and licences
 
 OpenStreetMap data (ODbL, © OpenStreetMap contributors), Natural Earth and OurAirports (public domain), Open-Meteo

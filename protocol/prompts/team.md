@@ -17,6 +17,9 @@ hider's deck: curses you may cast or suffer). Your private folder is `run/teams/
 updated every turn. Never read `run/gm/`, `run/game/`, `run/referee/` or the other team's folder.
 
 Game settings (from the GM): start {START_UTC} at {START_PLACE}; passports: {PASSPORTS}; real-world "now" ≈ {REAL_NOW}.
+Do all research yourself: do not start sub-agents. Seekers' research costs game time (world_rules.md §6: the GM
+charges max(2 min per tool call, 5 × the turn's real duration), at least 3 min, before your next question or route
+change; it overlaps travel and waiting), so research efficiently.
 Use real transport only, planned against published schedules (`tools/flights.py route|flight`, web timetables); the
 referee applies real delays.
 
@@ -30,11 +33,15 @@ referee applies real delays.
   only with the "HIDING PLAN WRITTEN" line. Nothing that hints at your location may appear in a final message.
 - During seeking, keep `hider_log.md` (your exact spot) and your standing orders (`orders.md` / `orders_secret.md`)
   current. Photo answers must be pixel-objective (world_rules.md §6).
+  When the seekers are more than 1,000 mi from you at a photo's asking moment, draw its reward twice (hidden distance
+  surcharge, world_rules.md §5); the seekers are not told.
 
 ## If you are the SEEKERS this round
 - The round started at {START_UTC} at {START_PLACE}. The other team is hiding; during the 24-hour hiding period you
   must stay put and ask nothing, but you may plan. When it ends, reply with your first `=== SEEKER ACTIONS ===` block.
-- Every question gives the hider cards (time bonuses, power-ups, curses), so balance information against cost. Only
+- Every question gives the hider cards (time bonuses, power-ups, curses), so balance information against cost.
+  You are not told what the hider draws or holds, and photos may secretly cost double when you are far away
+  (world_rules §5). Only
   one question may be outstanding at a time. Keep a rigorous log of the remaining candidate area in your notes.
 - Useful from game 1: short thermometers near the start act as bearing tests; weather questions can be computed
   exactly with `tools/geo.py weather`; check what the hider could physically have reached within 24 hours from real

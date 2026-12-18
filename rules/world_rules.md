@@ -82,6 +82,14 @@ anew for each game and announces them at the start.
      horizontally and vertically; reachable without leaving the zone (other public transit inside the zone, such as a
      ferry, only if it runs at least hourly); nowhere that would put the seekers at risk of harm, legal trouble or
      real social discomfort to reach.
+   - **Spotting** (simulation, since game 2): when the endgame begins, the hider records in `hider_log.md` exactly how
+     it is placed: where it stands or sits, its posture, and anything that partly hides it (a doorway recess, a parked
+     vehicle, a stall, other people), within the hiding-spot rules above; it may not change this afterwards. The seekers
+     declare not only their route but how they search each place (look from the end of a street, walk an alley to its
+     end, check doorways, look up at terraces). For each moment the hider is in the seekers' line of sight, the referee
+     sets the chance that the seekers notice it, from distance, light, crowds, the concealment and the declared method,
+     and the GM rolls it with `tools/dice.py roll gm 100 1 <reason>`. A hider in clear, uncrowded sight within 30 m is
+     spotted for certain (game-2 precedent). After spotting, the seekers must still get within 3 m.
 5. **Score** = hiding time + time bonuses in hand at the end (Duplicate may copy one) + percentage bonuses (on raw
    hiding time) + bonuses awarded during play (curse penalties, time traps, etc.).
 
@@ -89,14 +97,18 @@ anew for each game and announces them at the start.
 
 Cards print values as `[S x, M y, L z]`. In this game:
 - **Times scale ×5 from the L value**: time bonuses, minutes-based awards to the hider (Water Weight, Egg Partner,
-  Lemon Phylactery, Travel Agent souvenir, Endless Tumble…), curse **durations** (Jammed Door, Gambler's Feet,
-  Right Turn, Shark, Runner, Passenger Princess, Zipped Lip, Express Route, Long Shot freeze, Seabird auto-clear,
-  Plagued World duration…), minutes-of-time-bonus casting costs (Data Leak, Runner, Prosperous Home, Express Route),
+  Lemon Phylactery, Travel Agent souvenir, Endless Tumble…), curse **durations** (Jammed Door, Express Route, Long Shot
+  freeze, Seabird auto-clear, Plagued World duration…), except the on-foot curses below, minutes-of-time-bonus casting costs (Data Leak, Runner, Prosperous Home, Express Route),
   the Move window (300 min), Time Trap (every 300 min, +50 min).
 - **Stay at the L value (not scaled)**: all **distances**; answer windows (5 min; photos 20 min); short
   re-attempt/wait/performance timers (Jammed Door doorway cooldown 15 min, Pong Champion wait between attempts,
   Bird Guide max filming 15 min, Labyrinth drawing time 30 min, Travel Agent dwell 10 min, Hangman timers, U-Turn
   service window 1 h, Hide-and-Seek-Ception and similar task timers).
+- **On-foot and behaviour curses keep the printed L duration** (house rule since game 2): Gambler's Feet, Right Turn,
+  Runner, Shark, Passenger Princess, Zipped Lip and Non-Dominant Hand last 60 min (Zipped Lip 30 min), like the fixed
+  hour of Impenetrable Fog. They only bite while the seekers walk a street search at city scale, where ×5 made them
+  last a whole endgame. The rule depends only on the card, never on whether the endgame has begun, which the seekers
+  are not told. Time bonuses, minutes-based awards and minutes-of-time-bonus costs stay ×5.
 - `rules/generated/cards.json` gives every time bonus its global value (`minutes_global`). Everything else (Move,
   Time Trap, curses) carries the printed [S/M/L] values: convert
   with the rule above; the referee's ruling (logged in the referee's rulings file) is final.
@@ -116,6 +128,15 @@ repository. Answer time 5 min; photos 20 min.
 
 **Rewards** (Expert): Matching, Radar and Thermometer: **yes → draw 2 keep 1, no → draw 4 keep 2**. For a thermometer,
 hotter = yes, colder = no. Weather: draw 2 keep 1. Photos: draw 1 keep 1. House questions follow their category.
+
+**Hidden distance surcharge on photos** (house rule since game 2): photos are the seekers' strongest tool from far
+away, since one street scene can show the country or even the city. If, at the asking moment, the seekers are more
+than **1,000 mi (1,609 km)** from the hider's true position (great-circle distance), a photo question (any photo,
+the Timelapse of the Sky included) costs double: the hider draws and keeps twice, separately, as for a re-ask. It
+multiplies with the re-ask cost. The hider applies it, the referee audits it, and the seekers are not told whether it
+applied. So that the cost does not give the distance away, **the seekers learn nothing about the hider's hand during
+the round**: not the cards drawn, kept or held, and not their number. They are told only what the hider announces
+(curses cast, time traps, Move). Everything is revealed after the round.
 
 - **Matching** ("Is your nearest ___ the same as mine?"; 21 Expert questions plus one house question):
   1st, 2nd, 3rd and 4th admin division; Foreign Country (nearest country other than the one each player is in,
@@ -184,7 +205,9 @@ as the official book defines; see P-ADM-GR in game 1's rulings for an example).
 - **Photos** cannot really be taken: the hider sends a **"photo" = a precise, honest description** of exactly what
   a real photo meeting the framing rules would show at their real location. It must be grounded in real-world sources
   about that exact place (OSM, Wikipedia/Commons descriptions, websites). Seekers may research freely but **not with
-  Google Street View**. The description is **pixel-objective**: it may contain only what a viewer could see in the
+  Google Street View or any other street-level imagery service** (Mapillary, KartaView, Apple Look Around, Bing
+  Streetside, Yandex or Baidu panoramas), which let one walk a street virtually just like Street View; ordinary photo
+  archives and image search remain allowed, as the official rules allow everything but Street View. The description is **pixel-objective**: it may contain only what a viewer could see in the
   image itself.
   - **Allowed**: objects, materials, colours, layout and position in the frame; sizes as a viewer would estimate them
     by eye; readable text (which may be censored, as in the real game); sky state (clear, haze, cloud cover); light
@@ -201,6 +224,15 @@ as the official book defines; see P-ADM-GR in game 1's rulings for an example).
     Open-Meteo's satellite API for sun and haze, nearby METARs for cloud; forecasts only for future moments), strips anything forbidden, and corrects errors **using only allowed wording**
     (e.g. "shadows fall towards the lower left and are about twice as long as the posts", never "low sun from the
     right"). A description that cannot be fixed this way is sent back to the hider within the answer window.
+- **Research takes game time (seekers)** (house rule since game 2): an AI agent can do in one turn what would take
+  a person hours, so the seekers' research is charged in game time. For each seekers' turn the GM takes the tool-call
+  count and the real duration the agent harness reports and sets **research time = max(2 min × tool calls,
+  5 × real duration), at least 3 min**. A question asked, or a route started or changed, in that turn can happen no
+  earlier than the moment the seekers received the information that started the turn plus the research time; the GM
+  moves earlier timestamps later. Research runs in parallel with travel and waiting (people research on planes), so it
+  costs nothing when the seekers would be sitting still anyway. Teams may not start sub-agents (all research is done
+  by the team agent itself). The hider's work to compose an answer or a photo is part of answering, not research, and
+  is not charged; its decisions are bound only by the answer windows.
 - **Physical tasks** (curses like Pong Champion, Cairn, Bird Guide, Featherless Flight…) are resolved by the referee
   setting realistic success probabilities/time costs; the GM rolls the dice. Players state their approach.
 - **Answers must be truthful** (except Curse of the Trickster). The referee verifies every answer against real data;
