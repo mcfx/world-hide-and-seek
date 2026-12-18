@@ -82,16 +82,24 @@ python tools/hider_deck.py 1 init
 ## 4. Run the round
 
 **Hiding period (24 h of game time).**
-1. Ask the hider for its plan. It writes `run/teams/<hider>/hiding_plan.md` and replies only "HIDING PLAN WRITTEN".
-2. Run `python tools/check_format.py hiding_plan run/teams/<hider>/hiding_plan.md`. It prints only whether the
-   required fields are there; never print the file. Send the hider back to fix the format if needed.
-3. Ask a referee to validate the plan, including the service requirements (world_rules §2). If it fails, the referee
-   queues the reasons for the hider (`tools/inbox.py`); wake the hider to replan.
-4. Meanwhile the seekers may prepare and give their first `SEEKER ACTIONS` for the moment seeking starts.
+It is played in hider turns (world_rules §3.1); the hider's clock stays secret, so you never see or print its times.
+1. Have the referee queue the first note (start time and place), release it with `python tools/inbox.py release
+   <hider> next`, and wake the hider. It appends a turn to `run/teams/<hider>/hiding_moves.md` and replies only
+   "HIDER TURN WRITTEN".
+2. Run `python tools/check_format.py hider_turn run/teams/<hider>/hiding_moves.md` (prints only whether the last turn
+   has ACTIONS and WAKE). Compute the turn's research time from its tool-call count and real duration
+   (world_rules §6: max(2 min × calls, 10 × duration), at least 3 min) and send it to the referee with "validate hider
+   turn k".
+3. The referee validates the moves from actual times, decides the next wake and queues the note for it. It replies
+   only "wake the hider" or "hiding period over". Release with `inbox.py release <hider> next` (prints only a count)
+   and wake the hider for its next turn. Repeat.
+4. When the hiding period is over, run `check_format.py hiding_plan` on `hiding_plan.md` and have the referee confirm
+   the zone station and service requirements.
+5. Meanwhile the seekers may prepare and give their first `SEEKER ACTIONS` for the moment seeking starts.
 
 **Seeking loop.** For each seekers' turn:
 1. Read their `SEEKER ACTIONS`. Charge their research time (world_rules §6): from the finished turn's tool-call count
-   and real duration, research = max(2 min × calls, 5 × duration), at least 3 min; move any question or new or changed
+   and real duration, research = max(2 min × calls, 10 × duration), at least 3 min; move any question or new or changed
    route earlier than (moment they received the information + research) to that moment, and tell them. If they
    travel, ask a referee to validate the legs (actual times, notices).
 2. When a question is asked, send it to the hider with the seekers' live position at the asking moment and the

@@ -156,19 +156,27 @@ Made at the owner's request while game 2 was running, and kept:
 
 From the post-game review (world_rules §3–§6):
 
-1. **Research takes game time**: an AI agent researches in seconds what takes a person hours, so each seekers' turn
-   is charged max(2 min per tool call, 5 × its real duration), at least 3 min, before its next question or route
-   change (it overlaps travel and waiting). Teams may not start sub-agents.
-2. **Street-level imagery** of every kind (Mapillary, KartaView, Look Around…) is banned for the seekers like Google
+1. **Research takes game time**: an AI agent researches in seconds what takes a person hours, so each turn is
+   charged max(2 min per tool call, 10 × its real duration), at least 3 min, before its next question or route
+   change (it overlaps travel and waiting). This covers the seekers and the hider's moves, not the hider's work on
+   answers and photos. Teams may not start sub-agents.
+2. **The hiding period is played in turns**: the hider no longer writes a whole-day plan at the start, with free
+   research, but decides its next moves turn by turn while its research clock runs; the referee rules each turn from
+   actual times and tells the hider of delays as they are announced. The hider's clock stays secret
+   (`tools/inbox.py release <hider> next`, `tools/check_format.py hider_turn`).
+3. **Photo descriptions are capped at 80 English words**, describing only what a person notices on a phone screen in a
+   few seconds (objects and surfaces covering a noticeable part of the frame): an AI reads a photo like a top
+   GeoGuessr player.
+4. **Street-level imagery** of every kind (Mapillary, KartaView, Apple Look Around, Bing Streetside, Yandex and Baidu panoramas) is banned for the seekers like Google
    Street View; ordinary photo archives stay allowed, as the official rules allow everything but Street View.
-3. **Hidden distance surcharge on photos**: a photo asked from more than 1,000 mi away costs double, and the seekers
+5. **Hidden distance surcharge on photos**: a photo asked from more than 1,000 mi away costs double, and the seekers
    are not told whether it applied; so that the cost does not leak the distance, the seekers learn nothing about the
    hider's hand during the round.
-4. **On-foot curses keep their printed duration** (Gambler's Feet, Right Turn, Runner, Shark, Passenger Princess…):
+6. **On-foot curses keep their printed duration** (Gambler's Feet, Right Turn, Runner, Shark, Passenger Princess…):
    ×5 made them last a whole endgame. The rule depends on the card only, never on the secret endgame status.
-5. **Spotting**: the hider records its posture and concealment when the endgame begins, the seekers declare how they
+7. **Spotting**: the hider records its posture and concealment when the endgame begins, the seekers declare how they
    search, and the referee sets a chance of noticing the hider for each sighting, which the game master rolls.
-6. **Process**: a table of odds for physical curse tasks is drawn up at setup, and the hider is told only what a
+8. **Process**: a table of odds for physical curse tasks is drawn up at setup, and the hider is told only what a
    live tracker shows, never the seekers' declared plans.
 
 ## Data sources and licences

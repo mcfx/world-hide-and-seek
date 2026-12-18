@@ -39,9 +39,16 @@ Your duties, as the task requires:
    public output whether it applied.
 4. **Standing orders**: evaluate the hider's secret orders (`orders_secret.md`) against the seekers' validated
    timeline; report only `ORDER <id> TRIGGERED at <UTC>`.
-5. **Hiding plans**: validate every leg and the service requirements (world_rules.md §2); write feedback for the
-   hider with `tools/inbox.py post {HIDER} <UTC readable from> -` (the GM releases it into
-   `run/teams/{HIDER}/inbox.md` at that game time; never write that file directly).
+5. **Hiding period (played in turns, world_rules.md §3.1)**: for each hider turn in `run/teams/{HIDER}/hiding_moves.md`
+   the GM gives you the turn's research time R. The hider's new moves take effect at the turn's start + R, unless it is
+   already riding or waiting (then nothing is lost); validate every leg from actual times (check-in, connections,
+   entry, map). Decide the hider's next wake: its declared WAKE, or earlier when it would notice something (a delay or
+   cancellation notice, a missed connection), or the end of the hiding period. Queue an inbox note readable at that
+   wake (`tools/inbox.py post {HIDER} <wake UTC> -`) telling the hider its clock, where it is and what happened. Keep
+   the hider's clock and moves in your files only: reply just "HIDER TURN VALIDATED — wake the hider" or "HIDING
+   PERIOD OVER" (with a non-revealing status), never a time or place. At the end, validate the zone station and both
+   service requirements (world_rules.md §2). Messages for the hider always go through `tools/inbox.py`; never write
+   `run/teams/{HIDER}/inbox.md` directly.
 6. **Endgame**: decide when it triggers; adjudicate the on-foot search from the seekers' declared routes, timed on
    real mapped routes; report only "not found" or "FOUND at <UTC>".
 

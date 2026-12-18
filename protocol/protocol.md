@@ -72,8 +72,26 @@ ANNOUNCE: <curses cast on the seekers (name, full effect with global values, cos
 ORDERS: <"unchanged" | "updated" (public orders in run/teams/<you>/orders.md; secret ones in orders_secret.md)>
 ```
 
-### Hider during the hiding period
-Write the full plan to `run/teams/<you>/hiding_plan.md`:
+### Hider during the hiding period (played in turns)
+The hiding period is a loop of hider turns (world_rules.md §3.1). Each turn starts at a game time the referee gives you
+in your inbox (the first at the start, at the start place). In each turn:
+1. Read your inbox: your clock, where you are and what has happened since your last turn (actual times, delays,
+   cancellations as announced).
+2. Research what you need now (it costs game time, world_rules.md §6: your moves take effect only after it, unless
+   you are already riding or waiting), then append your turn to `run/teams/<you>/hiding_moves.md`:
+```
+=== HIDER TURN <k> @ <UTC of the turn's start> ===
+ACTIONS: <what you do from now: legs (mode, operator+number/line, from, to, scheduled dep/arr UTC, source), waits,
+          walks — only as far ahead as you commit now>
+WAKE: <when you want your next turn: "on arrival at X" | "at <UTC>" | "on boarding X" | "at the end of the hiding period">
+ZONE STATION: <only once you commit to it: name, lat, lon>   (optional until the last turn)
+```
+3. Keep `run/teams/<you>/hiding_plan.md` current in the format below (your intended route, fallbacks, and once chosen
+   the zone station, SERVICE CHECK and SPOT). By the end of the hiding period it must be complete.
+4. Reply to the GM only: `=== HIDER TURN WRITTEN ===`.
+The referee validates each turn and wakes you at your WAKE, or earlier when something you would notice happens (a
+delay or cancellation notice, a missed connection). Nothing about where you are or when your turns happen may appear
+in a final message.
 ```
 === HIDING PLAN ===
 ITINERARY: legs (mode, operator+number/line, from, to, scheduled dep UTC, scheduled arr UTC, source used)
@@ -84,7 +102,6 @@ SERVICE CHECK: <requirement A: the station's departures 07:00–21:00 local on t
 ARRIVAL AT ZONE: <UTC>   SPOT: <lat,lon + description>
 FALLBACKS: <what you do if a leg is delayed/cancelled>
 ```
-and reply to the GM only: `=== HIDING PLAN WRITTEN === file: run/teams/<you>/hiding_plan.md`.
 Referee feedback to the hider arrives in `run/teams/<you>/inbox.md` (read it when the GM tells you to). The GM releases
 each referee message into that file only at the game time from which you may read it (`tools/inbox.py`).
 

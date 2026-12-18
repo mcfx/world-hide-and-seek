@@ -10,6 +10,9 @@ Usage:
                                    (e.g. 2026-12-16T08:00Z). TEXT from the argument, or from stdin if omitted or "-".
   inbox.py release TEAM UNTIL      GM: append every queued message with AT <= UNTIL to run/teams/TEAM/inbox.md, oldest
                                    first. Prints only how many were released and how many stay queued (no content).
+  inbox.py release TEAM next       GM, when the team's clock is secret (the hider's turns in the hiding period):
+                                   release the earliest queued batch (all messages with the earliest AT). Prints only
+                                   counts, never the time.
   inbox.py pending TEAM            GM: how many messages are queued for TEAM and their AT times (no content).
 
 The queue lives in run/referee/inbox_queue.json, which only the referee reads (it may hold hider secrets).
@@ -52,8 +55,15 @@ def main():
     if len(sys.argv) < 4:
         sys.exit(__doc__)
     t = sys.argv[3]
-    check(team, t)
     q = load()
+    hide_time = False
+    if cmd == "release" and t == "next":
+        ats = sorted(m["at"] for m in q if m["team"] == team)
+        if not ats:
+            print(f"released 0 message(s) to {team}; 0 still queued")
+            return
+        t, hide_time = ats[0], True
+    check(team, t)
     if cmd == "post":
         text = sys.argv[4] if len(sys.argv) > 4 and sys.argv[4] != "-" else sys.stdin.read()
         if not text.strip():
@@ -72,7 +82,7 @@ def main():
                 f.write(f"\n## Referee, readable from {m['at']}\n{m['text']}\n")
     save(keep)
     left = sum(1 for m in keep if m["team"] == team)
-    print(f"released {len(out)} message(s) to {team} up to {t}; {left} still queued")
+    print(f"released {len(out)} message(s) to {team}" + ("" if hide_time else f" up to {t}") + f"; {left} still queued")
 
 
 if __name__ == "__main__":

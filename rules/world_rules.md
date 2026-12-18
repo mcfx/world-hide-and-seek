@@ -70,6 +70,12 @@ anew for each game and announces them at the start.
 1. **Hiding period: 24 hours.** The hider travels (public transport) to any valid station. Seekers stay at the
    starting location, ask no questions and do nothing game-related. At the end of the hiding period the hider must be
    at a valid station; it becomes the centre of the hiding zone (the hider names "their" station).
+   **The hiding period is played in turns** (since game 2): the hider decides only its next moves at each turn, then
+   the clock runs. Its research takes game time (§6), so it cannot plan the whole day before leaving: what it decides
+   takes effect only when its research is done, and research done while riding or waiting costs nothing extra. The
+   referee rules each turn from actual times, tells the hider (through its inbox) what happened up to its next wake,
+   including delays and cancellations as they are announced, and keeps the hider's clock secret from the audience. Before
+   the hiding period ends, its zone station must be declared, with the service check (§2).
 2. **Seeking**: the hider must stay inside the zone. Inside it they may move freely until the endgame. The hider's
    **score clock runs from the end of the hiding period** until they are found (paused during Move, and paused while
    an answer is overdue).
@@ -207,7 +213,16 @@ as the official book defines; see P-ADM-GR in game 1's rulings for an example).
   about that exact place (OSM, Wikipedia/Commons descriptions, websites). Seekers may research freely but **not with
   Google Street View or any other street-level imagery service** (Mapillary, KartaView, Apple Look Around, Bing
   Streetside, Yandex or Baidu panoramas), which let one walk a street virtually just like Street View; ordinary photo
-  archives and image search remain allowed, as the official rules allow everything but Street View. The description is **pixel-objective**: it may contain only what a viewer could see in the
+  archives and image search remain allowed, as the official rules allow everything but Street View.
+  The description is **at most 80 English words** (house rule since game 2), written as a person would describe
+  the photo after looking at it on a phone for a few seconds: only objects and surfaces that take up a noticeable part
+  of the frame (roughly 2 % or more) or text large enough to read at that size, each by colour, material and rough
+  shape; no small items (bollards, poles, small signs, house numbers), no counts of small things, no fine textures or
+  patterns unless they cover a large part of the frame. A short framing line (lens, orientation, where it was taken
+  from as the question requires) does not count towards the 80 words. An AI reads a photo like a top GeoGuessr player;
+  the cap keeps a photo's information close to what the show's players get from one. The referee enforces it in both
+  directions: large objects may not be left out, sub-threshold details may not be put in, and its own corrections
+  keep within the cap. The description is **pixel-objective**: it may contain only what a viewer could see in the
   image itself.
   - **Allowed**: objects, materials, colours, layout and position in the frame; sizes as a viewer would estimate them
     by eye; readable text (which may be censored, as in the real game); sky state (clear, haze, cloud cover); light
@@ -224,15 +239,16 @@ as the official book defines; see P-ADM-GR in game 1's rulings for an example).
     Open-Meteo's satellite API for sun and haze, nearby METARs for cloud; forecasts only for future moments), strips anything forbidden, and corrects errors **using only allowed wording**
     (e.g. "shadows fall towards the lower left and are about twice as long as the posts", never "low sun from the
     right"). A description that cannot be fixed this way is sent back to the hider within the answer window.
-- **Research takes game time (seekers)** (house rule since game 2): an AI agent can do in one turn what would take
-  a person hours, so the seekers' research is charged in game time. For each seekers' turn the GM takes the tool-call
-  count and the real duration the agent harness reports and sets **research time = max(2 min × tool calls,
-  5 × real duration), at least 3 min**. A question asked, or a route started or changed, in that turn can happen no
-  earlier than the moment the seekers received the information that started the turn plus the research time; the GM
-  moves earlier timestamps later. Research runs in parallel with travel and waiting (people research on planes), so it
-  costs nothing when the seekers would be sitting still anyway. Teams may not start sub-agents (all research is done
-  by the team agent itself). The hider's work to compose an answer or a photo is part of answering, not research, and
-  is not charged; its decisions are bound only by the answer windows.
+- **Research takes game time** (house rule since game 2): an AI agent can do in one turn what would take a person
+  hours, so research is charged in game time. For each turn the GM takes the tool-call count and the real duration
+  the agent harness reports and sets **research time = max(2 min × tool calls, 10 × real duration), at least 3 min**.
+  A question asked, or a route started or changed, in that turn can happen no earlier than the moment the team
+  received the information that started the turn plus the research time; the GM (for the seekers) or the referee (for
+  the hider's moves) moves earlier timestamps later. Research runs in parallel with travel and waiting (people
+  research on planes), so it costs nothing when the team would be riding or sitting still anyway. It applies to the
+  seekers' turns and to the hider's turns in the hiding period (and to the hider's moves while seeking, such as a Move
+  to a new zone). It does not apply to the hider's work to compose an answer or a photo, which is part of answering
+  and bound only by the answer windows. Teams may not start sub-agents: all research is done by the team agent itself.
 - **Physical tasks** (curses like Pong Champion, Cairn, Bird Guide, Featherless Flight…) are resolved by the referee
   setting realistic success probabilities/time costs; the GM rolls the dice. Players state their approach.
 - **Answers must be truthful** (except Curse of the Trickster). The referee verifies every answer against real data;

@@ -18,8 +18,9 @@ updated every turn. Never read `run/gm/`, `run/game/`, `run/referee/` or the oth
 
 Game settings (from the GM): start {START_UTC} at {START_PLACE}; passports: {PASSPORTS}; real-world "now" ≈ {REAL_NOW}.
 Do all research yourself: do not start sub-agents. Seekers' research costs game time (world_rules.md §6: the GM
-charges max(2 min per tool call, 5 × the turn's real duration), at least 3 min, before your next question or route
-change; it overlaps travel and waiting), so research efficiently.
+charges max(2 min per tool call, 10 × the turn's real duration), at least 3 min, before your next question or route
+change; it overlaps travel and waiting). This applies to the seekers' turns and to the hider's turns while hiding,
+not to composing answers or photos, so research efficiently.
 Use real transport only, planned against published schedules (`tools/flights.py route|flight`, web timetables); the
 referee applies real delays.
 
@@ -29,8 +30,11 @@ referee applies real delays.
 - Your score = time from the end of the hiding period until you are found, plus time bonuses. Pick a place that is
   hard to narrow down with the question set in world_rules.md §5 and hard to reach and search — but it must meet the
   service requirements in world_rules.md §2 (hourly station, frequent last mile).
-- Write your plan to `run/teams/{team}/hiding_plan.md` in the protocol format (including `SERVICE CHECK`) and reply
-  only with the "HIDING PLAN WRITTEN" line. Nothing that hints at your location may appear in a final message.
+- The hiding period is played in turns (protocol "Hider during the hiding period"): at each turn read your inbox,
+  decide your next moves, append them to `run/teams/{team}/hiding_moves.md`, keep `hiding_plan.md` current (complete
+  with ZONE STATION, SERVICE CHECK and SPOT by the end) and reply only `=== HIDER TURN WRITTEN ===`. Your research
+  costs game time (world_rules.md §6), so commit to what you need now and research the rest while riding or waiting.
+  Nothing that hints at your location or your timing may appear in a final message.
 - During seeking, keep `hider_log.md` (your exact spot) and your standing orders (`orders.md` / `orders_secret.md`)
   current. Photo answers must be pixel-objective (world_rules.md §6).
   When the seekers are more than 1,000 mi from you at a photo's asking moment, draw its reward twice (hidden distance
